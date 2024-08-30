@@ -15,7 +15,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "New action",
+                    "name": "Hide",
                     "type": "Button",
                     "id": "9e67b796-67ac-4f13-83f2-243894e5d4a5",
                     "expectedControlType": "Button",
@@ -55,7 +55,7 @@
                 {
                     "name": "2D Vector",
                     "id": "06cc5a6b-32bc-4b80-9493-1af2b0e1fdd1",
-                    "path": "2DVector",
+                    "path": "2DVector(mode=2)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -114,7 +114,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "Hide",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
