@@ -110,6 +110,7 @@ public class Player : MonoBehaviour
         playerMove();
     }
 
+    //movement script
     public void playerMove()
     {
         Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
