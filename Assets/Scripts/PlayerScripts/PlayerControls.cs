@@ -105,13 +105,17 @@ public class Player : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixUpdate()
+    void Update()
+    {
+        playerMove();
+    }
+
+    public void playerMove()
     {
         Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
         Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
         rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
     }
-
     public void playerHide()
     {
         isHidden = true;
