@@ -42,6 +42,8 @@ public class Player : MonoBehaviour
     public bool isInteracting { get; private set; }
     public bool isHidden { get; private set; }
 
+    
+
 
 
     public int moveSpeed = 5;
@@ -69,7 +71,8 @@ public class Player : MonoBehaviour
         hideAction.performed += context => playerHide();
         hideAction.canceled += context => isHidden = false;
 
-        lookAction.performed += context => playerLook();
+        lookAction.performed += context => lookInput = context.ReadValue<Vector2>();
+        lookAction.performed += context => playerLook(lookInput);
         lookAction.canceled += context => lookInput =  Vector2.zero;
 
         throwAction.performed += context => playerThrow();
@@ -108,6 +111,7 @@ public class Player : MonoBehaviour
     void Update()
     {
         playerMove();
+        
     }
 
     //movement script
@@ -122,9 +126,17 @@ public class Player : MonoBehaviour
         isHidden = true;
     }
 
-    public void playerLook()
+    public void playerLook(Vector2 directionIn)
     {
-
+        float rotateSpeed = 20f;
+        if (directionIn.x > 0)
+        {
+            transform.Rotate(-Vector3.up * rotateSpeed);
+        }
+        else if(directionIn.x < 0)
+        {
+            transform.Rotate(Vector3.up * rotateSpeed);
+        }
     }
 
     public void playerThrow()
@@ -136,4 +148,6 @@ public class Player : MonoBehaviour
     {
         
     }
+
+   
 }
