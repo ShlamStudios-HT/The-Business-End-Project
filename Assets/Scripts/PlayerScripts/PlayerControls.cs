@@ -36,6 +36,7 @@ public class Player : MonoBehaviour
 
     Rigidbody rb;
     Animator anim;
+    SpriteRenderer spriteRenderer;
 
     public bool isRunning { get; private set; }
     public bool isThrowing { get; private set; }
@@ -103,7 +104,8 @@ public class Player : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        anim = GetComponent<Animator>();
+        anim = this.GetComponentInChildren<Animator>();
+        spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
         
     }
 
@@ -111,6 +113,10 @@ public class Player : MonoBehaviour
     void Update()
     {
         playerMove();
+        if(moveInput == Vector2.zero)
+        {
+            anim.SetBool("isWalking", false);
+        }
         
     }
 
@@ -120,6 +126,16 @@ public class Player : MonoBehaviour
         Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
         Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
         rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
+
+        anim.SetBool("isWalking", true);
+        if(moveInput.x > 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
+        }
     }
     public void playerHide()
     {
