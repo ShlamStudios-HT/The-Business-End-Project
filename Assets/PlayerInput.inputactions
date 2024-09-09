@@ -306,7 +306,7 @@
                 {
                     "name": "left",
                     "id": "8751215a-397c-47eb-a20f-2442c36fe321",
-                    "path": "<Gamepad>/rightStick/left",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -317,7 +317,7 @@
                 {
                     "name": "right",
                     "id": "725698c0-ec21-433d-b8d3-832e946f18b1",
-                    "path": "<Gamepad>/rightStick/right",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

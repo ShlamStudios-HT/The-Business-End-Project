@@ -67,7 +67,7 @@ public class Cutout : MonoBehaviour
                 if(isHittingPlayer != true)
                 {
                     materials[m].SetVector("_CutoutPos", cutoutPos);
-                    materials[m].SetFloat("_CutoutSize", 0.35f);
+                    materials[m].SetFloat("_CutoutSize", 0.1f);
                     materials[m].SetFloat("_FalloffSize", 0.05f);
                     //Debug.Log("Making walls invisible");
                 }
@@ -84,7 +84,7 @@ public class Cutout : MonoBehaviour
 
         Vector3 offset = targetObject.position - transform.position;
         Quaternion rotation = Quaternion.LookRotation((targetObject.position - transform.position).normalized);
-        Vector3 halfExtents = new Vector3(1, 1, (transform.position - targetObject.transform.position).magnitude) / 2;
+        Vector3 halfExtents = new Vector3(1, 1, (transform.position - targetObject.transform.position).magnitude) / 4;
         RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, Vector3.forward, halfExtents, rotation, offset.magnitude, wallMask);
 
         for (int i = 0; i < hitObjects.Length; i++)

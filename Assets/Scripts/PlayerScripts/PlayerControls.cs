@@ -43,9 +43,8 @@ public class Player : MonoBehaviour
     public bool isInteracting { get; private set; }
     public bool isHidden { get; private set; }
 
-    
 
-
+    public int idleDir;
 
     public int moveSpeed = 5;
     void Awake()
@@ -118,6 +117,7 @@ public class Player : MonoBehaviour
             anim.SetBool("isWalking", false);
         }
         
+        
     }
 
     //movement script
@@ -126,16 +126,16 @@ public class Player : MonoBehaviour
         Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
         Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
         rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
+        anim.SetFloat("moveY", moveInput.y);
+        anim.SetFloat("moveSpeed", moveSpeed);
+        if (moveInput.x != 0)
+        {
+            idleDir = (int)moveInput.x;
+            anim.SetFloat("moveX", idleDir);
+        }
 
         anim.SetBool("isWalking", true);
-        if(moveInput.x > 0)
-        {
-            spriteRenderer.flipX = false;
-        }
-        else
-        {
-            spriteRenderer.flipX = true;
-        }
+        
     }
     public void playerHide()
     {
@@ -144,7 +144,7 @@ public class Player : MonoBehaviour
 
     public void playerLook(Vector2 directionIn)
     {
-        float rotateSpeed = 20f;
+        float rotateSpeed = 40f;
         if (directionIn.x > 0)
         {
             transform.Rotate(-Vector3.up * rotateSpeed);
