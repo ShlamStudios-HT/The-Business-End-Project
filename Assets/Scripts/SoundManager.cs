@@ -27,12 +27,16 @@ public class SoundManager : MonoBehaviour
         enemies.Add(enemy);
     }
 
-    // Method to create a sound
-    public void MakeSound(Vector3 position, int level)
+    // Emit a sound at a specific location with a given sound level
+    public void MakeSound(Vector3 position, int soundLevel)
     {
+        Debug.Log("Sound emitted at: " + position + " with sound level: " + soundLevel);
+
+        // Notify all enemies in the scene
+        EnemyAI[] enemies = FindObjectsOfType<EnemyAI>();
         foreach (EnemyAI enemy in enemies)
         {
-            enemy.OnSoundHeard(position, level);
+            enemy.HearSound(position, soundLevel);
         }
     }
 }

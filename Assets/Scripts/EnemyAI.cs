@@ -3,30 +3,142 @@ using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
-    public float hearingRange = 10f;
-    public int responseThreshold = 3;
-    public float speed = 3.5f;
+    [Header("Hearing and Detection Settings")]
+    public float hearingRange = 10f;       // How far the enemy can hear
+    public float detectionRange = 5f;      // How far the enemy can see the player
+    public float fieldOfView = 45f;        // The angle for player detection (FOV)
+    public float moveSpeed = 3.5f;         // Movement speed toward the sound
+    public int minimumSoundLevel = 3;      // Minimum sound level that the enemy can hear
 
-    private NavMeshAgent navMeshAgent;
+    [Header("Other Settings")]
+    public Transform patrolTarget;         // A patrol point for idle behavior
+    public LayerMask playerLayer;          // Layer for the player
+    public LayerMask obstructionLayer;     // Obstacles that block vision (walls, etc.)
+
+    private Vector3 lastHeardPosition;
+    private bool isMovingToSound = false;
+    private int lastHeardSoundLevel = 0;   // Track the sound level of the last heard sound
+    private NavMeshAgent agent;
+    private Transform player;
 
     private void Start()
     {
-        navMeshAgent = GetComponent<NavMeshAgent>();
-        SoundManager.Instance.RegisterEnemy(this);
+        agent = GetComponent<NavMeshAgent>();
+        lastHeardPosition = Vector3.zero;
     }
 
-    // Method called when the enemy hears a sound
-    public void OnSoundHeard(Vector3 soundPosition, int soundLevel)
+    private void Update()
     {
-        // Check if the sound level meets the response threshold
-        if (soundLevel >= responseThreshold)
+        if (CanSeePlayer())
         {
-            // Check if the sound is within hearing range
-            if (Vector3.Distance(transform.position, soundPosition) <= hearingRange)
+            MoveToPlayer();
+        }
+        else if (isMovingToSound)
+        {
+            MoveToSound();
+        }
+        else
+        {
+            Patrol();
+        }
+    }
+
+    // Called when the enemy hears a sound
+    public void HearSound(Vector3 soundPosition, int soundLevel)
+    {
+        float distanceToSound = Vector3.Distance(transform.position, soundPosition);
+
+        // Check if the sound is within hearing range and is loud enough
+        if (distanceToSound <= hearingRange && soundLevel >= minimumSoundLevel)
+        {
+            // Prioritize louder sounds
+            if (soundLevel > lastHeardSoundLevel)
             {
-                // Move towards the sound position
-                navMeshAgent.SetDestination(soundPosition);
+                Debug.Log(name + " heard sound at " + soundPosition + " with sound level " + soundLevel);
+                lastHeardPosition = soundPosition;
+                lastHeardSoundLevel = soundLevel;
+                isMovingToSound = true;
             }
         }
+    }
+
+    // Move the enemy toward the last heard sound position
+    private void MoveToSound()
+    {
+        if (lastHeardPosition != Vector3.zero)
+        {
+            agent.SetDestination(lastHeardPosition);
+
+            if (Vector3.Distance(transform.position, lastHeardPosition) <= agent.stoppingDistance)
+            {
+                Debug.Log(name + " reached the sound position.");
+                isMovingToSound = false;
+                lastHeardSoundLevel = 0; // Reset the sound level once the enemy reaches the sound
+            }
+        }
+    }
+
+    // Move toward the player if detected
+    private void MoveToPlayer()
+    {
+        if (player != null)
+        {
+            agent.SetDestination(player.position);
+            Debug.Log(name + " is chasing the player!");
+        }
+    }
+
+    // Patrol behavior when no sound is heard or player is not seen
+    private void Patrol()
+    {
+        if (patrolTarget != null)
+        {
+            agent.SetDestination(patrolTarget.position);
+        }
+    }
+
+    // Check if the enemy can see the player
+    private bool CanSeePlayer()
+    {
+        Collider[] playersInRange = Physics.OverlapSphere(transform.position, detectionRange, playerLayer);
+
+        if (playersInRange.Length > 0)
+        {
+            player = playersInRange[0].transform;
+            Vector3 directionToPlayer = (player.position - transform.position).normalized;
+            float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
+
+            // Check if the player is within the enemy's field of view
+            if (angleToPlayer < fieldOfView / 2)
+            {
+                // Check for obstructions between the enemy and the player
+                if (!Physics.Raycast(transform.position, directionToPlayer, Vector3.Distance(transform.position, player.position), obstructionLayer))
+                {
+                    Debug.Log(name + " sees the player!");
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // Draw gizmos to show the hearing range and detection range in the scene view
+    private void OnDrawGizmosSelected()
+    {
+        // Draw hearing range
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, hearingRange);
+
+        // Draw detection range
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
+
+        // Draw field of view lines
+        Vector3 fovLine1 = Quaternion.AngleAxis(fieldOfView / 2, transform.up) * transform.forward * detectionRange;
+        Vector3 fovLine2 = Quaternion.AngleAxis(-fieldOfView / 2, transform.up) * transform.forward * detectionRange;
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawRay(transform.position, fovLine1);
+        Gizmos.DrawRay(transform.position, fovLine2);
     }
 }
