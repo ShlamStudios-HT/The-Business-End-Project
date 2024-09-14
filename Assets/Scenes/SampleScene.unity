@@ -151,7 +151,7 @@ Light:
   serializedVersion: 10
   m_Type: 1
   m_Shape: 0
-  m_Color: {r: 0.6994037, g: 0.8773585, b: 0.8374095, a: 1}
+  m_Color: {r: 0.65272343, g: 0.7169812, b: 0.7030121, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -707,6 +707,14 @@ PrefabInstance:
     - target: {fileID: 4019230813230873130, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_ProvidesContacts
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4171104131861813787, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4171104131861813787, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: m_AngularDrag
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4171104131861813787, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_IsKinematic
