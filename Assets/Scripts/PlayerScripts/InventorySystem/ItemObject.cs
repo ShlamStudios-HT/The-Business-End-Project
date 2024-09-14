@@ -5,7 +5,7 @@ using UnityEngine;
 public class ItemObject : MonoBehaviour
 {
     public InventoryItemData referenceItem; //makes the item reference that can be placed inside the inventory dictionary 
-
+    
     public void OnHandlePickupItem()
     {
         InventorySystem.current.Add(referenceItem);
@@ -13,4 +13,7 @@ public class ItemObject : MonoBehaviour
         //destroys the item in the game world 
         Destroy(this.gameObject);
     }
+
+    
+
 }

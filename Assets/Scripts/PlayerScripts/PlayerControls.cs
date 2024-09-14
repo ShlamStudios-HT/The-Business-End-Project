@@ -5,6 +5,9 @@ using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
+using static UnityEditor.Rendering.CameraUI;
+using static InventorySystem;
+using UnityEngine.EventSystems;
 
 public class Player : MonoBehaviour
 {
@@ -21,6 +24,8 @@ public class Player : MonoBehaviour
     [SerializeField] private string pLook = "Look";
     [SerializeField] private string pInteract = "Interact";
     [SerializeField] private string pRun = "Run";
+
+    [SerializeField] private LayerMask itemMask;
 
     private InputAction moveAction;
     private InputAction hideAction;
@@ -116,8 +121,11 @@ public class Player : MonoBehaviour
         {
             anim.SetBool("isWalking", false);
         }
-        
-        
+        Vector3 atAngle = this.transform.forward;
+        Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
+        Vector3 dir = spreadAngle * atAngle;
+        Debug.DrawRay(this.transform.position, dir, Color.red);
+
     }
 
     //movement script
@@ -157,12 +165,23 @@ public class Player : MonoBehaviour
 
     public void playerThrow()
     {
-
+        isThrowing = true;
+        ExecuteEvents.Execute<IUseEvent>(current.inventory[0].data.prefab, null, (x, y) => x.Throw());
+        Debug.Log(current.inventory[0].data.itemName);
+        
     }
 
     public void playerInteract()
     {
-        
+        Vector3 atAngle = this.transform.forward;
+        Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
+        Vector3 dir = spreadAngle * atAngle;
+        Debug.DrawRay(this.transform.position, dir, Color.red);
+        RaycastHit[] hitObjects = Physics.RaycastAll(transform.position, dir, 10f, itemMask);
+        for (int i = 0; i < hitObjects.Length; i++)
+        {
+            hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
+        }
     }
 
    
