@@ -36,6 +36,7 @@ public class Player : MonoBehaviour
 
     Rigidbody rb;
     Animator anim;
+    SpriteRenderer spriteRenderer;
 
     public bool isRunning { get; private set; }
     public bool isThrowing { get; private set; }
@@ -43,6 +44,7 @@ public class Player : MonoBehaviour
     public bool isHidden { get; private set; }
 
 
+    public int idleDir;
 
     public int moveSpeed = 5;
     void Awake()
@@ -69,7 +71,8 @@ public class Player : MonoBehaviour
         hideAction.performed += context => playerHide();
         hideAction.canceled += context => isHidden = false;
 
-        lookAction.performed += context => playerLook();
+        lookAction.performed += context => lookInput = context.ReadValue<Vector2>();
+        lookAction.performed += context => playerLook(lookInput);
         lookAction.canceled += context => lookInput =  Vector2.zero;
 
         throwAction.performed += context => playerThrow();
@@ -100,26 +103,56 @@ public class Player : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        anim = GetComponent<Animator>();
+        anim = this.GetComponentInChildren<Animator>();
+        spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
         
     }
 
     // Update is called once per frame
-    void FixUpdate()
+    void Update()
+    {
+        playerMove();
+        if(moveInput == Vector2.zero)
+        {
+            anim.SetBool("isWalking", false);
+        }
+        
+        
+    }
+
+    //movement script
+    public void playerMove()
     {
         Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
         Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
         rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
-    }
+        anim.SetFloat("moveY", moveInput.y);
+        anim.SetFloat("moveSpeed", moveSpeed);
+        if (moveInput.x != 0)
+        {
+            idleDir = (int)moveInput.x;
+            anim.SetFloat("moveX", idleDir);
+        }
 
+        anim.SetBool("isWalking", true);
+        
+    }
     public void playerHide()
     {
         isHidden = true;
     }
 
-    public void playerLook()
+    public void playerLook(Vector2 directionIn)
     {
-
+        float rotateSpeed = 40f;
+        if (directionIn.x > 0)
+        {
+            transform.Rotate(-Vector3.up * rotateSpeed);
+        }
+        else if(directionIn.x < 0)
+        {
+            transform.Rotate(Vector3.up * rotateSpeed);
+        }
     }
 
     public void playerThrow()
@@ -131,4 +164,6 @@ public class Player : MonoBehaviour
     {
         
     }
+
+   
 }
