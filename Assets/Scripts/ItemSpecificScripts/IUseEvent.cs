@@ -8,5 +8,5 @@ public interface IUseEvent : IEventSystemHandler
 {
     void Use();
 
-    void Throw();
+    void Throw(int throwDir, Vector3 playerPos);
 }

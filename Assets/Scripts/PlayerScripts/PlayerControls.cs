@@ -24,6 +24,7 @@ public class Player : MonoBehaviour
     [SerializeField] private string pLook = "Look";
     [SerializeField] private string pInteract = "Interact";
     [SerializeField] private string pRun = "Run";
+    
 
     [SerializeField] private LayerMask itemMask;
 
@@ -33,11 +34,13 @@ public class Player : MonoBehaviour
     private InputAction lookAction;
     private InputAction throwAction;
     private InputAction runAction;
+    
 
 
     //Variables for the action that change when the button is pressed
     public Vector2 moveInput { get; private set; }
     public Vector2 lookInput { get; private set; }
+    
 
     Rigidbody rb;
     Animator anim;
@@ -62,6 +65,7 @@ public class Player : MonoBehaviour
         throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
         interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
         runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
+        
         RegisterInputActions();
     }
 
@@ -94,6 +98,7 @@ public class Player : MonoBehaviour
         throwAction.Enable();
         lookAction.Enable();
         interactAction.Enable();
+        
     }
 
     private void onDisable()
@@ -103,6 +108,7 @@ public class Player : MonoBehaviour
         throwAction.Disable();
         lookAction.Disable();
         interactAction.Disable();
+        
     }
 
     void Start()
@@ -165,9 +171,21 @@ public class Player : MonoBehaviour
 
     public void playerThrow()
     {
+        //entire sequence is a test on how exactly an item will be called and then executed for its function
         isThrowing = true;
-        ExecuteEvents.Execute<IUseEvent>(current.inventory[0].data.prefab, null, (x, y) => x.Throw());
-        Debug.Log(current.inventory[0].data.itemName);
+        if(current.inventory.Count != 0)
+        {
+            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 4, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            //computing direction to throw
+            Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
+            throwingDirection = Quaternion.Euler(0, -90, 0) * throwingDirection;
+
+            //instantiates items above players and then throws it
+            GameObject tempObj = Instantiate(current.inventory[0].data.prefab, spawnPosition, spawnRotation); 
+            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
+            current.Remove(current.inventory[0].data);  
+        }
         
     }
 
@@ -177,7 +195,8 @@ public class Player : MonoBehaviour
         Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
         Vector3 dir = spreadAngle * atAngle;
         Debug.DrawRay(this.transform.position, dir, Color.red);
-        RaycastHit[] hitObjects = Physics.RaycastAll(transform.position, dir, 10f, itemMask);
+        Vector3 halfExtents = new Vector3(1, 1, (transform.position).magnitude);
+        RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, itemMask);
         for (int i = 0; i < hitObjects.Length; i++)
         {
             hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
