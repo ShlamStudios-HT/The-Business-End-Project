@@ -273,7 +273,7 @@
                 {
                     "name": "left",
                     "id": "5cbb45bb-a195-4581-8082-0f2be0a4f07c",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/leftArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -284,7 +284,7 @@
                 {
                     "name": "right",
                     "id": "c3bb59ee-a778-4db3-9052-39681e0103bc",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/rightArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
