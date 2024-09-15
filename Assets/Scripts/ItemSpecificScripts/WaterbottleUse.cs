@@ -22,7 +22,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     {
         Debug.Log("Waterbottle thrown!");
 
-        body.AddRelativeForce(player.x * throwDir, player.y,player.z, ForceMode.Impulse);
+        body.AddForce(player.x * throwDir, player.y,player.z *throwDir, ForceMode.Impulse);
         
     }
 }
