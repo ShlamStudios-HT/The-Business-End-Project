@@ -24,7 +24,7 @@ public class WallScript : MonoBehaviour
 
         material = renderController.material;
         material.SetVector("_CutoutPos", cutoutPos);
-        material.SetFloat("_CutoutSize", 0.4f);
+        material.SetFloat("_CutoutSize", 0.9f);
         material.SetFloat("_FalloffSize", 0.05f);
     }
 

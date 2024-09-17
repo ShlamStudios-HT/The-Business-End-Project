@@ -132,6 +132,16 @@ public class Player : MonoBehaviour
         Vector3 dir = spreadAngle * atAngle;
         Debug.DrawRay(this.transform.position, dir, Color.red);
 
+        playerLook(lookInput) ;
+        if(isRunning)
+        {
+            moveSpeed = 7;
+        }
+        else
+        {
+            moveSpeed = 3;
+        }
+
     }
 
     //movement script
@@ -158,14 +168,16 @@ public class Player : MonoBehaviour
 
     public void playerLook(Vector2 directionIn)
     {
-        float rotateSpeed = 40f;
+        float rotateSpeed = 60f;
         if (directionIn.x > 0)
         {
-            transform.Rotate(-Vector3.up * rotateSpeed);
+            //transform.Rotate(-Vector3.up * rotateSpeed);
+            transform.Rotate(-Vector3.up * rotateSpeed * Time.deltaTime) ;
         }
         else if(directionIn.x < 0)
         {
-            transform.Rotate(Vector3.up * rotateSpeed);
+            //transform.Rotate(Vector3.up * rotateSpeed);
+            transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
         }
     }
 
@@ -175,7 +187,7 @@ public class Player : MonoBehaviour
         isThrowing = true;
         if(current.inventory.Count != 0)
         {
-            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 4, this.transform.position.z);
+            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
             Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
             //computing direction to throw
             Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
