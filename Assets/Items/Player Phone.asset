@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58b6859c1cfa46144a99ca170c33d260, type: 3}
   m_Name: Player Phone
   m_EditorClassIdentifier: 
-  itemName: 
-  itemID: 
-  icon: {fileID: 0}
-  prefab: {fileID: 0}
+  itemName: June's Phone
+  itemID: 01
+  icon: {fileID: 21300000, guid: 49c8f9e3579e5b74aab01dbb0a8a4046, type: 3}
+  prefab: {fileID: 6946646640096533047, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+  itemDescript: 'A tool June cannot live without. She was given many administrative
+    rights through it. '

@@ -24,7 +24,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     {
         Debug.Log("Waterbottle thrown!");
         body.isKinematic = false; //allows physics to work on the item 
-        body.AddForce(player.x * throwDir, player.y,player.z *throwDir, ForceMode.Impulse);
+        body.AddForce(player.x * throwDir *2, player.y,player.z *throwDir*2, ForceMode.Impulse);
 
         
     }
@@ -37,5 +37,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
             body.velocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
         }
+
+        //add a reaction to when it collides with the enemies on fire (may use tag system or something else)
     }
 }

@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class PlayerPhone : MonoBehaviour, IUseEvent
+{
+    public GameObject canvas;
+    public bool isActive;
+
+    void Start()
+    {   
+    }
+
+    void Awake()
+    {
+        canvas.gameObject.SetActive(isActive);
+    }
+    public void Use()
+    {
+        Debug.Log("Phone is used ");
+        if (!isActive)
+        {
+            canvas.gameObject.SetActive(true);
+            isActive = true;
+        }
+        else
+        {
+            canvas.gameObject.SetActive(false);
+            isActive = false;
+        }
+    }
+
+    public void Throw(int i, Vector3 player)
+    {
+        Debug.Log("You cannot throw this item. ");
+        
+    }
+
+    public void ExitPhone()
+    {
+        FindAnyObjectByType<Player>().phoneActive = false;
+        Destroy(this.gameObject);
+    }
+
+    //method for the intercom system, may need to make a new script but for now it is in here
+    public void Intercom()
+    {
+
+    }
+
+    //method for the light system to control what lights are on, may need new script but for now
+    public void LightSystem()
+    {
+
+    }
+}

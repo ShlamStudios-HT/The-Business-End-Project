@@ -26,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1173278726588799897}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2164396, y: 0, z: 0, w: 0.97629607}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 541407749956800747}
-  m_LocalEulerAnglesHint: {x: 25, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &686530369630166209
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -163,8 +163,14 @@ MonoBehaviour:
   pLook: Look
   pInteract: Interact
   pRun: Run
+  pPhone: Phone
+  itemMask:
+    serializedVersion: 2
+    m_Bits: 128
   idleDir: 0
-  moveSpeed: 10
+  moveSpeed: 3
+  equipedItemNum: 0
+  phoneRef: {fileID: 11400000, guid: 54957fba16bbebb4b8d04c4e74c0036d, type: 2}
 --- !u!114 &3663729021921048154
 MonoBehaviour:
   m_ObjectHideFlags: 0
