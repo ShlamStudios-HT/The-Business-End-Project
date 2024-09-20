@@ -254,7 +254,7 @@ Light:
   serializedVersion: 10
   m_Type: 1
   m_Shape: 0
-  m_Color: {r: 0.65272343, g: 0.7169812, b: 0.7030121, a: 1}
+  m_Color: {r: 0.13536845, g: 0.16981131, b: 0.1617071, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -989,6 +989,14 @@ PrefabInstance:
     - target: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019230813230873130, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: m_Height
+      value: 3.5473173
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019230813230873130, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: m_Center.y
+      value: -0.6789588
       objectReference: {fileID: 0}
     - target: {fileID: 4581819048297813818, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_Name
