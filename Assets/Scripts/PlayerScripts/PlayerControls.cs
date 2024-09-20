@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
 {
     //[Header("Input Action Asset")]
     [SerializeField] public InputActionAsset playerControls;
+    [SerializeField] public PlayerInput inputManager;
 
     [Header("Action Map Name References")]
     [SerializeField] private string actionMapName = "Gameplay";
@@ -49,6 +50,7 @@ public class Player : MonoBehaviour
     Animator anim;
     SpriteRenderer spriteRenderer;
     CapsuleCollider pcCollider; //in order to change the detection radius of the player when they are crouched
+    public GameObject inventoryMenu;
 
     public bool isRunning { get; private set; }
     public bool isThrowing { get; private set; }
@@ -78,6 +80,7 @@ public class Player : MonoBehaviour
         runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
         phoneAction = playerControls.FindActionMap(actionMapName).FindAction(pPhone);
         inventoryAction = playerControls.FindActionMap(actionMapName).FindAction(pInventory);
+
         RegisterInputActions();
     }
 
@@ -142,7 +145,10 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        playerMove();
+        if (inventoryActive == false && phoneActive == false)
+        {
+            playerMove();
+        }
         if(moveInput == Vector2.zero)
         {
             anim.SetBool("isWalking", false);
@@ -272,7 +278,7 @@ public class Player : MonoBehaviour
         if (current.inventory.Count != 0 && phoneActive == false)
         {
             //find phone item in inventory then instantiate
-            Vector3 spawnPosition = new Vector3(this.transform.position.x+2f, this.transform.position.y + 0.5f, this.transform.position.z);
+            Vector3 spawnPosition = new Vector3(this.transform.position.x+2f, -1000, this.transform.position.z);
             Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
             tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
             ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
@@ -295,7 +301,17 @@ public class Player : MonoBehaviour
     //method to opening up an inventory UI which may be attached to the player
     public void openInventory()
     {
-        inventoryActive = true;
+        if(inventoryActive == false)
+        {
+            inventoryMenu.SetActive(true);
+            inventoryActive = true;
+            
+        }
+        else
+        {
+            inventoryMenu.SetActive(false);
+            inventoryActive = false;
+        }
     }
 
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static InventorySystem;
 
 public class WaterbottleUse : MonoBehaviour, IUseEvent
 {
@@ -17,6 +18,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     public void Use()
     {
         Debug.Log("Waterbottle used!");
+        current.inventory.Remove(this.GetComponent<InventoryItem>());
     }
 
 
