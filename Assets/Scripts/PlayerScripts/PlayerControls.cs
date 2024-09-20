@@ -25,6 +25,7 @@ public class Player : MonoBehaviour
     [SerializeField] private string pInteract = "Interact";
     [SerializeField] private string pRun = "Run";
     [SerializeField] private string pPhone = "Phone";
+    [SerializeField] private string pInventory = "Inventory";
 
     [SerializeField] private LayerMask itemMask;
 
@@ -35,6 +36,7 @@ public class Player : MonoBehaviour
     private InputAction throwAction;
     private InputAction runAction;
     private InputAction phoneAction;
+    private InputAction inventoryAction;
     
 
 
@@ -46,12 +48,14 @@ public class Player : MonoBehaviour
     Rigidbody rb;
     Animator anim;
     SpriteRenderer spriteRenderer;
+    CapsuleCollider pcCollider; //in order to change the detection radius of the player when they are crouched
 
     public bool isRunning { get; private set; }
     public bool isThrowing { get; private set; }
     public bool isInteracting { get; private set; }
     public bool isHidden { get; private set; }
     public bool phoneActive;
+    public bool inventoryActive;
 
 
     public int idleDir;
@@ -73,6 +77,7 @@ public class Player : MonoBehaviour
         interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
         runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
         phoneAction = playerControls.FindActionMap(actionMapName).FindAction(pPhone);
+        inventoryAction = playerControls.FindActionMap(actionMapName).FindAction(pInventory);
         RegisterInputActions();
     }
 
@@ -84,8 +89,8 @@ public class Player : MonoBehaviour
         runAction.performed += context => isRunning = true;
         runAction.canceled += context => isRunning = false;
 
-        hideAction.performed += context => playerHide();
-        hideAction.canceled += context => isHidden = false;
+        hideAction.performed += context => toggleHide();
+        //hideAction.canceled += context => playerNotHidden();
 
         lookAction.performed += context => lookInput = context.ReadValue<Vector2>();
         lookAction.performed += context => playerLook(lookInput);
@@ -98,6 +103,8 @@ public class Player : MonoBehaviour
         interactAction.canceled += context => isInteracting = false;
 
         phoneAction.performed += context => openPhone();
+
+        inventoryAction.performed += context => openInventory();
     }
     private void onEnable()
     {
@@ -107,6 +114,7 @@ public class Player : MonoBehaviour
         lookAction.Enable();
         interactAction.Enable();
         phoneAction.Enable();
+        inventoryAction.Enable();
         
     }
 
@@ -118,6 +126,7 @@ public class Player : MonoBehaviour
         lookAction.Disable();
         interactAction.Disable();
         phoneAction.Disable();
+        inventoryAction.Disable();
         
     }
 
@@ -126,6 +135,7 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         anim = this.GetComponentInChildren<Animator>();
         spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
+        pcCollider = this.GetComponentInChildren<CapsuleCollider>();
         
     }
 
@@ -171,9 +181,40 @@ public class Player : MonoBehaviour
         anim.SetBool("isWalking", true);
         
     }
+
+    //togging hiding with this method
+    public void toggleHide()
+    {
+        if(isHidden)
+        {
+            playerNotHidden();
+        }
+        else
+        {
+            playerHide();
+        }
+    }
     public void playerHide()
     {
         isHidden = true;
+        //add code to make players smaller with smaller collider 
+        pcCollider.height = 1.9f;
+        pcCollider.center = new Vector3(0, -1.4f, 0.07253164f);
+
+        //crouch animation here (undo the comments when animations are in place)
+        //anim.SetBool("isHiding", true);
+        
+    }
+
+    public void playerNotHidden()
+    {
+        isHidden = false;
+        //code to make player colliders go back to original size 
+        pcCollider.height = 3.521872f;
+        pcCollider.center = new Vector3(0, -0.6789588f, 0.07253164f);
+
+        //undo the crouch animation state (undo the comment when animations are set in
+        //anim.SetBool("isHiding", false);
     }
 
     public void playerLook(Vector2 directionIn)
@@ -250,5 +291,11 @@ public class Player : MonoBehaviour
     {
         phoneActive = false;
     }
-   
+
+    //method to opening up an inventory UI which may be attached to the player
+    public void openInventory()
+    {
+        inventoryActive = true;
+    }
+
 }
