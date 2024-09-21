@@ -10,4 +10,6 @@ public class InventoryItemData : ScriptableObject
     public string itemID;
     public Sprite icon;
     public GameObject prefab;
+
+    public string itemDescript;
 }

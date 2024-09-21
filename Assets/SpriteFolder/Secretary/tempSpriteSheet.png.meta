@@ -34,12 +34,12 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 1
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -100,19 +100,19 @@ TextureImporter:
       name: tempSpriteSheet_0
       rect:
         serializedVersion: 2
-        x: 44
-        y: 929
-        width: 22
-        height: 70
+        x: 0
+        y: 4640
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: afd3e276e38c12d45a62bfd24c702982
-      internalID: -311158239
+      spriteID: 5d7d49fba5571634098c44759ff7d9da
+      internalID: -1840855958
       vertices: []
       indices: 
       edges: []
@@ -121,19 +121,19 @@ TextureImporter:
       name: tempSpriteSheet_1
       rect:
         serializedVersion: 2
-        x: 139
-        y: 929
-        width: 23
-        height: 70
+        x: 480
+        y: 4640
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f247b37f7c73d84e9fb1d5a28c9e214
-      internalID: 1130492080
+      spriteID: 23c4777180a9707438d3954c3e50b34a
+      internalID: -736994778
       vertices: []
       indices: 
       edges: []
@@ -142,19 +142,19 @@ TextureImporter:
       name: tempSpriteSheet_2
       rect:
         serializedVersion: 2
-        x: 237
-        y: 929
-        width: 22
-        height: 70
+        x: 960
+        y: 4640
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82c6f1cf82b00d74d87eb9fbc1fb3c96
-      internalID: 1003996629
+      spriteID: f3bafed1fcea0dc4fb82879ad861fdb3
+      internalID: -992216998
       vertices: []
       indices: 
       edges: []
@@ -163,19 +163,19 @@ TextureImporter:
       name: tempSpriteSheet_3
       rect:
         serializedVersion: 2
-        x: 332
-        y: 929
-        width: 23
-        height: 70
+        x: 1440
+        y: 4640
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78912d1c2a2771e45a2b3793af476513
-      internalID: 944729722
+      spriteID: 5c61f96764c619b4a9fd3147d0ce8f25
+      internalID: -1957447296
       vertices: []
       indices: 
       edges: []
@@ -184,19 +184,19 @@ TextureImporter:
       name: tempSpriteSheet_4
       rect:
         serializedVersion: 2
-        x: 428
-        y: 929
-        width: 23
-        height: 70
+        x: 1920
+        y: 4640
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad10d6461473a6d4ea85012f9224446c
-      internalID: -1528974100
+      spriteID: fc3008845b8b21f48b3d2e0b23a41752
+      internalID: 1245036284
       vertices: []
       indices: 
       edges: []
@@ -205,19 +205,19 @@ TextureImporter:
       name: tempSpriteSheet_5
       rect:
         serializedVersion: 2
-        x: 524
-        y: 929
-        width: 22
-        height: 71
+        x: 2400
+        y: 4640
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5b569930964f6742bed5e1c7d61b1da
-      internalID: -846066966
+      spriteID: eb882abb767a31a41a0b2344b58ce6f9
+      internalID: 1855018407
       vertices: []
       indices: 
       edges: []
@@ -226,19 +226,19 @@ TextureImporter:
       name: tempSpriteSheet_6
       rect:
         serializedVersion: 2
-        x: 40
-        y: 833
-        width: 32
-        height: 69
+        x: 0
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4970c367a8f36e648aae9e5468bc04b4
-      internalID: 1610998528
+      spriteID: 35c9ac8be90d29747a7adc56f4ebaa7e
+      internalID: -1426491451
       vertices: []
       indices: 
       edges: []
@@ -247,19 +247,19 @@ TextureImporter:
       name: tempSpriteSheet_7
       rect:
         serializedVersion: 2
-        x: 139
-        y: 833
-        width: 27
-        height: 69
+        x: 480
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2e213195fd050054ab6d668fa7ba097d
-      internalID: 1646907749
+      spriteID: 1fe1bf4cc2673804d84f022c04a5db01
+      internalID: 92999504
       vertices: []
       indices: 
       edges: []
@@ -268,19 +268,19 @@ TextureImporter:
       name: tempSpriteSheet_8
       rect:
         serializedVersion: 2
-        x: 237
-        y: 833
-        width: 21
-        height: 68
+        x: 960
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8b32c7fd482f5c42ad3a01702bcc52d
-      internalID: -1786445863
+      spriteID: 1422fe3cfe822694b86506861d37a60a
+      internalID: -1732907988
       vertices: []
       indices: 
       edges: []
@@ -289,19 +289,19 @@ TextureImporter:
       name: tempSpriteSheet_9
       rect:
         serializedVersion: 2
-        x: 332
-        y: 833
-        width: 23
-        height: 68
+        x: 1440
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7bfd058dc23cad1418d86455b98fa823
-      internalID: 582197993
+      spriteID: fd2a8ddd3f4ef7a4990404663b942239
+      internalID: -1019187754
       vertices: []
       indices: 
       edges: []
@@ -310,19 +310,19 @@ TextureImporter:
       name: tempSpriteSheet_10
       rect:
         serializedVersion: 2
-        x: 426
-        y: 833
-        width: 26
-        height: 68
+        x: 1920
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47b2881db68c51447a9de4098cb66f4a
-      internalID: -2112593188
+      spriteID: d78940a0643bce94c97c5e7737746a3e
+      internalID: 1447349552
       vertices: []
       indices: 
       edges: []
@@ -331,19 +331,19 @@ TextureImporter:
       name: tempSpriteSheet_11
       rect:
         serializedVersion: 2
-        x: 521
-        y: 832
-        width: 29
-        height: 69
+        x: 2400
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7c705ca2bce8fc44bcce37b4ebe2202
-      internalID: 231817044
+      spriteID: 86cbcbb5e37669448b091003fdedadb9
+      internalID: 529721937
       vertices: []
       indices: 
       edges: []
@@ -352,19 +352,19 @@ TextureImporter:
       name: tempSpriteSheet_12
       rect:
         serializedVersion: 2
-        x: 619
-        y: 832
-        width: 27
-        height: 70
+        x: 2880
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4484e83177e7ffd4b86f217bf6be8f29
-      internalID: 1811122771
+      spriteID: e2a71f088d9870b4fb7cbd8a9fdd15e8
+      internalID: 1109229196
       vertices: []
       indices: 
       edges: []
@@ -373,19 +373,19 @@ TextureImporter:
       name: tempSpriteSheet_13
       rect:
         serializedVersion: 2
-        x: 716
-        y: 832
-        width: 24
-        height: 70
+        x: 3360
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 124758e90a2a42e408061bfc19e2b1ff
-      internalID: 903643140
+      spriteID: b8f857c8a0dc8d44f928b8ac522b3ec3
+      internalID: -1910348445
       vertices: []
       indices: 
       edges: []
@@ -394,19 +394,19 @@ TextureImporter:
       name: tempSpriteSheet_14
       rect:
         serializedVersion: 2
-        x: 812
-        y: 832
-        width: 23
-        height: 70
+        x: 3840
+        y: 4160
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e20552c6ddb55404b903393814824057
-      internalID: -1360777659
+      spriteID: 443d5cffeb09c15488f926f9178e6b7e
+      internalID: -2132074701
       vertices: []
       indices: 
       edges: []
@@ -415,19 +415,19 @@ TextureImporter:
       name: tempSpriteSheet_15
       rect:
         serializedVersion: 2
-        x: 902
-        y: 832
-        width: 30
-        height: 70
-      alignment: 9
-      pivot: {x: 0.5879191, y: 0.5}
+        x: 4320
+        y: 4160
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf3149cedb209814084c68cbc02af2c7
-      internalID: 1649504533
+      spriteID: 1d71ca0191a14014da4454915156f787
+      internalID: 1789387088
       vertices: []
       indices: 
       edges: []
@@ -436,19 +436,376 @@ TextureImporter:
       name: tempSpriteSheet_16
       rect:
         serializedVersion: 2
-        x: 36
-        y: 704
-        width: 32
-        height: 77
+        x: 0
+        y: 3680
+        width: 480
+        height: 480
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2201eec160dac6148a0a09433c81f110
-      internalID: -1521551593
+      spriteID: dc9ad81b065e56f43a0997ecec292b2e
+      internalID: 363731984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e709528fdaa8824d95c02396bc25d43
+      internalID: -443417606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 844d7493483c5244b915db16dfe7632e
+      internalID: 271588614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6684c9bb3a6bc294cbb8ec35a194d893
+      internalID: -2001050485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0caf303b4a379f749ac3af78551aede8
+      internalID: -639854260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cca108825cda044884a92235e4571e3
+      internalID: 1386838091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_22
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 581e13384efa24447bf2540e2072a3ae
+      internalID: 1946674780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 3360
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38445a0a35796204ebebb6ab18ffaadc
+      internalID: -1060818157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_24
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c6dce62347dc9d4aa63a14251a7caf0
+      internalID: -1498366094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_25
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 3680
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d74d1dcf395a5c54e87f3091ec2ed39f
+      internalID: 1932030994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3200
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b135aaa2a06b10a4c9301a96ac8b595c
+      internalID: 1578357795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 3200
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca419d311165204b8fbbd1cecb72950
+      internalID: -42534471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_28
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 3200
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fa71e9a32cbaee49b89a6177115fdcc
+      internalID: -1223948370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_29
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 3200
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8409e1c9658a874194ae0c200b5e029
+      internalID: -400565069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_30
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 3200
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fec3e939f42cb4b48b4cef503fd9d6d5
+      internalID: -1612079225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_31
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 3200
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 049c3fcbff67ec54e8e2d2c9fa485a57
+      internalID: -191565386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2720
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc9dc31d0205af34bb8acc886eb851f5
+      internalID: -1892271123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tempSpriteSheet_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2240
+        width: 480
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6ae0f9106b579645a4264c7695b916a
+      internalID: -435427380
       vertices: []
       indices: 
       edges: []
@@ -456,7 +813,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 295d43ca338ca51408d9dbda38cfd805
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -464,23 +821,40 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      tempSpriteSheet_0: -311158239
-      tempSpriteSheet_1: 1130492080
-      tempSpriteSheet_10: -2112593188
-      tempSpriteSheet_11: 231817044
-      tempSpriteSheet_12: 1811122771
-      tempSpriteSheet_13: 903643140
-      tempSpriteSheet_14: -1360777659
-      tempSpriteSheet_15: 1649504533
-      tempSpriteSheet_16: -1521551593
-      tempSpriteSheet_2: 1003996629
-      tempSpriteSheet_3: 944729722
-      tempSpriteSheet_4: -1528974100
-      tempSpriteSheet_5: -846066966
-      tempSpriteSheet_6: 1610998528
-      tempSpriteSheet_7: 1646907749
-      tempSpriteSheet_8: -1786445863
-      tempSpriteSheet_9: 582197993
+      tempSpriteSheet_0: -1840855958
+      tempSpriteSheet_1: -736994778
+      tempSpriteSheet_10: 1447349552
+      tempSpriteSheet_11: 529721937
+      tempSpriteSheet_12: 1109229196
+      tempSpriteSheet_13: -1910348445
+      tempSpriteSheet_14: -2132074701
+      tempSpriteSheet_15: 1789387088
+      tempSpriteSheet_16: 363731984
+      tempSpriteSheet_17: -443417606
+      tempSpriteSheet_18: 271588614
+      tempSpriteSheet_19: -2001050485
+      tempSpriteSheet_2: -992216998
+      tempSpriteSheet_20: -639854260
+      tempSpriteSheet_21: 1386838091
+      tempSpriteSheet_22: 1946674780
+      tempSpriteSheet_23: -1060818157
+      tempSpriteSheet_24: -1498366094
+      tempSpriteSheet_25: 1932030994
+      tempSpriteSheet_26: 1578357795
+      tempSpriteSheet_27: -42534471
+      tempSpriteSheet_28: -1223948370
+      tempSpriteSheet_29: -400565069
+      tempSpriteSheet_3: -1957447296
+      tempSpriteSheet_30: -1612079225
+      tempSpriteSheet_31: -191565386
+      tempSpriteSheet_32: -1892271123
+      tempSpriteSheet_33: -435427380
+      tempSpriteSheet_4: 1245036284
+      tempSpriteSheet_5: 1855018407
+      tempSpriteSheet_6: -1426491451
+      tempSpriteSheet_7: 92999504
+      tempSpriteSheet_8: -1732907988
+      tempSpriteSheet_9: -1019187754
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
