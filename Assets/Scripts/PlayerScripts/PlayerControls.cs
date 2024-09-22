@@ -1,0 +1,254 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.Timeline.Actions;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
+using static UnityEditor.Rendering.CameraUI;
+using static InventorySystem;
+using UnityEngine.EventSystems;
+
+public class Player : MonoBehaviour
+{
+    //[Header("Input Action Asset")]
+    [SerializeField] public InputActionAsset playerControls;
+
+    [Header("Action Map Name References")]
+    [SerializeField] private string actionMapName = "Gameplay";
+
+    [Header("Action Name References")]
+    [SerializeField] private string pMove = "Move";
+    [SerializeField] private string pHide = "Hide";
+    [SerializeField] private string pThrow = "Throw";
+    [SerializeField] private string pLook = "Look";
+    [SerializeField] private string pInteract = "Interact";
+    [SerializeField] private string pRun = "Run";
+    [SerializeField] private string pPhone = "Phone";
+
+    [SerializeField] private LayerMask itemMask;
+
+    private InputAction moveAction;
+    private InputAction hideAction;
+    private InputAction interactAction;
+    private InputAction lookAction;
+    private InputAction throwAction;
+    private InputAction runAction;
+    private InputAction phoneAction;
+    
+
+
+    //Variables for the action that change when the button is pressed
+    public Vector2 moveInput { get; private set; }
+    public Vector2 lookInput { get; private set; }
+    
+
+    Rigidbody rb;
+    Animator anim;
+    SpriteRenderer spriteRenderer;
+
+    public bool isRunning { get; private set; }
+    public bool isThrowing { get; private set; }
+    public bool isInteracting { get; private set; }
+    public bool isHidden { get; private set; }
+    public bool phoneActive;
+
+
+    public int idleDir;
+
+    public int moveSpeed = 5;
+
+    //finds the index of the equipped item 
+    public int equipedItemNum;
+    public InventoryItemData phoneRef;
+
+    void Awake()
+    {
+        playerControls = this.GetComponent<PlayerInput>().actions;
+
+        moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
+        hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
+        lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
+        throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
+        interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
+        runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
+        phoneAction = playerControls.FindActionMap(actionMapName).FindAction(pPhone);
+        RegisterInputActions();
+    }
+
+    void RegisterInputActions()
+    {
+        moveAction.performed += context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
+        moveAction.canceled += context => moveInput = Vector2.zero; //when no player input, defaults to 0
+
+        runAction.performed += context => isRunning = true;
+        runAction.canceled += context => isRunning = false;
+
+        hideAction.performed += context => playerHide();
+        hideAction.canceled += context => isHidden = false;
+
+        lookAction.performed += context => lookInput = context.ReadValue<Vector2>();
+        lookAction.performed += context => playerLook(lookInput);
+        lookAction.canceled += context => lookInput =  Vector2.zero;
+
+        throwAction.performed += context => playerThrow();
+        throwAction.canceled += context => isThrowing = false;
+
+        interactAction.performed += context => playerInteract();
+        interactAction.canceled += context => isInteracting = false;
+
+        phoneAction.performed += context => openPhone();
+    }
+    private void onEnable()
+    {
+        moveAction.Enable();
+        hideAction.Enable();
+        throwAction.Enable();
+        lookAction.Enable();
+        interactAction.Enable();
+        phoneAction.Enable();
+        
+    }
+
+    private void onDisable()
+    {
+        moveAction.Disable();
+        hideAction.Disable();
+        throwAction.Disable();
+        lookAction.Disable();
+        interactAction.Disable();
+        phoneAction.Disable();
+        
+    }
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        anim = this.GetComponentInChildren<Animator>();
+        spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        playerMove();
+        if(moveInput == Vector2.zero)
+        {
+            anim.SetBool("isWalking", false);
+        }
+        Vector3 atAngle = this.transform.forward;
+        Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
+        Vector3 dir = spreadAngle * atAngle;
+        Debug.DrawRay(this.transform.position, dir, Color.red);
+
+        playerLook(lookInput) ;
+        if(isRunning)
+        {
+            moveSpeed = 7;
+        }
+        else
+        {
+            moveSpeed = 3;
+        }
+
+    }
+
+    //movement script
+    public void playerMove()
+    {
+        Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
+        Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
+        rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
+        anim.SetFloat("moveY", moveInput.y);
+        anim.SetFloat("moveSpeed", moveSpeed);
+        if (moveInput.x != 0)
+        {
+            idleDir = (int)moveInput.x;
+            anim.SetFloat("moveX", idleDir);
+        }
+
+        anim.SetBool("isWalking", true);
+        
+    }
+    public void playerHide()
+    {
+        isHidden = true;
+    }
+
+    public void playerLook(Vector2 directionIn)
+    {
+        float rotateSpeed = 80f;
+        if (directionIn.x > 0)
+        {
+            //transform.Rotate(-Vector3.up * rotateSpeed);
+            transform.Rotate(-Vector3.up * rotateSpeed * Time.deltaTime) ;
+        }
+        else if(directionIn.x < 0)
+        {
+            //transform.Rotate(Vector3.up * rotateSpeed);
+            transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+        }
+    }
+
+    public void playerThrow()
+    {
+        //entire sequence is a test on how exactly an item will be called and then executed for its function
+        isThrowing = true;
+        if(current.inventory.Count != 0  && current.inventory[equipedItemNum].data != phoneRef)
+        {
+            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            //computing direction to throw
+            Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
+            throwingDirection = Quaternion.Euler(0, -90, 0) * throwingDirection;
+
+            //instantiates items above players and then throws it
+            GameObject tempObj = Instantiate(current.inventory[equipedItemNum].data.prefab, spawnPosition, spawnRotation); 
+            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
+            current.Remove(current.inventory[0].data);  
+        }
+        
+    }
+
+    public void playerInteract()
+    {
+        Vector3 atAngle = this.transform.forward;
+        Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
+        Vector3 dir = spreadAngle * atAngle;
+        Debug.DrawRay(this.transform.position, dir, Color.red);
+        Vector3 halfExtents = new Vector3(1, 1, (transform.position).magnitude);
+        RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, itemMask);
+        for (int i = 0; i < hitObjects.Length; i++)
+        {
+            hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
+        }
+    }
+
+    public void openPhone()
+    {
+        GameObject tempObj;
+        if (current.inventory.Count != 0 && phoneActive == false)
+        {
+            //find phone item in inventory then instantiate
+            Vector3 spawnPosition = new Vector3(this.transform.position.x+2f, this.transform.position.y + 0.5f, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
+            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
+            phoneActive = true;
+        }
+        else
+        {
+            tempObj = FindObjectOfType<PlayerPhone>().GameObject();
+            tempObj.GetComponent<PlayerPhone>().ExitPhone();
+            phoneActive = false;
+        }
+
+    }
+
+    public void closePhone()
+    {
+        phoneActive = false;
+    }
+   
+}
