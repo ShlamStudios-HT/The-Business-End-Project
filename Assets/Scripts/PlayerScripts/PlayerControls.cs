@@ -8,12 +8,13 @@ using UnityEngine.InputSystem.XR;
 using static UnityEditor.Rendering.CameraUI;
 using static InventorySystem;
 using UnityEngine.EventSystems;
+using static QuickSlotManager;
 
 public class Player : MonoBehaviour
 {
     //[Header("Input Action Asset")]
     [SerializeField] public InputActionAsset playerControls;
-    [SerializeField] public PlayerInput inputManager;
+    [SerializeField] public static PlayerInput inputManager;
 
     [Header("Action Map Name References")]
     [SerializeField] private string actionMapName = "Gameplay";
@@ -70,7 +71,17 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
+        if(inputManager == null)
+        {
+            inputManager = this.GetComponent<PlayerInput>();
+        }
+        else
+        {
+            Destroy(inputManager.GameObject());
+            inputManager = this.GetComponent<PlayerInput>();
+        }
         playerControls = this.GetComponent<PlayerInput>().actions;
+        
 
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
         hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
@@ -139,6 +150,8 @@ public class Player : MonoBehaviour
         anim = this.GetComponentInChildren<Animator>();
         spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
         pcCollider = this.GetComponentInChildren<CapsuleCollider>();
+
+        inputManager.actions.FindActionMap("QuickslotMap").Enable();
         
     }
 
@@ -168,6 +181,20 @@ public class Player : MonoBehaviour
             moveSpeed = 3;
         }
 
+        //if (QuickManager.slotPositions[0]!= null)
+        //{
+        //    inputManager.actions["UseTwo"].performed += ctx => UseItem(QuickSlotManager.QuickManager.slotPositions[0].GetComponent<QuickSlotScript>().itemOriginal.data);
+        //}
+        ////grabs the item slot item reference data 
+        //if (QuickManager.slotPositions[1] != null)
+        //{
+        //    inputManager.actions["UseThree"].performed += ctx => UseItem(QuickSlotManager.QuickManager.slotPositions[1].GetComponent<QuickSlotScript>().itemOriginal.data);
+        //}
+        //if (QuickManager.slotPositions[2] != null)
+        //{
+        //    inputManager.actions["UseFour"].performed += ctx => UseItem(QuickSlotManager.QuickManager.slotPositions[3].GetComponent<QuickSlotScript>().itemOriginal.data);
+        //}
+        
     }
 
     //movement script
@@ -269,7 +296,20 @@ public class Player : MonoBehaviour
         for (int i = 0; i < hitObjects.Length; i++)
         {
             hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
+            Debug.Log(current.inventory.Count);
         }
+    }
+
+    public void UseItem(InventoryItemData item)
+    {
+        if (current.inventory.Count > 0)
+        {
+            Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            GameObject tempObj = Instantiate(current.Get(item).data.prefab, spawnPosition, spawnRotation);
+            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
+        }
+        
     }
 
     public void openPhone()

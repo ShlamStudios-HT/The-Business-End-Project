@@ -28,6 +28,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
         {
             canvas.gameObject.SetActive(false);
             isActive = false;
+            ExitPhone();
         }
     }
 

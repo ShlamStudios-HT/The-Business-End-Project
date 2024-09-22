@@ -1,0 +1,55 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using static InventorySystem;
+
+public class InventoryManager : MonoBehaviour
+{
+    public GameObject slotPrefab;
+    public List<GameObject> slotPositions;
+    public GameObject parentOpenInventory;
+    int positionNum = 0;
+    // Start is called before the first frame update
+    void Start()
+    {
+        //InventorySystem.current.onInventoryChangedEvent += OnUpdateInventory;
+    }
+    
+
+    public void OnUpdateInventory()
+    {
+        foreach(Transform t in transform)
+        {
+            if(t.GetComponent<SlotField>() != null)
+            {
+                Destroy(t.gameObject);
+            }
+        }
+        DrawInventory();
+        positionNum = 0;
+    }
+
+    public void DrawInventory()
+    {
+        foreach(InventoryItem item in InventorySystem.current.inventory)
+        {
+            AddInventorySlot(item);
+        }
+    }
+
+    public void AddInventorySlot(InventoryItem item)
+    {
+        GameObject obj = Instantiate(slotPrefab);
+        obj.transform.SetParent(parentOpenInventory.transform, false);
+
+        SlotField slot = obj.GetComponent<SlotField>();
+        slot.transform.position = slotPositions[positionNum].transform.position;
+        positionNum++;
+        slot.Set(item);
+
+    }
+    // Update is called once per frame
+    void Update()
+    { 
+    }
+}

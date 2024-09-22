@@ -19,9 +19,11 @@ public class InventorySystem : MonoBehaviour
     int inventoryMaxSize = 12;
     private void Awake()
     {
+        
         current = this;
         inventory = new List<InventoryItem>();
         m_itemDictionary = new Dictionary<InventoryItemData, InventoryItem>();
+        
 
     }
 
