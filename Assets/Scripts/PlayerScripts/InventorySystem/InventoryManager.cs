@@ -18,8 +18,9 @@ public class InventoryManager : MonoBehaviour
 
     public void OnUpdateInventory()
     {
-        foreach(Transform t in transform)
+        foreach(Transform t in parentOpenInventory.transform)
         {
+            Debug.Log("This is the transform for item: " +t.gameObject.ToString());
             if(t.GetComponent<SlotField>() != null)
             {
                 Destroy(t.gameObject);

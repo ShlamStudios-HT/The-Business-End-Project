@@ -8,17 +8,24 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     public Rigidbody body;
     public SpriteRenderer sRenderer; //for the breaking animation that plays
     public Sprite[] sprites;
+    public ItemObject waterBottleRef;
     
 
     void Awake()
     {
         body = GetComponent<Rigidbody>();
         sRenderer = GetComponent<SpriteRenderer>();
+        waterBottleRef = this.GetComponent<ItemObject>();
     }
     public void Use()
     {
+        //item needs to use its function first before it can be destroyed due to the fact that by "Using the waterbottle" players are equipping it for throwing
         Debug.Log("Waterbottle used!");
-        current.inventory.Remove(this.GetComponent<InventoryItem>());
+        //sets waterbottle as eqipped throwing item
+        Player player = Object.FindAnyObjectByType<Player>(); 
+        player.equipedItemNum = waterBottleRef.referenceItem;
+        Destroy(this.gameObject); 
+        
     }
 
 
@@ -38,6 +45,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
         {
             body.velocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
+            body.isKinematic = true; //keep this until the script for shattering objects works or is implemented
         }
 
         //add a reaction to when it collides with the enemies on fire (may use tag system or something else)

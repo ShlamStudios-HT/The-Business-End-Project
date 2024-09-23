@@ -5,6 +5,9 @@ using UnityEngine.UI;
 using static InventorySystem;
 using TMPro;
 using UnityEngine.InputSystem;
+using static InputManager;
+using UnityEngine.EventSystems;
+using static UnityEditor.Progress;
 
 
 
@@ -27,19 +30,17 @@ public class QuickSlotScript : MonoBehaviour
     public InventoryItem itemOriginal;
     public int slotNum; //to change for the different slots
 
-    
+    public void Start()
+    {
+        inputManager.GetComponent<PlayerInput>().actions.FindActionMap("QuickslotMap").Enable();
+    }
 
-    
+
     public void Set(InventoryItem item)
     {
         m_icon.sprite = item.data.icon;
         itemOriginal = item; //so it can be used in another method
 
-        //if(item.stackSize <= 1)
-        //{
-        //    m_stackObj.SetActive(false); //when items don't exist then there won't be an icon for it
-        //    return;
-        //}
 
         m_stackLabel.text = item.stackSize.ToString(); //shows the amount the player owns of that item
     }
@@ -49,7 +50,11 @@ public class QuickSlotScript : MonoBehaviour
     {
         if(itemOriginal.stackSize>=1)
         {
-            GameObject ob = itemOriginal.data.prefab;
+            
+            Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            GameObject tempObj = Instantiate(itemOriginal.data.prefab, spawnPosition, spawnRotation);
+            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
 
             Set(itemOriginal);
         }
@@ -59,6 +64,18 @@ public class QuickSlotScript : MonoBehaviour
     //sets the input actions to each key and allow them to call upon the useItem method
     public void Update()
     {
-       
+        
+        if (slotNum == 0)
+        {
+            inputManager.GetComponent<PlayerInput>().actions["UseTwo"].performed += ctx => usingButtonAction();
+        }
+        else if (slotNum == 1)
+        {
+            inputManager.GetComponent<PlayerInput>().actions["UseThree"].performed += ctx => usingButtonAction();
+        }
+        else if (slotNum == 2)
+        {
+            inputManager.GetComponent<PlayerInput>().actions["UseFour"].performed += ctx => usingButtonAction();
+        }
     }
 }

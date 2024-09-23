@@ -67,7 +67,7 @@ public class Cutout : MonoBehaviour
                 if(isHittingPlayer != true)
                 {
                     materials[m].SetVector("_CutoutPos", cutoutPos);
-                    materials[m].SetFloat("_CutoutSize", 0.1f);
+                    materials[m].SetFloat("_CutoutSize", 0.4f);
                     materials[m].SetFloat("_FalloffSize", 0.05f);
                     //Debug.Log("Making walls invisible");
                 }

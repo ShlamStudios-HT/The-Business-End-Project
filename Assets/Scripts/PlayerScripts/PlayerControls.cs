@@ -9,12 +9,13 @@ using static UnityEditor.Rendering.CameraUI;
 using static InventorySystem;
 using UnityEngine.EventSystems;
 using static QuickSlotManager;
+using static InputManager;
 
 public class Player : MonoBehaviour
 {
     //[Header("Input Action Asset")]
     [SerializeField] public InputActionAsset playerControls;
-    [SerializeField] public static PlayerInput inputManager;
+    
 
     [Header("Action Map Name References")]
     [SerializeField] private string actionMapName = "Gameplay";
@@ -66,21 +67,13 @@ public class Player : MonoBehaviour
     public int moveSpeed = 5;
 
     //finds the index of the equipped item 
-    public int equipedItemNum;
+    public InventoryItemData equipedItemNum;
     public InventoryItemData phoneRef;
 
     void Awake()
     {
-        if(inputManager == null)
-        {
-            inputManager = this.GetComponent<PlayerInput>();
-        }
-        else
-        {
-            Destroy(inputManager.GameObject());
-            inputManager = this.GetComponent<PlayerInput>();
-        }
-        playerControls = this.GetComponent<PlayerInput>().actions;
+        
+        playerControls = inputManager.GetComponent<PlayerInput>().actions;
         
 
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
@@ -151,7 +144,6 @@ public class Player : MonoBehaviour
         spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
         pcCollider = this.GetComponentInChildren<CapsuleCollider>();
 
-        inputManager.actions.FindActionMap("QuickslotMap").Enable();
         
     }
 
@@ -181,19 +173,6 @@ public class Player : MonoBehaviour
             moveSpeed = 3;
         }
 
-        //if (QuickManager.slotPositions[0]!= null)
-        //{
-        //    inputManager.actions["UseTwo"].performed += ctx => UseItem(QuickSlotManager.QuickManager.slotPositions[0].GetComponent<QuickSlotScript>().itemOriginal.data);
-        //}
-        ////grabs the item slot item reference data 
-        //if (QuickManager.slotPositions[1] != null)
-        //{
-        //    inputManager.actions["UseThree"].performed += ctx => UseItem(QuickSlotManager.QuickManager.slotPositions[1].GetComponent<QuickSlotScript>().itemOriginal.data);
-        //}
-        //if (QuickManager.slotPositions[2] != null)
-        //{
-        //    inputManager.actions["UseFour"].performed += ctx => UseItem(QuickSlotManager.QuickManager.slotPositions[3].GetComponent<QuickSlotScript>().itemOriginal.data);
-        //}
         
     }
 
@@ -269,7 +248,7 @@ public class Player : MonoBehaviour
     {
         //entire sequence is a test on how exactly an item will be called and then executed for its function
         isThrowing = true;
-        if(current.inventory.Count != 0  && current.inventory[equipedItemNum].data != phoneRef)
+        if(current.inventory.Count != 0  && equipedItemNum != phoneRef)
         {
             Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
             Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
@@ -278,7 +257,7 @@ public class Player : MonoBehaviour
             throwingDirection = Quaternion.Euler(0, -90, 0) * throwingDirection;
 
             //instantiates items above players and then throws it
-            GameObject tempObj = Instantiate(current.inventory[equipedItemNum].data.prefab, spawnPosition, spawnRotation); 
+            GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation); 
             ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
             current.Remove(current.inventory[0].data);  
         }
@@ -315,7 +294,7 @@ public class Player : MonoBehaviour
     public void openPhone()
     {
         GameObject tempObj;
-        if (current.inventory.Count != 0 && phoneActive == false)
+        if (current.inventory.Count != 0 && phoneActive == false && current.Get(phoneRef) != null)
         {
             //find phone item in inventory then instantiate
             Vector3 spawnPosition = new Vector3(this.transform.position.x+2f, -1000, this.transform.position.z);
@@ -324,7 +303,7 @@ public class Player : MonoBehaviour
             ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
             phoneActive = true;
         }
-        else
+        else if(current.Get(phoneRef) != null)
         {
             tempObj = FindObjectOfType<PlayerPhone>().GameObject();
             tempObj.GetComponent<PlayerPhone>().ExitPhone();

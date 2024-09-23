@@ -47,17 +47,17 @@ public class SlotField : MonoBehaviour
 
     public void setQuickSlotTwo()
     {
-        QuickManager.slotPositions[1].gameObject.GetComponent<QuickSlotScript>().Set(itemOriginal);
+        QuickManager.slotPositions[0].gameObject.GetComponent<QuickSlotScript>().Set(itemOriginal);
     }
 
     public void setQuickSlotThree()
     {
-        QuickManager.slotPositions[2].gameObject.GetComponent<QuickSlotScript>().Set(itemOriginal);
+        QuickManager.slotPositions[1].gameObject.GetComponent<QuickSlotScript>().Set(itemOriginal);
     }
 
     public void setQuickSlotFour()
     {
-        QuickManager.slotPositions[3].gameObject.GetComponent<QuickSlotScript>().Set(itemOriginal);
+        QuickManager.slotPositions[2].gameObject.GetComponent<QuickSlotScript>().Set(itemOriginal);
     }
     public void usingButtonAction()
     {
