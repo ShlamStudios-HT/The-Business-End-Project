@@ -72,8 +72,8 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
-        
-        playerControls = inputManager.GetComponent<PlayerInput>().actions;
+
+        //playerControls = playerManager.actions;
         
 
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
