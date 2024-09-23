@@ -13,11 +13,8 @@ public class InputManager : MonoBehaviour
         if (inputManager != null) { 
             Destroy(inputManager);
         }
-        else
-        {
-            inputManager = this;
-            playerManager = this.GetComponent<PlayerInput>();
-        }
+        inputManager = this;
+        playerManager = this.GetComponent<PlayerInput>();
     }
 
     public void switchMap()
