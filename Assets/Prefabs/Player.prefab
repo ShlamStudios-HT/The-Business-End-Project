@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 8535988993940825136}
   - component: {fileID: 4171104131861813787}
   - component: {fileID: 4019230813230873130}
+  - component: {fileID: 5498090720338903589}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -171,6 +172,7 @@ MonoBehaviour:
   inventoryActive: 0
   idleDir: 0
   moveSpeed: 3
+  defaultSound: 3
   equipedItemNum: {fileID: 0}
   phoneRef: {fileID: 11400000, guid: 54957fba16bbebb4b8d04c4e74c0036d, type: 2}
 --- !u!54 &4171104131861813787
@@ -223,3 +225,16 @@ CapsuleCollider:
   m_Height: 3.5473173
   m_Direction: 1
   m_Center: {x: 0, y: -0.6789588, z: 0.07253164}
+--- !u!114 &5498090720338903589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4581819048297813818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 497479cc417932c428af6a9271697102, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundLevel: 3

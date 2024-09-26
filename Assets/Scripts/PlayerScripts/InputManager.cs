@@ -10,7 +10,8 @@ public class InputManager : MonoBehaviour
 
     void Awake()
     {
-        if (inputManager != null) { 
+        if (inputManager != null) {
+            Destroy(gameObject);
             Destroy(inputManager);
         }
         inputManager = this;

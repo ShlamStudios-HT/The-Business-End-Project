@@ -54,6 +54,7 @@ public class Player : MonoBehaviour
     Animator anim;
     SpriteRenderer spriteRenderer;
     CapsuleCollider pcCollider; //in order to change the detection radius of the player when they are crouched
+    SoundEmitter soundEmitter; //emits sounds for when players walk
     public GameObject inventoryMenu;
 
     public bool isRunning { get; private set; }
@@ -67,7 +68,7 @@ public class Player : MonoBehaviour
     public int idleDir;
 
     public int moveSpeed = 5;
-
+    public int defaultSound = 3;
     //finds the index of the equipped item 
     public InventoryItemData equipedItemNum;
     public InventoryItemData phoneRef;
@@ -145,6 +146,7 @@ public class Player : MonoBehaviour
         anim = this.GetComponentInChildren<Animator>();
         spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
         pcCollider = this.GetComponentInChildren<CapsuleCollider>();
+        soundEmitter = this.GetComponentInChildren<SoundEmitter>();
 
         inputManager.GetComponent<PlayerInput>().actions.FindActionMap("UI").Enable();
     }
@@ -159,7 +161,9 @@ public class Player : MonoBehaviour
         if(moveInput == Vector2.zero)
         {
             anim.SetBool("isWalking", false);
+            soundEmitter.soundLevel = 0;
         }
+        
         Vector3 atAngle = this.transform.forward;
         Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
         Vector3 dir = spreadAngle * atAngle;
@@ -169,10 +173,13 @@ public class Player : MonoBehaviour
         if(isRunning)
         {
             moveSpeed = 7;
+            soundEmitter.soundLevel = 7;
+            soundEmitter.EmitSound();
         }
         else
         {
             moveSpeed = 3;
+            soundEmitter.soundLevel = defaultSound;
         }
 
         
@@ -191,7 +198,7 @@ public class Player : MonoBehaviour
             idleDir = (int)moveInput.x;
             anim.SetFloat("moveX", idleDir);
         }
-
+        
         anim.SetBool("isWalking", true);
         
     }
