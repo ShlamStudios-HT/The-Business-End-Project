@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class PlayerPhone : MonoBehaviour, IUseEvent
 {
     public GameObject canvas;
     public bool isActive;
+
+    public Button button;
 
     void Start()
     {   
@@ -15,6 +19,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     void Awake()
     {
         canvas.gameObject.SetActive(isActive);
+        button.Select();
     }
     public void Use()
     {

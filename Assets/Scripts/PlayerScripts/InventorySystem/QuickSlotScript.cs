@@ -65,15 +65,15 @@ public class QuickSlotScript : MonoBehaviour
     public void Update()
     {
         
-        if (slotNum == 0)
+        if (slotNum == 0 && m_stackLabel.text != "0")
         {
             inputManager.GetComponent<PlayerInput>().actions["UseTwo"].performed += ctx => usingButtonAction();
         }
-        else if (slotNum == 1)
+        else if (slotNum == 1 && m_stackLabel.text != "0")
         {
             inputManager.GetComponent<PlayerInput>().actions["UseThree"].performed += ctx => usingButtonAction();
         }
-        else if (slotNum == 2)
+        else if (slotNum == 2 && m_stackLabel.text != "0")
         {
             inputManager.GetComponent<PlayerInput>().actions["UseFour"].performed += ctx => usingButtonAction();
         }

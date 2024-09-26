@@ -1227,6 +1227,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2950417004383613232, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3372296214532351825, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_Colors.m_NormalColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213510243897044143, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_Colors.m_NormalColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5852993340686575653, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5852993340686575653, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -50424372, guid: b1e3ee2685e4732449e74bdb6e1df7e1, type: 3}
+    - target: {fileID: 5852993340686575653, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5860308475189841274, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1268,12 +1292,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_Colors.m_NormalColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1214360623}
     - target: {fileID: 6946646640096533047, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_Name
       value: June's Phone
+      objectReference: {fileID: 0}
+    - target: {fileID: 8033441555382743598, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2981
+      objectReference: {fileID: 0}
+    - target: {fileID: 8033441555382743598, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 72
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

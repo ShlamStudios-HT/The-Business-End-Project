@@ -10,6 +10,8 @@ using static InventorySystem;
 using UnityEngine.EventSystems;
 using static QuickSlotManager;
 using static InputManager;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
@@ -82,8 +84,8 @@ public class Player : MonoBehaviour
         throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
         interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
         runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
-        phoneAction = playerControls.FindActionMap(actionMapName).FindAction(pPhone);
-        inventoryAction = playerControls.FindActionMap(actionMapName).FindAction(pInventory);
+        phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
+        inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
 
         RegisterInputActions();
     }
@@ -144,7 +146,7 @@ public class Player : MonoBehaviour
         spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
         pcCollider = this.GetComponentInChildren<CapsuleCollider>();
 
-        
+        inputManager.GetComponent<PlayerInput>().actions.FindActionMap("UI").Enable();
     }
 
     // Update is called once per frame
@@ -302,19 +304,24 @@ public class Player : MonoBehaviour
             tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
             ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
             phoneActive = true;
+            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
         }
         else if(current.Get(phoneRef) != null)
         {
             tempObj = FindObjectOfType<PlayerPhone>().GameObject();
             tempObj.GetComponent<PlayerPhone>().ExitPhone();
             phoneActive = false;
+            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
         }
-
+        
+        
+        
     }
 
     public void closePhone()
     {
         phoneActive = false;
+        inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
     }
 
     //method to opening up an inventory UI which may be attached to the player
@@ -324,13 +331,17 @@ public class Player : MonoBehaviour
         {
             inventoryMenu.SetActive(true);
             inventoryActive = true;
-            
+            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+
         }
         else
         {
             inventoryMenu.SetActive(false);
             inventoryActive = false;
+            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
         }
+
+        playerManager.SwitchCurrentActionMap(actionMapName);
     }
 
 }

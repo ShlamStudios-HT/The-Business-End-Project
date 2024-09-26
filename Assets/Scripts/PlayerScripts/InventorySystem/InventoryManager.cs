@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using static InventorySystem;
 
 public class InventoryManager : MonoBehaviour
@@ -9,12 +10,19 @@ public class InventoryManager : MonoBehaviour
     public List<GameObject> slotPositions;
     public GameObject parentOpenInventory;
     int positionNum = 0;
+
+    public Toggle firstSelect;
     // Start is called before the first frame update
     void Start()
     {
         //InventorySystem.current.onInventoryChangedEvent += OnUpdateInventory;
     }
-    
+
+    private void Awake()
+    {
+        firstSelectedItem();
+    }
+
 
     public void OnUpdateInventory()
     {
@@ -32,8 +40,10 @@ public class InventoryManager : MonoBehaviour
 
     public void DrawInventory()
     {
+        
         foreach(InventoryItem item in InventorySystem.current.inventory)
         {
+            
             AddInventorySlot(item);
         }
     }
@@ -48,6 +58,15 @@ public class InventoryManager : MonoBehaviour
         positionNum++;
         slot.Set(item);
 
+        firstSelect = slot.button;
+
+    }
+
+    public void firstSelectedItem()
+    {
+        if (firstSelect != null) {
+            firstSelect.Select();
+        }
     }
     // Update is called once per frame
     void Update()

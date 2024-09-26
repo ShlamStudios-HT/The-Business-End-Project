@@ -23,6 +23,7 @@ public class SlotField : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI m_stackLabel; //shows the label of how many
 
+    public Toggle button;
     
 
     public InventoryItem itemOriginal;
@@ -73,4 +74,8 @@ public class SlotField : MonoBehaviour
         ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
     }
 
+    public void pickButton(Button b)
+    {
+        b.Select();
+    }
 }
