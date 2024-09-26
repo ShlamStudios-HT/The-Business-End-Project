@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static UniversalLevelManager;
 
 public class PlayerPhone : MonoBehaviour, IUseEvent
 {
@@ -11,6 +12,8 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     public bool isActive;
 
     public Button button;
+
+    public int currentLevel;
 
     void Start()
     {   
@@ -58,6 +61,8 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     //method for the light system to control what lights are on, may need new script but for now
     public void LightSystem()
     {
-
+        if (levelInstance.floorMaps.Count > 0) {
+            levelInstance.openMap();
+        }
     }
 }

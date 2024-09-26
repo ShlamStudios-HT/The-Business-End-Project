@@ -10,6 +10,7 @@ using static InventorySystem;
 using UnityEngine.EventSystems;
 using static QuickSlotManager;
 using static InputManager;
+using static UniversalLevelManager;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 
@@ -172,13 +173,13 @@ public class Player : MonoBehaviour
         playerLook(lookInput) ;
         if(isRunning)
         {
-            moveSpeed = 7;
+            moveSpeed = 7 * (int)levelInstance.universalSpeed;
             soundEmitter.soundLevel = 7;
             soundEmitter.EmitSound();
         }
         else
         {
-            moveSpeed = 3;
+            moveSpeed = 3 * (int)levelInstance.universalSpeed;
             soundEmitter.soundLevel = defaultSound;
         }
 
