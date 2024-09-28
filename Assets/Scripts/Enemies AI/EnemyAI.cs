@@ -10,8 +10,12 @@ public class EnemyAI : MonoBehaviour
     public float moveSpeed = 3.5f;         // Movement speed toward the sound
     public int minimumSoundLevel = 3;      // Minimum sound level that the enemy can hear
 
+    [Header("Patrolling Settings")]
+    public Transform[] patrolPoints;       // Array of patrol points
+    private int currentPatrolIndex = 0;    // Current patrol point index
+    public float patrolWaitTime = 2f;      // Wait time at each patrol point
+
     [Header("Other Settings")]
-    public Transform patrolTarget;         // A patrol point for idle behavior
     public LayerMask playerLayer;          // Layer for the player
     public LayerMask obstructionLayer;     // Obstacles that block vision (walls, etc.)
 
@@ -20,6 +24,7 @@ public class EnemyAI : MonoBehaviour
     private int lastHeardSoundLevel = 0;   // Track the sound level of the last heard sound
     private NavMeshAgent agent;
     private Transform player;
+    private float patrolTimer = 0f;        // Timer to track wait time at patrol points
 
     private void Start()
     {
@@ -88,12 +93,25 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    // Patrol behavior when no sound is heard or player is not seen
+    // Patrol between multiple points
     private void Patrol()
     {
-        if (patrolTarget != null)
+        if (patrolPoints.Length == 0) return;
+
+        // Set the destination to the current patrol point
+        agent.SetDestination(patrolPoints[currentPatrolIndex].position);
+
+        // Check if the enemy reached the patrol point
+        if (agent.remainingDistance <= agent.stoppingDistance)
         {
-            agent.SetDestination(patrolTarget.position);
+            patrolTimer += Time.deltaTime;
+
+            // Wait at the patrol point before moving to the next one
+            if (patrolTimer >= patrolWaitTime)
+            {
+                currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length; // Loop back to the first point
+                patrolTimer = 0f;
+            }
         }
     }
 
