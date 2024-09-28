@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
+    public static CameraFollow mainCamera;
+
     [SerializeField]
     private Transform target;
 
@@ -16,6 +18,17 @@ public class CameraFollow : MonoBehaviour
     [SerializeField]
     private bool lookAt = true;
 
+    private void Awake()
+    {
+        if (mainCamera != null) {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            mainCamera = this;
+            DontDestroyOnLoad(gameObject);
+        }
+    }
     private void Update()
     {
         Refresh();

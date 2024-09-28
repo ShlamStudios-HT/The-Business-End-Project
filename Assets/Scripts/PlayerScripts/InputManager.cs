@@ -11,10 +11,13 @@ public class InputManager : MonoBehaviour
     void Awake()
     {
         if (inputManager != null) {
-            Destroy(gameObject);
-            Destroy(inputManager);
+            Destroy(this.gameObject);
         }
-        inputManager = this;
+        else
+        {
+            inputManager = this;
+            DontDestroyOnLoad(this.gameObject);
+        }
         playerManager = this.GetComponent<PlayerInput>();
     }
 
