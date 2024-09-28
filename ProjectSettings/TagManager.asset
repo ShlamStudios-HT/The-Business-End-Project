@@ -8,6 +8,7 @@ TagManager:
   - Walls
   - Doors
   - Item
+  - Light
   layers:
   - Default
   - TransparentFX

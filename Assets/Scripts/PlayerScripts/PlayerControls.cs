@@ -289,7 +289,7 @@ public class Player : MonoBehaviour
             Debug.Log(current.inventory.Count);
         }
 
-        RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, doorMask);
+        RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
         for (int i = 0; i < doorObjects.Length; i++)
         {
             Vector3 destination = doorObjects[i].transform.GetComponent<TeleportScript>().destination;
