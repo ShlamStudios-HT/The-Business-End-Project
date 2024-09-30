@@ -167,6 +167,9 @@ MonoBehaviour:
   itemMask:
     serializedVersion: 2
     m_Bits: 128
+  doorMask:
+    serializedVersion: 2
+    m_Bits: 256
   inventoryMenu: {fileID: 0}
   phoneActive: 0
   inventoryActive: 0

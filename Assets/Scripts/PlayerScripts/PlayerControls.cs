@@ -34,6 +34,7 @@ public class Player : MonoBehaviour
     [SerializeField] private string pInventory = "Inventory";
 
     [SerializeField] private LayerMask itemMask;
+    [SerializeField] private LayerMask doorMask;
 
     private InputAction moveAction;
     private InputAction hideAction;
@@ -286,6 +287,15 @@ public class Player : MonoBehaviour
         {
             hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
             Debug.Log(current.inventory.Count);
+        }
+
+        RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
+        for (int i = 0; i < doorObjects.Length; i++)
+        {
+            Vector3 destination = doorObjects[i].transform.GetComponent<TeleportScript>().destination;
+            this.gameObject.transform.position = destination;
+            Debug.Log("Teleporting player to " + destination.ToString());
+            
         }
     }
 

@@ -6,10 +6,13 @@ using static InventorySystem;
 
 public class InventoryManager : MonoBehaviour
 {
+    public static InventoryManager inventoryManagerInstance;
+
     public GameObject slotPrefab;
     public List<GameObject> slotPositions;
     public GameObject parentOpenInventory;
     int positionNum = 0;
+
 
     public Toggle firstSelect;
     // Start is called before the first frame update
@@ -20,6 +23,16 @@ public class InventoryManager : MonoBehaviour
 
     private void Awake()
     {
+        if(inventoryManagerInstance != null)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            DontDestroyOnLoad(this.gameObject);
+            inventoryManagerInstance = this;
+        }
+
         firstSelectedItem();
     }
 

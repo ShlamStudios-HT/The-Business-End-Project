@@ -13,7 +13,6 @@ using static UnityEditor.Progress;
 
 public class QuickSlotScript : MonoBehaviour
 {
-  
 
     [SerializeField]
     private Image m_icon; //the icon for the item
@@ -34,6 +33,7 @@ public class QuickSlotScript : MonoBehaviour
     {
         inputManager.GetComponent<PlayerInput>().actions.FindActionMap("QuickslotMap").Enable();
     }
+
 
 
     public void Set(InventoryItem item)

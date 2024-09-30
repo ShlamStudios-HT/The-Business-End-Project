@@ -986,6 +986,7 @@ MonoBehaviour:
   canvas: {fileID: 2950417004383613232}
   isActive: 0
   button: {fileID: 3372296214532351825}
+  currentLevel: 0
 --- !u!1 &7856213923273118014
 GameObject:
   m_ObjectHideFlags: 0
