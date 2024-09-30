@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.41362587, g: 0.4701112, b: 0.6132076, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -411,6 +411,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: de76b22cab7044848ac3edc943b6dd2b, type: 3}
+--- !u!1001 &1065525167
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -17.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 152.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -59
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3565084229388374801, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_Name
+      value: DeskJockey (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
 --- !u!1001 &1223565837
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -844,6 +901,75 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1001 &1815969344
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.27454
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 152.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -44.976307
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855237714848609562, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3565084229388374801, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_Name
+      value: DeskJockey
+      objectReference: {fileID: 0}
+    - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: playerLayer.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: obstructionLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: patrolPoints.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
 --- !u!1001 &1905423026
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1298,3 +1424,5 @@ SceneRoots:
   - {fileID: 9099914187993350260}
   - {fileID: 710931489}
   - {fileID: 1905423026}
+  - {fileID: 1815969344}
+  - {fileID: 1065525167}
