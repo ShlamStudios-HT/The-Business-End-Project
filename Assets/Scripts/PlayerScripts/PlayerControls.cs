@@ -187,8 +187,15 @@ public class Player : MonoBehaviour
             soundEmitter.soundLevel = defaultSound;
         }
 
-        
 
+        if (isHidden)
+        {
+            anim.SetBool("isHiding", true);
+        }
+        else if (!isHidden)
+        {
+            anim.SetBool("isHiding", false);
+        }
         
     }
 
@@ -229,11 +236,8 @@ public class Player : MonoBehaviour
         pcCollider.height = 1.9f;
         pcCollider.center = new Vector3(0, -1.4f, 0.07253164f);
 
-        StartCoroutine(transitionCrouch(5f));
+        anim.SetTrigger("CrouchTrigger");
 
-        //crouch animation here (undo the comments when animations are in place)
-        anim.SetBool("isHiding", true);
-        
     }
 
     public void playerNotHidden()
@@ -243,10 +247,6 @@ public class Player : MonoBehaviour
         pcCollider.height = 3.521872f;
         pcCollider.center = new Vector3(0, -0.6789588f, 0.07253164f);
 
-        StartCoroutine(transitionCrouch(5f));
-
-        //undo the crouch animation state (undo the comment when animations are set in
-        anim.SetBool("isHiding", false);
     }
 
     public void playerLook(Vector2 directionIn)

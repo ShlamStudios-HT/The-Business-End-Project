@@ -1064,6 +1064,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: DeskJockey
       objectReference: {fileID: 0}
+    - target: {fileID: 4303696055220847295, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ca0904ba80560ad4fb57af4ac250c1e1, type: 3}
+    - target: {fileID: 4303696055220847295, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: e6a9947cc4f634444b402b1409d84754, type: 2}
     - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
       propertyPath: playerLayer.m_Bits
       value: 8
