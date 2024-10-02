@@ -314,6 +314,7 @@ public class Player : MonoBehaviour
         
     }
 
+    //instantiates a phone object somewhere and then shows the canvas tied to that phone object
     public void openPhone()
     {
         GameObject tempObj;
@@ -327,7 +328,7 @@ public class Player : MonoBehaviour
             phoneActive = true;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
         }
-        else if(current.Get(phoneRef) != null)
+        else if(current.Get(phoneRef) != null) //only activates if you have a phone so that errors do no occur when players do not have one but try to access the feature
         {
             tempObj = FindObjectOfType<PlayerPhone>().GameObject();
             tempObj.GetComponent<PlayerPhone>().ExitPhone();

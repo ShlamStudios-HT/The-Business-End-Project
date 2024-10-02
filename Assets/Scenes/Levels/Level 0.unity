@@ -266,6 +266,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8860354664692678941, guid: b99045059209f544aad04ee19d899800, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1007,6 +1011,10 @@ PrefabInstance:
       propertyPath: lightbulb
       value: 
       objectReference: {fileID: 853006372}
+    - target: {fileID: 8860354664692678941, guid: b99045059209f544aad04ee19d899800, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1059,26 +1067,6 @@ PrefabInstance:
     - target: {fileID: 5860308475189841274, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1731570819}
-    - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ExitPhone
-      objectReference: {fileID: 0}
-    - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: LightSystem
-      objectReference: {fileID: 0}
-    - target: {fileID: 6696930885760032374, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PlayerPhone, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6946646640096533047, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_Name
@@ -1450,17 +1438,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: b92d5ca0cee433f4d894c16c1fd7ae81, type: 3}
---- !u!114 &1731570819 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2874782622672510439, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
-  m_PrefabInstance: {fileID: 1518599844}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ab722ad739f9fe4cb2f8e2dbc1b96ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1753110237
 GameObject:
   m_ObjectHideFlags: 0
@@ -2097,21 +2074,9 @@ PrefabInstance:
       value: Lobby Door
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: destination.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: doorDestination
       value: 
       objectReference: {fileID: 1613020445}
-    - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.1296651
-      objectReference: {fileID: 0}
-    - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.9688945
-      objectReference: {fileID: 0}
     - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.18
