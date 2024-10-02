@@ -29,6 +29,10 @@ public class UniversalLevelManager : MonoBehaviour
         {
             levelInstance = this;
         }
+
+        FloorMap thisFloorMap = FindAnyObjectByType(typeof(FloorMap)) as FloorMap;
+        floorMaps.Add(thisFloorMap);
+        currentLevel = 0;
     }
 
     public void pauseGame()
@@ -46,5 +50,10 @@ public class UniversalLevelManager : MonoBehaviour
     public void openMap()
     {
         floorMaps[currentLevel].openLightMap();
+    }
+
+    public void closeMap()
+    {
+        floorMaps[currentLevel].mapCanvas.enabled = false;
     }
 }

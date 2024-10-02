@@ -15,6 +15,8 @@ public class InventoryManager : MonoBehaviour
 
 
     public Toggle firstSelect;
+    public GameObject openInventoryObj;
+
     // Start is called before the first frame update
     void Start()
     {
