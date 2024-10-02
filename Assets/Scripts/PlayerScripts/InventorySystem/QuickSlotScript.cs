@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine.InputSystem;
 using static InputManager;
 using UnityEngine.EventSystems;
-using static UnityEditor.Progress;
+//using static UnityEditor.Progress;
 
 
 
