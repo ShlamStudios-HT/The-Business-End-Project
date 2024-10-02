@@ -954,6 +954,10 @@ PrefabInstance:
       value: DeskJockey
       objectReference: {fileID: 0}
     - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: detectionRange
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
       propertyPath: playerLayer.m_Bits
       value: 8
       objectReference: {fileID: 0}

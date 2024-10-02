@@ -568,6 +568,7 @@ MonoBehaviour:
   - {fileID: 228454904}
   - {fileID: 390695928}
   patrolWaitTime: 2
+  memoryDuration: 3
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -1402,6 +1403,10 @@ PrefabInstance:
     - target: {fileID: 3565084229388374801, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
       propertyPath: m_Name
       value: DeskJockey
+      objectReference: {fileID: 0}
+    - target: {fileID: 6445303669800129954, guid: 7af73d9ebef56d945ace1e994acc44dd, type: 3}
+      propertyPath: detectionRange
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
