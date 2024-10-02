@@ -4,15 +4,12 @@ using UnityEngine;
 
 public class PatrolPylonGizmo : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public Color gizmoColor = Color.cyan; // Color for the gizmo
+    public float gizmoRadius = 0.5f;      // Radius for the gizmo sphere
 
-    // Update is called once per frame
-    void Update()
+    private void OnDrawGizmos()
     {
-        
+        Gizmos.color = gizmoColor;
+        Gizmos.DrawSphere(transform.position, gizmoRadius); // Draw a sphere at the pylon's position
     }
 }
