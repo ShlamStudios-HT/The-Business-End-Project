@@ -18,39 +18,36 @@ public class DialogueBox : MonoBehaviour
     [Space]
     public float TextSpeed;
 
-    // Coordinates or bounds within which the player can start the dialogue
     public Vector3 allowedPosition;
-    public float allowedRange = 1f; // Range within which the player must be to trigger dialogue
+    public float allowedRange = 1f; 
 
     private bool CanContinue;
     private int DialogueIndex;
-    private bool dialogueStarted = false;  // Track if dialogue has started
+    private bool dialogueStarted = false;  
 
-    // Reference to the player GameObject
     public GameObject player;
 
-    // Start is called before the first frame update
     void Start()
     {
-        // Disable UI elements at the start
+        
         SetUIElementsActive(false);
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
         SkipIndicator.enabled = CanContinue;
 
-        // Only allow dialogue to start if the player is within the allowed coordinates and presses space
+        
         if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
         {
             dialogueStarted = true;
-            SetUIElementsActive(true); // Enable UI elements
+            SetUIElementsActive(true); 
             SetStyle(DialogueSegments[0].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[0].Dialogue));
         }
 
-        // Proceed to the next dialogue segment if space is pressed and the player can continue
+        
         else if (Input.GetKeyDown(KeyCode.Space) && CanContinue && dialogueStarted)
         {
             DialogueIndex++;
@@ -64,7 +61,7 @@ public class DialogueBox : MonoBehaviour
         }
     }
 
-    // Check if the player is within the allowed position range
+    
     bool IsPlayerWithinRange()
     {
         if (player != null)
@@ -79,12 +76,12 @@ public class DialogueBox : MonoBehaviour
     {
         if (Speaker.SubjectFace == null)
         {
-            SpeakerFaceDisplay.color = new Color(0, 0, 0, 0); // Hide face if none
+            SpeakerFaceDisplay.color = new Color(0, 0, 0, 0); 
         }
         else
         {
             SpeakerFaceDisplay.sprite = Speaker.SubjectFace;
-            SpeakerFaceDisplay.color = Color.white; // Show face
+            SpeakerFaceDisplay.color = Color.white; 
         }
 
         NameDisplay.SetText(Speaker.SubjectName);
@@ -103,7 +100,6 @@ public class DialogueBox : MonoBehaviour
         CanContinue = true;
     }
 
-    // Method to enable or disable UI elements
     void SetUIElementsActive(bool isActive)
     {
         SpeakerFaceDisplay.gameObject.SetActive(isActive);
