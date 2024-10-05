@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using static InventorySystem;
 using static QuickSlotScript;
 using static QuickSlotManager;
-using static UnityEditor.Progress;
+//using static UnityEditor.Progress;
 using UnityEngine.EventSystems;
 
 public class SlotField : MonoBehaviour
