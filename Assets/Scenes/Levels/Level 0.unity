@@ -1260,7 +1260,7 @@ PrefabInstance:
     - target: {fileID: 6870801131120421367, guid: b99045059209f544aad04ee19d899800, type: 3}
       propertyPath: toggle
       value: 
-      objectReference: {fileID: 8969403452087638806}
+      objectReference: {fileID: 8969403452087638805}
     - target: {fileID: 6870801131120421367, guid: b99045059209f544aad04ee19d899800, type: 3}
       propertyPath: lightbulb
       value: 
@@ -2455,7 +2455,7 @@ PrefabInstance:
     - target: {fileID: 7423544061045961321, guid: cbc253693ab54b54a969904a6670bee4, type: 3}
       propertyPath: toggle
       value: 
-      objectReference: {fileID: 8969403452087638805}
+      objectReference: {fileID: 8969403452087638806}
     - target: {fileID: 7423544061045961321, guid: cbc253693ab54b54a969904a6670bee4, type: 3}
       propertyPath: lightbulb
       value: 
@@ -3027,11 +3027,11 @@ PrefabInstance:
     - target: {fileID: 5150681041601208381, guid: 9ceb3dc49811e4e459c948b7c1b84178, type: 3}
       propertyPath: lightMap.Array.data[0]
       value: 
-      objectReference: {fileID: 672270860}
+      objectReference: {fileID: 643139288}
     - target: {fileID: 5150681041601208381, guid: 9ceb3dc49811e4e459c948b7c1b84178, type: 3}
       propertyPath: lightMap.Array.data[1]
       value: 
-      objectReference: {fileID: 643139288}
+      objectReference: {fileID: 672270860}
     - target: {fileID: 5150681041601208381, guid: 9ceb3dc49811e4e459c948b7c1b84178, type: 3}
       propertyPath: lightMap.Array.data[2]
       value: 

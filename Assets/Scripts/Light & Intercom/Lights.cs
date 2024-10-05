@@ -31,12 +31,15 @@ public class Lights : MonoBehaviour
         if (lightOn)
         {
             lightbulb.SetActive(true);
+            StartCoroutine(lightFlickerTimer());
 
         }
         else
         {
             lightbulb.SetActive(false);
         }
+
+
 
     }
 
@@ -68,8 +71,10 @@ public class Lights : MonoBehaviour
 
     IEnumerator lightFlickerTimer()
     {
+        yield return new WaitForSeconds(5f);
+        toggle.isOn = false;
 
-        yield return new WaitForSeconds(100f);
+        yield break;
     }
 }
 
