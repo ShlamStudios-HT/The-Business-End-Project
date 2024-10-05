@@ -1,12 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Lights : MonoBehaviour
 {
     public GameObject lightbulb;
+    public Toggle toggle;
 
     bool lightOn;
+    
     private void Awake()
     {
         
@@ -18,6 +22,8 @@ public class Lights : MonoBehaviour
         {
             lightOn = false;
         }
+        toggle.isOn = lightOn;
+
     }
 
     private void Update()
@@ -25,11 +31,13 @@ public class Lights : MonoBehaviour
         if (lightOn)
         {
             lightbulb.SetActive(true);
+
         }
         else
         {
             lightbulb.SetActive(false);
         }
+
     }
 
     //toggles a specific light on or off depending on what is happening with it
@@ -42,6 +50,27 @@ public class Lights : MonoBehaviour
         else if(lightOn == false)
         {
             lightOn = true;
+
         }
     }
+
+    void lightFlicker()
+    {
+        if(lightOn)
+        {
+            lightbulb.SetActive(true);
+            
+            lightOn = false;
+            lightbulb.SetActive(false);
+            toggle.isOn = lightOn;
+        }
+    }
+
+    IEnumerator lightFlickerTimer()
+    {
+
+        yield return new WaitForSeconds(100f);
+    }
 }
+
+
