@@ -49,6 +49,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     public void ExitPhone()
     {
         FindAnyObjectByType<Player>().phoneActive = false;
+        levelInstance.closeMap();
         Destroy(this.gameObject);
     }
 

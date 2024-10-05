@@ -4,15 +4,16 @@ using UnityEngine;
 
 public class Intercom : MonoBehaviour
 {
+    public SoundEmitter emitter;
+
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-        
+        emitter = GetComponent<SoundEmitter>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void playIntercomSound()
     {
-        
+        emitter.EmitSound();
     }
 }

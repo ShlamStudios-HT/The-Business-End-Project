@@ -11,6 +11,7 @@ using UnityEngine.EventSystems;
 using static QuickSlotManager;
 using static InputManager;
 using static UniversalLevelManager;
+using static InventoryManager;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 
@@ -57,7 +58,6 @@ public class Player : MonoBehaviour
     SpriteRenderer spriteRenderer;
     CapsuleCollider pcCollider; //in order to change the detection radius of the player when they are crouched
     SoundEmitter soundEmitter; //emits sounds for when players walk
-    public GameObject inventoryMenu;
 
     public bool isRunning { get; private set; }
     public bool isThrowing { get; private set; }
@@ -91,6 +91,9 @@ public class Player : MonoBehaviour
         inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
 
         RegisterInputActions();
+
+       
+        
     }
 
     void RegisterInputActions()
@@ -347,14 +350,14 @@ public class Player : MonoBehaviour
     {
         if(inventoryActive == false)
         {
-            inventoryMenu.SetActive(true);
+            inventoryManagerInstance.openInventoryObj.SetActive(true);
             inventoryActive = true;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
 
         }
         else
         {
-            inventoryMenu.SetActive(false);
+            inventoryManagerInstance.openInventoryObj.SetActive(false);
             inventoryActive = false;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
         }

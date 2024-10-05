@@ -4,14 +4,13 @@ using UnityEngine;
 
 public class Lights : MonoBehaviour
 {
-    public Light lightObject;
-    public Collider lightRadius;
+    public GameObject lightbulb;
 
     bool lightOn;
     private void Awake()
     {
         
-        if(lightObject.enabled )
+        if(lightbulb.active == true)
         {
             lightOn = true;
         }
@@ -21,18 +20,28 @@ public class Lights : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (lightOn)
+        {
+            lightbulb.SetActive(true);
+        }
+        else
+        {
+            lightbulb.SetActive(false);
+        }
+    }
+
     //toggles a specific light on or off depending on what is happening with it
     public void toggleRoomLights()
     {
         if (lightOn)
         {
-            lightObject.enabled = true;
-            lightRadius.enabled = true;
+          lightOn = !lightOn;
         }
         else if(lightOn == false)
         {
-            lightObject.enabled = false;
-            lightRadius.enabled = false;
+            lightOn = true;
         }
     }
 }

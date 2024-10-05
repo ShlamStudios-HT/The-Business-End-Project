@@ -46,8 +46,8 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.8160377, g: 0.8406346, b: 1, a: 1}
-  m_Intensity: 31.2
-  m_Range: 15
+  m_Intensity: 80
+  m_Range: 28.67
   m_SpotAngle: 171.01114
   m_InnerSpotAngle: 63.67431
   m_CookieSize: 10
@@ -149,20 +149,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.0739884
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.6866051
+      value: 1.424011
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.0739884
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.165122
+      value: -3.7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.97
+      value: 157.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.84
+      value: -64.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}
       propertyPath: m_LocalRotation.w
@@ -228,8 +236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e07ed6d80e5bb0744831ee1409be17cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lightObject: {fileID: 2446734917088102480}
-  lightRadius: {fileID: 3114997912881238581}
+  lightbulb: {fileID: 8860354664692678941}
 --- !u!4 &2014248041764201485 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}

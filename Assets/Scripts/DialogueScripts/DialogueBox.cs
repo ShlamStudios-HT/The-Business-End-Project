@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+
 public class DialogueBox : MonoBehaviour
 {
-
     public DialogueSegment[] DialogueSegments;
     [Space]
     public Image SpeakerFaceDisplay;
@@ -18,20 +18,37 @@ public class DialogueBox : MonoBehaviour
     [Space]
     public float TextSpeed;
 
+    public Vector3 allowedPosition;
+    public float allowedRange = 1f; 
+
     private bool CanContinue;
     private int DialogueIndex;
-    // Start is called before the first frame update
+    private bool dialogueStarted = false;  
+
+    public GameObject player;
+
     void Start()
     {
-        SetStyle(DialogueSegments[0].Speaker);
-        StartCoroutine(PlayDialogue(DialogueSegments[0].Dialogue));
+        
+        SetUIElementsActive(false);
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
         SkipIndicator.enabled = CanContinue;
-        if (Input.GetKeyDown(KeyCode.Space) && CanContinue)
+
+        
+        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.E) && !dialogueStarted)
+        {
+            dialogueStarted = true;
+            SetUIElementsActive(true); 
+            SetStyle(DialogueSegments[0].Speaker);
+            StartCoroutine(PlayDialogue(DialogueSegments[0].Dialogue));
+        }
+
+        
+        else if (Input.GetKeyDown(KeyCode.E) && CanContinue && dialogueStarted)
         {
             DialogueIndex++;
             if (DialogueIndex == DialogueSegments.Length)
@@ -44,18 +61,29 @@ public class DialogueBox : MonoBehaviour
         }
     }
 
+    
+    bool IsPlayerWithinRange()
+    {
+        if (player != null)
+        {
+            float distance = Vector3.Distance(player.transform.position, allowedPosition);
+            return distance <= allowedRange;
+        }
+        return false;
+    }
+
     void SetStyle(Subject Speaker)
     {
         if (Speaker.SubjectFace == null)
         {
-            SpeakerFaceDisplay.color = new Color(0, 0, 0, 0);
-        } else
+            SpeakerFaceDisplay.color = new Color(0, 0, 0, 0); 
+        }
+        else
         {
             SpeakerFaceDisplay.sprite = Speaker.SubjectFace;
-            SpeakerFaceDisplay.color = Color.white;
+            SpeakerFaceDisplay.color = Color.white; 
         }
-        TextBoxBorder.color = Speaker.BorderColor;
-        InnerTextBox.color = Speaker.InnerColor;
+
         NameDisplay.SetText(Speaker.SubjectName);
     }
 
@@ -71,10 +99,29 @@ public class DialogueBox : MonoBehaviour
         }
         CanContinue = true;
     }
+
+    void SetUIElementsActive(bool isActive)
+    {
+        SpeakerFaceDisplay.gameObject.SetActive(isActive);
+        TextBoxBorder.gameObject.SetActive(isActive);
+        InnerTextBox.gameObject.SetActive(isActive);
+        SkipIndicator.gameObject.SetActive(isActive);
+        NameDisplay.gameObject.SetActive(isActive);
+        TextDisplay.gameObject.SetActive(isActive);
+    }
 }
+
 [System.Serializable]
 public class DialogueSegment
 {
     public string Dialogue;
     public Subject Speaker;
 }
+
+
+
+
+
+
+
+
