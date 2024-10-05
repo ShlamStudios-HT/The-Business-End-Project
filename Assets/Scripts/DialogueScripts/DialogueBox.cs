@@ -39,7 +39,7 @@ public class DialogueBox : MonoBehaviour
         SkipIndicator.enabled = CanContinue;
 
         
-        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.E) && !dialogueStarted)
+        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
         {
             dialogueStarted = true;
             SetUIElementsActive(true); 
@@ -48,7 +48,7 @@ public class DialogueBox : MonoBehaviour
         }
 
         
-        else if (Input.GetKeyDown(KeyCode.E) && CanContinue && dialogueStarted)
+        else if (Input.GetKeyDown(KeyCode.Space) && CanContinue && dialogueStarted)
         {
             DialogueIndex++;
             if (DialogueIndex == DialogueSegments.Length)
