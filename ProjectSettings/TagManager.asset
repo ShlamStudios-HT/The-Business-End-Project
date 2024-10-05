@@ -8,16 +8,17 @@ TagManager:
   - Walls
   - Doors
   - Item
+  - Light
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
   - Walls
   - Items
-  - 
+  - Doors
   - 
   - 
   - 

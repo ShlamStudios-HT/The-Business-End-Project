@@ -16,12 +16,14 @@ public class InventorySystem : MonoBehaviour
 
     //keeping track of how many items the player currently has 
     int currentInventorySpace = 0;
-    int inventoryMaxSize = 12;
+    int inventoryMaxSize = 16;
     private void Awake()
     {
+        
         current = this;
         inventory = new List<InventoryItem>();
         m_itemDictionary = new Dictionary<InventoryItemData, InventoryItem>();
+        
 
     }
 

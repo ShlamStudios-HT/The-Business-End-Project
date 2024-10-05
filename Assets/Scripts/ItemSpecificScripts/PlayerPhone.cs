@@ -2,11 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using static UniversalLevelManager;
 
 public class PlayerPhone : MonoBehaviour, IUseEvent
 {
     public GameObject canvas;
     public bool isActive;
+
+    public Button button;
+
+    public int currentLevel;
 
     void Start()
     {   
@@ -15,6 +22,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     void Awake()
     {
         canvas.gameObject.SetActive(isActive);
+        button.Select();
     }
     public void Use()
     {
@@ -28,6 +36,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
         {
             canvas.gameObject.SetActive(false);
             isActive = false;
+            ExitPhone();
         }
     }
 
@@ -40,6 +49,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     public void ExitPhone()
     {
         FindAnyObjectByType<Player>().phoneActive = false;
+        levelInstance.closeMap();
         Destroy(this.gameObject);
     }
 
@@ -52,6 +62,8 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     //method for the light system to control what lights are on, may need new script but for now
     public void LightSystem()
     {
-
+        if (levelInstance.floorMaps.Count > 0) {
+            levelInstance.openMap();
+        }
     }
 }
