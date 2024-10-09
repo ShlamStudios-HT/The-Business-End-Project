@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 50
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,10 +100,10 @@ TextureImporter:
       name: BusinessEndDialogueBox-export_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1536
-        width: 1016
-        height: 768
+        x: 34
+        y: 1626
+        width: 951
+        height: 276
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -121,10 +121,10 @@ TextureImporter:
       name: BusinessEndDialogueBox-export_1
       rect:
         serializedVersion: 2
-        x: 0
-        y: 768
-        width: 1016
-        height: 768
+        x: 19
+        y: 854
+        width: 982
+        height: 292
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -142,10 +142,10 @@ TextureImporter:
       name: BusinessEndDialogueBox-export_2
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1016
-        height: 768
+        x: 70
+        y: 142
+        width: 264
+        height: 375
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -155,6 +155,27 @@ TextureImporter:
       bones: []
       spriteID: c4be2b78d8f04fb48b19a2c64cfd20b4
       internalID: 2046610853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessEndDialogueBox-export_3
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 70
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6dfe7d35b57c9745b17336333079084
+      internalID: 1519016776
       vertices: []
       indices: 
       edges: []
@@ -173,6 +194,7 @@ TextureImporter:
       BusinessEndDialogueBox-export_0: -1027423404
       BusinessEndDialogueBox-export_1: -523219996
       BusinessEndDialogueBox-export_2: 2046610853
+      BusinessEndDialogueBox-export_3: 1519016776
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
