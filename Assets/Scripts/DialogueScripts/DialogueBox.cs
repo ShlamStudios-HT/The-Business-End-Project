@@ -27,6 +27,10 @@ public class DialogueBox : MonoBehaviour
 
     public GameObject player;
 
+    // Declare a delegate and event to notify when dialogue ends
+    public delegate void DialogueEnded();
+    public event DialogueEnded OnDialogueEnded;
+
     void Start()
     {
         SetUIElementsActive(false);
@@ -44,22 +48,20 @@ public class DialogueBox : MonoBehaviour
     {
         SkipIndicator.enabled = CanContinue;
 
-       
         if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.E) && !dialogueStarted)
         {
             dialogueStarted = true;
-            DialogueIndex = 0; 
+            DialogueIndex = 0;
             SetUIElementsActive(true);
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
-        
         else if (Input.GetKeyDown(KeyCode.E) && CanContinue && dialogueStarted)
         {
             DialogueIndex++;
             if (DialogueIndex == DialogueSegments.Length)
             {
-                EndDialogue(); 
+                EndDialogue();
                 return;
             }
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
@@ -118,7 +120,10 @@ public class DialogueBox : MonoBehaviour
     void EndDialogue()
     {
         SetUIElementsActive(false);
-        dialogueStarted = false; 
+        dialogueStarted = false;
+
+        // Trigger the event when dialogue ends
+        OnDialogueEnded?.Invoke();
     }
 }
 
@@ -128,6 +133,7 @@ public class DialogueSegment
     public string Dialogue;
     public Subject Speaker;
 }
+
 
 
 

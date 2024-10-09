@@ -316,6 +316,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 023d94594d88f3f449a75859b068261e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dialogueBox: {fileID: 607478163}
 --- !u!1 &510727927
 GameObject:
   m_ObjectHideFlags: 0
