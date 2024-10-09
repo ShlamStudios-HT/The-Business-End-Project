@@ -6,14 +6,15 @@ public class Intercom : MonoBehaviour
 {
     public SoundEmitter emitter;
 
-    // Start is called before the first frame update
+    // Initialize the SoundEmitter in Awake
     void Awake()
     {
         emitter = GetComponent<SoundEmitter>();
     }
 
+    // Method called by the button to play the intercom sound
     public void playIntercomSound()
     {
-        emitter.EmitSound();
+        emitter.EmitSound();  // Play the sound using the SoundEmitter
     }
 }
