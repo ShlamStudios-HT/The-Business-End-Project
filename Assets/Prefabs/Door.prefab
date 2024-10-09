@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.18, y: 220.66, z: -4.51}
-  m_LocalScale: {x: 6.048466, y: 1.601, z: 0.7756685}
+  m_LocalScale: {x: 2.1296651, y: 2.9688945, z: 0.7756685}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -45,7 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2dacc6a70abc65498436fef44c3d36b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  destination: {x: 0, y: 220, z: 0}
+  destination: {x: 0, y: 0, z: 0}
+  doorDestination: {fileID: 0}
 --- !u!65 &3739157676816931822
 BoxCollider:
   m_ObjectHideFlags: 0

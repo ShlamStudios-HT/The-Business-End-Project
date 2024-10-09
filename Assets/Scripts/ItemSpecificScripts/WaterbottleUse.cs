@@ -10,12 +10,14 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     public Sprite[] sprites;
     public ItemObject waterBottleRef;
     
+    public SoundEmitter soundEmitter;
 
     void Awake()
     {
         body = GetComponent<Rigidbody>();
         sRenderer = GetComponent<SpriteRenderer>();
         waterBottleRef = this.GetComponent<ItemObject>();
+        soundEmitter = this.GetComponent<SoundEmitter>();
     }
     public void Use()
     {
@@ -24,6 +26,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
         //sets waterbottle as eqipped throwing item
         Player player = Object.FindAnyObjectByType<Player>(); 
         player.equipedItemNum = waterBottleRef.referenceItem;
+        soundEmitter.EmitSound();
         Destroy(this.gameObject); 
         
     }

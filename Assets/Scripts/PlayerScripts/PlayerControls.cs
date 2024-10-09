@@ -1,11 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using UnityEditor.Timeline.Actions;
+//using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
-using static UnityEditor.Rendering.CameraUI;
 using static InventorySystem;
 using UnityEngine.EventSystems;
 using static QuickSlotManager;
@@ -187,6 +186,15 @@ public class Player : MonoBehaviour
             soundEmitter.soundLevel = defaultSound;
         }
 
+
+        if (isHidden)
+        {
+            anim.SetBool("isHiding", true);
+        }
+        else if (!isHidden)
+        {
+            anim.SetBool("isHiding", false);
+        }
         
     }
 
@@ -227,9 +235,8 @@ public class Player : MonoBehaviour
         pcCollider.height = 1.9f;
         pcCollider.center = new Vector3(0, -1.4f, 0.07253164f);
 
-        //crouch animation here (undo the comments when animations are in place)
-        //anim.SetBool("isHiding", true);
-        
+        anim.SetTrigger("CrouchTrigger");
+
     }
 
     public void playerNotHidden()
@@ -239,8 +246,6 @@ public class Player : MonoBehaviour
         pcCollider.height = 3.521872f;
         pcCollider.center = new Vector3(0, -0.6789588f, 0.07253164f);
 
-        //undo the crouch animation state (undo the comment when animations are set in
-        //anim.SetBool("isHiding", false);
     }
 
     public void playerLook(Vector2 directionIn)
@@ -314,6 +319,7 @@ public class Player : MonoBehaviour
         
     }
 
+    //instantiates a phone object somewhere and then shows the canvas tied to that phone object
     public void openPhone()
     {
         GameObject tempObj;
@@ -327,7 +333,7 @@ public class Player : MonoBehaviour
             phoneActive = true;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
         }
-        else if(current.Get(phoneRef) != null)
+        else if(current.Get(phoneRef) != null) //only activates if you have a phone so that errors do no occur when players do not have one but try to access the feature
         {
             tempObj = FindObjectOfType<PlayerPhone>().GameObject();
             tempObj.GetComponent<PlayerPhone>().ExitPhone();
@@ -363,6 +369,13 @@ public class Player : MonoBehaviour
         }
 
         playerManager.SwitchCurrentActionMap(actionMapName);
+    }
+
+    IEnumerator transitionCrouch(float time)
+    {
+        anim.SetTrigger("CrouchTrigger");
+        
+        yield return new WaitForSeconds(time);
     }
 
 }

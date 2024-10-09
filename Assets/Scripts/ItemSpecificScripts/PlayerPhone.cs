@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using static UniversalLevelManager;
+using static InputManager;
 
 public class PlayerPhone : MonoBehaviour, IUseEvent
 {
@@ -50,6 +52,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     {
         FindAnyObjectByType<Player>().phoneActive = false;
         levelInstance.closeMap();
+        inputManager.GetComponent<PlayerInput>().actions.FindActionMap("Gameplay").Enable();
         Destroy(this.gameObject);
     }
 

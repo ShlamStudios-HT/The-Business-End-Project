@@ -5,7 +5,7 @@ public class EnemyAI : MonoBehaviour
 {
     [Header("Hearing and Detection Settings")]
     public float hearingRange = 10f;       // How far the enemy can hear
-    public float detectionRange = 5f;      // How far the enemy can see the player
+    public float detectionRange = 8f;      // How far the enemy can see the player
     public float fieldOfView = 45f;        // The angle for player detection (FOV)
     public float moveSpeed = 3.5f;         // Movement speed toward the sound
     public int minimumSoundLevel = 3;      // Minimum sound level that the enemy can hear
@@ -14,6 +14,12 @@ public class EnemyAI : MonoBehaviour
     public Transform[] patrolPoints;       // Array of patrol points
     private int currentPatrolIndex = 0;    // Current patrol point index
     public float patrolWaitTime = 2f;      // Wait time at each patrol point
+
+    [Header("Memory Settings")]
+    public float memoryDuration = 3f;  // Time the enemy remembers the player after losing sight
+    private float timeSinceLastSeenPlayer = 0f;  // Timer to track how long since player was last seen
+    private bool isChasingPlayer = false; // Track if the enemy is currently chasing the player
+
 
     [Header("Other Settings")]
     public LayerMask playerLayer;          // Layer for the player
@@ -37,6 +43,24 @@ public class EnemyAI : MonoBehaviour
         if (CanSeePlayer())
         {
             MoveToPlayer();
+            timeSinceLastSeenPlayer = 0f;  // Reset the memory timer
+            isChasingPlayer = true;        // Start chasing the player
+        }
+        else if (isChasingPlayer)
+        {
+            // Increment the time since the player was last seen
+            timeSinceLastSeenPlayer += Time.deltaTime;
+
+            // Keep chasing as long as we're within the memory duration
+            if (timeSinceLastSeenPlayer <= memoryDuration)
+            {
+                MoveToPlayer(); // Keep chasing the player
+            }
+            else
+            {
+                // Stop chasing once memory time is up
+                isChasingPlayer = false;
+            }
         }
         else if (isMovingToSound)
         {
