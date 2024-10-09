@@ -9,7 +9,9 @@ public class UniversalLevelManager : MonoBehaviour
     public static UniversalLevelManager levelInstance;
 
     //each floor has its own maps which hold the lights and the intercoms, this allows the phone manager to use it to access what is going on
-    [SerializeField] public List<FloorMap> floorMaps; 
+    [SerializeField] public List<FloorMap> floorMaps;
+    //list of levels that start with a cutscene 
+    [SerializeField] public List<int> floorsWithCutscene;
 
     //keeps track of what floor the player is on in order to use correct maps
     public int currentLevel;
@@ -17,6 +19,7 @@ public class UniversalLevelManager : MonoBehaviour
     //change this in order to slow down the entire game to a standstill as a pseudo pause button
     public float universalSpeed = 1;
 
+    public bool inCutscene;
 
     // Start is called before the first frame update
     void Start()
@@ -33,7 +36,12 @@ public class UniversalLevelManager : MonoBehaviour
         FloorMap thisFloorMap = FindAnyObjectByType(typeof(FloorMap)) as FloorMap;
         floorMaps.Add(thisFloorMap);
         currentLevel = 0;
+
+        if (floorsWithCutscene.Contains(currentLevel)) {
+            inCutscene = true;
+        }
     }
+
 
     public void pauseGame()
     {
