@@ -2,20 +2,23 @@ using UnityEngine;
 
 public class SoundEmitter : MonoBehaviour
 {
-    public int soundLevel = 3;
+    public int soundLevel = 3; // Set the sound level for AI
+    private AudioSource audioSource; // Reference to the AudioSource
 
-    // Call this method to make a sound
-    public void EmitSound()
+    private void Awake()
     {
-        SoundManager.Instance.MakeSound(transform.position, soundLevel);
+        audioSource = GetComponent<AudioSource>();
     }
 
-    // Example of triggering sound when the player interacts with an object
-    private void OnTriggerEnter(Collider other)
+    public void EmitSound()
     {
-        if (other.CompareTag("Player"))
+        // Call SoundManager to alert AI and other systems
+        SoundManager.Instance.MakeSound(transform.position, soundLevel);
+
+        // Play the sound file
+        if (audioSource != null)
         {
-            EmitSound();
+            audioSource.Play();
         }
     }
 }

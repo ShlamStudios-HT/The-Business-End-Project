@@ -1,19 +1,38 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Intercom : MonoBehaviour
 {
-    public SoundEmitter emitter;
+    [Header("Intercom Settings")]
+    public int soundLevel = 3;          // Level of sound to broadcast to AI
+    private AudioSource audioSource;    // Reference to the AudioSource component
 
-    // Start is called before the first frame update
-    void Awake()
+    private void Awake()
     {
-        emitter = GetComponent<SoundEmitter>();
+        // Try to get the AudioSource component on this GameObject
+        audioSource = GetComponent<AudioSource>();
+
+        // Ensure there's an AudioSource component
+        if (audioSource == null)
+        {
+            Debug.LogError("No AudioSource found on Intercom object! Please add one in the Inspector.");
+        }
     }
 
     public void playIntercomSound()
     {
-        emitter.EmitSound();
+        // Check if the audioSource is set and play sound if it is
+        if (audioSource != null)
+        {
+            // Play the audio clip from AudioSource
+            audioSource.Play();
+
+            // Notify the SoundManager to alert AI
+            SoundManager.Instance.MakeSound(transform.position, soundLevel);
+            Debug.Log("Intercom sound played and AI alerted.");
+        }
+        else
+        {
+            Debug.LogWarning("AudioSource is missing. Cannot play intercom sound.");
+        }
     }
 }
