@@ -5,6 +5,8 @@ using UnityEngine;
 public class Intercom : MonoBehaviour
 {
     public SoundEmitter emitter;
+    public AudioClip AudioClip;
+    public AudioSource AudioSource;
 
     // Initialize the SoundEmitter in Awake
     void Awake()
