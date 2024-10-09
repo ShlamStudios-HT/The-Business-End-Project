@@ -222,7 +222,7 @@ Transform:
   m_GameObject: {fileID: 201139492}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7, y: 7, z: 7}
+  m_LocalPosition: {x: 1, y: 1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -384,6 +384,7 @@ MonoBehaviour:
   TextSpeed: 25
   allowedPosition: {x: 1, y: 1, z: 1}
   allowedRange: 1
+  cutscene: 0
   player: {fileID: 201139492}
 --- !u!1 &331829461
 GameObject:
@@ -926,9 +927,10 @@ MonoBehaviour:
   NameDisplay: {fileID: 491362763}
   TextDisplay: {fileID: 1331926511}
   TextSpeed: 25
-  allowedPosition: {x: 7, y: 7, z: 7}
+  allowedPosition: {x: 0, y: 0, z: 0}
   allowedRange: 1
-  player: {fileID: 201139492}
+  cutscene: 0
+  player: {fileID: 0}
 --- !u!114 &698821025
 MonoBehaviour:
   m_ObjectHideFlags: 0

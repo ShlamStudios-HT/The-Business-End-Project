@@ -20,7 +20,7 @@ public class DialogueBox : MonoBehaviour
 
     public Vector3 allowedPosition;
     public float allowedRange = 1f;
-
+    public bool cutscene;
     private bool CanContinue;
     private int DialogueIndex;
     private bool dialogueStarted = false;
@@ -30,6 +30,14 @@ public class DialogueBox : MonoBehaviour
     void Start()
     {
         SetUIElementsActive(false);
+        if (cutscene == true)
+        {
+            dialogueStarted = true;
+            DialogueIndex = 0;
+            SetUIElementsActive(true);
+            SetStyle(DialogueSegments[DialogueIndex].Speaker);
+            StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
+        }
     }
 
     void Update()
