@@ -42,6 +42,8 @@ public class DialogueBox : MonoBehaviour
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
+
+        player = FindObjectOfType<Player>().gameObject;    
     }
 
     void Update()

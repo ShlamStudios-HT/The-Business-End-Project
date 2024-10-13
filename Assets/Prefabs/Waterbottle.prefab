@@ -155,6 +155,7 @@ MonoBehaviour:
   sRenderer: {fileID: 0}
   sprites: []
   waterBottleRef: {fileID: 0}
+  dBox: {fileID: 0}
   soundEmitter: {fileID: 0}
 --- !u!54 &9060035078873897039
 Rigidbody:
