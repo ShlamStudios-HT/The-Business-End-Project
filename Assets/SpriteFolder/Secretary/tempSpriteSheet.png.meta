@@ -769,13 +769,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tempSpriteSheet_32
+      name: secretary_portrait
       rect:
         serializedVersion: 2
-        x: 0
-        y: 2720
-        width: 480
-        height: 480
+        x: 136
+        y: 2721
+        width: 274
+        height: 269
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -821,6 +821,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
+      secretary_portrait: -1892271123
       tempSpriteSheet_0: -1840855958
       tempSpriteSheet_1: -736994778
       tempSpriteSheet_10: 1447349552
@@ -847,7 +848,6 @@ TextureImporter:
       tempSpriteSheet_3: -1957447296
       tempSpriteSheet_30: -1612079225
       tempSpriteSheet_31: -191565386
-      tempSpriteSheet_32: -1892271123
       tempSpriteSheet_33: -435427380
       tempSpriteSheet_4: 1245036284
       tempSpriteSheet_5: 1855018407

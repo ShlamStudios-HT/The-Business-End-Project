@@ -27,7 +27,10 @@ public class DialogueBox : MonoBehaviour
 
     public GameObject player;
 
-    // Declare a delegate and event to notify when dialogue ends
+
+    public bool isItem;
+
+    
     public delegate void DialogueEnded();
     public event DialogueEnded OnDialogueEnded;
 
@@ -48,7 +51,7 @@ public class DialogueBox : MonoBehaviour
     {
         SkipIndicator.enabled = CanContinue;
 
-        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.E) && !dialogueStarted)
+        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
         {
             dialogueStarted = true;
             DialogueIndex = 0;
@@ -56,7 +59,7 @@ public class DialogueBox : MonoBehaviour
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
-        else if (Input.GetKeyDown(KeyCode.E) && CanContinue && dialogueStarted)
+        else if (Input.GetKeyDown(KeyCode.Space) && CanContinue && dialogueStarted)
         {
             DialogueIndex++;
             if (DialogueIndex == DialogueSegments.Length)
@@ -122,8 +125,13 @@ public class DialogueBox : MonoBehaviour
         SetUIElementsActive(false);
         dialogueStarted = false;
 
-        // Trigger the event when dialogue ends
         OnDialogueEnded?.Invoke();
+
+        
+        if (isItem)
+        {
+            Destroy(gameObject);
+        }
     }
 }
 
@@ -133,6 +141,7 @@ public class DialogueSegment
     public string Dialogue;
     public Subject Speaker;
 }
+
 
 
 
