@@ -42,6 +42,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 202332131572436279}
     m_Modifications:
     - target: {fileID: 2201824669251576226, guid: 31783780c51dc8249844346c20768c62, type: 3}
+      propertyPath: isItem
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2201824669251576226, guid: 31783780c51dc8249844346c20768c62, type: 3}
       propertyPath: DialogueSegments.Array.data[0].Dialogue
       value: Waterbottle was picked up.
       objectReference: {fileID: 0}
@@ -206,6 +210,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4563577259417059810, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: DialogueBox
+      value: 
+      objectReference: {fileID: 1659366756003024814}
     - target: {fileID: 7739485527811083328, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
       propertyPath: m_Name
       value: Waterbottle
