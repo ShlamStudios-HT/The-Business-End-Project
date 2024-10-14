@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: CEO
   m_EditorClassIdentifier: 
   SubjectName: CEO Barkley
-  SubjectFace: {fileID: 21300000, guid: 8b3dc2d3331b2014fb53e3f403a5fc0e, type: 3}
+  SubjectFace: {fileID: -1315732408, guid: 8b3dc2d3331b2014fb53e3f403a5fc0e, type: 3}

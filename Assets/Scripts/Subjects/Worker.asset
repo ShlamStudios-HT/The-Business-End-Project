@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Worker
   m_EditorClassIdentifier: 
   SubjectName: Worker
-  SubjectFace: {fileID: 21300000, guid: 4457fc1a54833314596fb167099d71b6, type: 3}
+  SubjectFace: {fileID: 274460832, guid: 4457fc1a54833314596fb167099d71b6, type: 3}
