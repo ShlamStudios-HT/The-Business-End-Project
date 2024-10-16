@@ -190,6 +190,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8535988993940825136, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: cameras.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8535988993940825136, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: cameras.Array.data[0]
+      value: 
+      objectReference: {fileID: 1551078614}
+    - target: {fileID: 8535988993940825136, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: cameras.Array.data[1]
+      value: 
+      objectReference: {fileID: 1551078614}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1674,6 +1686,11 @@ PrefabInstance:
 --- !u!20 &1551078613 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 85898482251966463, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
+  m_PrefabInstance: {fileID: 1551078612}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1551078614 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 711806154038906226, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
   m_PrefabInstance: {fileID: 1551078612}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1613020445 stripped

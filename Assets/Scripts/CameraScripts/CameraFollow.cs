@@ -1,10 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
     public static CameraFollow mainCamera;
+    public GameObject camTarget;
+    public float pLerp = 0.02f;
+    public float rLerp = 0.01f;
 
     [SerializeField]
     private Transform target;
@@ -17,21 +21,42 @@ public class CameraFollow : MonoBehaviour
 
     [SerializeField]
     private bool lookAt = true;
-
+    public bool aimMode;
     private void Awake()
     {
-        if (mainCamera != null) {
-            Destroy(this.gameObject);
-        }
-        else
-        {
-            mainCamera = this;
-            DontDestroyOnLoad(gameObject);
-        }
+        //if (mainCamera != null) {
+        //    Destroy(this.gameObject);
+        //}
+        //else
+        //{
+        //    mainCamera = this;
+        //    DontDestroyOnLoad(gameObject);
+        //}
+        aimMode = false;
+        
     }
     private void Update()
     {
-        Refresh();
+
+        if (aimMode)
+        {
+            transitionCam();
+
+        }
+        else
+        {
+            Refresh();
+        }
+    }
+
+    public void transitionCam()
+    {
+        transform.position = Vector3.Lerp(transform.position, camTarget.transform.position, pLerp);
+        transform.rotation = Quaternion.Lerp(transform.rotation, camTarget.transform.rotation, rLerp);
+        if (this.transform == camTarget.transform)
+        {
+            this.gameObject.SetActive(true);
+        }
     }
 
     public void Refresh()
