@@ -19,41 +19,54 @@ public class DialogueBox : MonoBehaviour
     public float TextSpeed;
 
     public Vector3 allowedPosition;
-    public float allowedRange = 1f; 
-
+    public float allowedRange = 1f;
+    public bool cutscene;
     private bool CanContinue;
     private int DialogueIndex;
-    private bool dialogueStarted = false;  
+    private bool dialogueStarted = false;
 
     public GameObject player;
 
-    void Start()
-    {
-        
-        SetUIElementsActive(false);
-    }
+
+    public bool isItem;
 
     
+    public delegate void DialogueEnded();
+    public event DialogueEnded OnDialogueEnded;
+
+    void Start()
+    {
+        SetUIElementsActive(false);
+        if (cutscene == true)
+        {
+            dialogueStarted = true;
+            DialogueIndex = 0;
+            SetUIElementsActive(true);
+            SetStyle(DialogueSegments[DialogueIndex].Speaker);
+            StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
+        }
+
+        player = FindObjectOfType<Player>().gameObject;    
+    }
+
     void Update()
     {
         SkipIndicator.enabled = CanContinue;
 
-        
         if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
         {
             dialogueStarted = true;
-            SetUIElementsActive(true); 
-            SetStyle(DialogueSegments[0].Speaker);
-            StartCoroutine(PlayDialogue(DialogueSegments[0].Dialogue));
+            DialogueIndex = 0;
+            SetUIElementsActive(true);
+            SetStyle(DialogueSegments[DialogueIndex].Speaker);
+            StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
-
-        
         else if (Input.GetKeyDown(KeyCode.Space) && CanContinue && dialogueStarted)
         {
             DialogueIndex++;
             if (DialogueIndex == DialogueSegments.Length)
             {
-                gameObject.SetActive(false);
+                EndDialogue();
                 return;
             }
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
@@ -61,7 +74,6 @@ public class DialogueBox : MonoBehaviour
         }
     }
 
-    
     bool IsPlayerWithinRange()
     {
         if (player != null)
@@ -76,12 +88,12 @@ public class DialogueBox : MonoBehaviour
     {
         if (Speaker.SubjectFace == null)
         {
-            SpeakerFaceDisplay.color = new Color(0, 0, 0, 0); 
+            SpeakerFaceDisplay.color = new Color(0, 0, 0, 0);
         }
         else
         {
             SpeakerFaceDisplay.sprite = Speaker.SubjectFace;
-            SpeakerFaceDisplay.color = Color.white; 
+            SpeakerFaceDisplay.color = Color.white;
         }
 
         NameDisplay.SetText(Speaker.SubjectName);
@@ -109,6 +121,20 @@ public class DialogueBox : MonoBehaviour
         NameDisplay.gameObject.SetActive(isActive);
         TextDisplay.gameObject.SetActive(isActive);
     }
+
+    void EndDialogue()
+    {
+        SetUIElementsActive(false);
+        dialogueStarted = false;
+
+        OnDialogueEnded?.Invoke();
+
+        
+        if (isItem)
+        {
+            Destroy(gameObject);
+        }
+    }
 }
 
 [System.Serializable]
@@ -117,6 +143,9 @@ public class DialogueSegment
     public string Dialogue;
     public Subject Speaker;
 }
+
+
+
 
 
 
