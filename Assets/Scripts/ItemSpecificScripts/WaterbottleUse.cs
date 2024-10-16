@@ -20,7 +20,10 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
         sRenderer = GetComponent<SpriteRenderer>();
         waterBottleRef = this.GetComponent<ItemObject>();
         soundEmitter = this.GetComponent<SoundEmitter>();
-        dBox.allowedPosition = this.transform.position;
+        if(dBox != null )
+        {
+            dBox.allowedPosition = this.transform.position;
+        }
     }
     public void Use()
     {
@@ -29,7 +32,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
         //sets waterbottle as eqipped throwing item
         Player player = Object.FindAnyObjectByType<Player>(); 
         player.equipedItemNum = waterBottleRef.referenceItem;
-        soundEmitter.EmitSound();
+        //soundEmitter.EmitSound();
         Destroy(this.gameObject); 
         
     }
@@ -52,6 +55,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
             body.velocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.isKinematic = true; //keep this until the script for shattering objects works or is implemented
+            soundEmitter.EmitSound();
         }
 
         //add a reaction to when it collides with the enemies on fire (may use tag system or something else)

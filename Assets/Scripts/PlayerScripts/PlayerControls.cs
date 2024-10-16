@@ -114,7 +114,7 @@ public class Player : MonoBehaviour
         lookAction.performed += context => playerLook(lookInput);
         lookAction.canceled += context => lookInput =  Vector2.zero;
 
-        aimAction.performed += context => playerThrow();
+        aimAction.performed += context => playerAim();
         aimAction.canceled += context => stopThrowing();
 
         interactAction.performed += context => playerInteract();
@@ -267,7 +267,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void playerThrow()
+    public void playerAim()
     {
         //entire sequence is a test on how exactly an item will be called and then executed for its function
         isThrowing = true;
@@ -295,6 +295,23 @@ public class Player : MonoBehaviour
         cameras[0].GetComponent<CameraFollow>().aimMode = false;
     }
 
+    public void OnThrow()
+    {
+        Debug.Log("Throw button is working correctly");
+        if (current.inventory.Count != 0 && equipedItemNum != phoneRef && isThrowing)
+        {
+            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            //computing direction to throw
+            Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
+            throwingDirection = Quaternion.Euler(0, 0, 0) * throwingDirection;
+
+            //instantiates items above players and then throws it
+            GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation);
+            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
+            current.Remove(current.inventory[0].data);
+        }
+    }
 
     public void playerInteract()
     {
