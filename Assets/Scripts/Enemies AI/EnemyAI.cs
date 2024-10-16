@@ -32,6 +32,9 @@ public class EnemyAI : MonoBehaviour
     private Transform player;
     private float patrolTimer = 0f;        // Timer to track wait time at patrol points
 
+    [Header("Light Interaction Settings")]
+    private bool isInLight = false; // Track if the enemy is in a light zone
+
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -40,6 +43,16 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
+
+        // Prevent any action if the enemy is in the light
+        if (isInLight)
+        {
+            // Run away from light if accidentally inside
+            RunOutOfLight();
+            return;
+        }
+
+
         if (CanSeePlayer())
         {
             MoveToPlayer();
@@ -90,6 +103,46 @@ public class EnemyAI : MonoBehaviour
             }
         }
     }
+
+
+    // Trigger when entering a light zone
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Light"))
+        {
+            // Ensure the light is on
+            Lights lightScript = other.gameObject.GetComponent<Lights>();
+            if (lightScript != null && lightScript.lightbulb.activeSelf)
+            {
+                isInLight = true;
+                isChasingPlayer = false;
+                Debug.Log(name + " entered a light zone and is running away!");
+                RunOutOfLight();
+            }
+        }
+    }
+
+
+    // Trigger when exiting a light zone
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Light"))
+        {
+            isInLight = false;
+            Debug.Log(name + " exited the light zone.");
+        }
+    }
+
+
+    // Run the enemy out of the lighted area
+    private void RunOutOfLight()
+    {
+        // Move the enemy to a point outside the light zone in a random direction
+        Vector3 runDirection = (transform.position - agent.destination).normalized;
+        Vector3 runPosition = transform.position + runDirection * 5f; // Adjust distance as needed
+        agent.SetDestination(runPosition);
+    }
+
 
     // Move the enemy toward the last heard sound position
     private void MoveToSound()
