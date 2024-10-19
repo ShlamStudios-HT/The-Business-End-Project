@@ -32,6 +32,7 @@ public class Player : MonoBehaviour
     [SerializeField] private string pRun = "Run";
     [SerializeField] private string pPhone = "Phone";
     [SerializeField] private string pInventory = "Inventory";
+    [SerializeField] private string pThrow = "Throw";
 
     [SerializeField] private LayerMask itemMask;
     [SerializeField] private LayerMask doorMask;
@@ -44,6 +45,7 @@ public class Player : MonoBehaviour
     private InputAction runAction;
     private InputAction phoneAction;
     private InputAction inventoryAction;
+    private InputAction throwAction;
     
 
 
@@ -73,6 +75,7 @@ public class Player : MonoBehaviour
 
     //list of cameras
     public GameObject[] cameras;
+    public Transform throwSpawnPoint;
 
     //finds the index of the equipped item 
     public InventoryItemData equipedItemNum;
@@ -92,6 +95,7 @@ public class Player : MonoBehaviour
         runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
         phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
         inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
+        throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
 
         RegisterInputActions();
 
@@ -117,6 +121,8 @@ public class Player : MonoBehaviour
         aimAction.performed += context => playerAim();
         aimAction.canceled += context => stopThrowing();
 
+        throwAction.performed += context => OnThrow();
+
         interactAction.performed += context => playerInteract();
         interactAction.canceled += context => isInteracting = false;
 
@@ -133,6 +139,7 @@ public class Player : MonoBehaviour
         interactAction.Enable();
         phoneAction.Enable();
         inventoryAction.Enable();
+        throwAction.Enable();
         
     }
 
@@ -145,6 +152,7 @@ public class Player : MonoBehaviour
         interactAction.Disable();
         phoneAction.Disable();
         inventoryAction.Disable();
+        throwAction.Disable();
         
     }
 
@@ -300,11 +308,13 @@ public class Player : MonoBehaviour
         Debug.Log("Throw button is working correctly");
         if (current.inventory.Count != 0 && equipedItemNum != phoneRef && isThrowing)
         {
-            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
-            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+            Vector3 spawnPosition = throwSpawnPoint.position;
+                //new Vector3(this.transform.position.x+1f, this.transform.position.y + 1.5f, this.transform.position.z);
+            Quaternion spawnRotation = Quaternion.Euler(throwSpawnPoint.rotation.x, throwSpawnPoint.rotation.y, throwSpawnPoint.rotation.z);
+                //Quaternion.Euler(cameras[0].transform.rotation.x, cameras[0].transform.rotation.y, cameras[0].transform.rotation.z);
             //computing direction to throw
-            Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
-            throwingDirection = Quaternion.Euler(0, 0, 0) * throwingDirection;
+            Vector3 throwingDirection = throwSpawnPoint.forward;
+            //throwingDirection = Quaternion.Euler(0, 0, 0) * throwingDirection;
 
             //instantiates items above players and then throws it
             GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation);

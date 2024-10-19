@@ -42,7 +42,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     {
         Debug.Log("Waterbottle thrown!");
         body.isKinematic = false; //allows physics to work on the item 
-        body.AddForce(player.x * throwDir *2, player.y,player.z *throwDir*2, ForceMode.Impulse);
+        body.AddForce(player.x *15, player.y*2,player.z *15, ForceMode.Impulse);
 
         
     }
@@ -55,6 +55,10 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
             body.velocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.isKinematic = true; //keep this until the script for shattering objects works or is implemented
+            //add a way to not pick it up when it is shattered here
+
+            //add sprite change into shattered glass here
+
             soundEmitter.EmitSound();
         }
 

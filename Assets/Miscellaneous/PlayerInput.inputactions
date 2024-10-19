@@ -76,6 +76,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Throw",
+                    "type": "Button",
+                    "id": "c7a7d132-860b-4078-bbd7-33b036a7756e",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -227,17 +236,6 @@
                     "id": "9456d9b0-b8c5-42dc-ad29-104b7ebdf21f",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "Hold",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Aim",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "9142b468-703b-49a5-9a4b-21a845b3cf1d",
-                    "path": "<Gamepad>/leftTrigger",
-                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Aim",
@@ -450,6 +448,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Inventory",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e0a5fce5-553d-4105-8909-14acf148e296",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Throw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "166fa40c-2948-4a5d-9ca8-5669beaf50be",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Throw",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -1184,34 +1204,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Inventory",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Aim",
-            "id": "33a54e61-9260-40d2-b9a6-b6e1a4db66bb",
-            "actions": [
-                {
-                    "name": "Throw",
-                    "type": "Button",
-                    "id": "ed74acda-aa51-4b52-aaeb-dcbd86f5c503",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "e340b666-a09f-48f6-9db8-1eb844b630a0",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Throw",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

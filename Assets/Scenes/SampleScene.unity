@@ -609,10 +609,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5958284821128138644, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
-      propertyPath: waterBottleRef
-      value: 
-      objectReference: {fileID: 1917438336}
     - target: {fileID: 8470620203214339117, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
       propertyPath: m_Name
       value: Waterbottle Package
@@ -823,17 +819,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2105583101}
   m_SourcePrefab: {fileID: 100100000, guid: db3b901a3bc6c02438f84f71a362f0bd, type: 3}
---- !u!114 &1917438336 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3869752663991028577, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
-  m_PrefabInstance: {fileID: 1325555867}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cada501a75db7348be80d5a51fb76de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2041218586 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4442916963860017909, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
