@@ -61,6 +61,18 @@ public class InventorySystem : MonoBehaviour
         return null;
     }
 
+    //checks if the user has the item in inventory
+    public bool hasItem(InventoryItemData referenceData) {
+        if (m_itemDictionary.ContainsKey(referenceData))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     //adds the item to the inventory system itself, aka the List
     public void Add(InventoryItemData referenceData)
     {

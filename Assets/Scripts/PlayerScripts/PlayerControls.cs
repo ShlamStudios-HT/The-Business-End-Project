@@ -306,7 +306,7 @@ public class Player : MonoBehaviour
     public void OnThrow()
     {
         Debug.Log("Throw button is working correctly");
-        if (current.inventory.Count != 0 && equipedItemNum != phoneRef && isThrowing)
+        if (equipedItemNum != null && current.hasItem(equipedItemNum) == true && equipedItemNum != phoneRef && isThrowing)
         {
             Vector3 spawnPosition = throwSpawnPoint.position;
                 //new Vector3(this.transform.position.x+1f, this.transform.position.y + 1.5f, this.transform.position.z);

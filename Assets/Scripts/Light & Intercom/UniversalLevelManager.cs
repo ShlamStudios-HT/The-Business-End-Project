@@ -22,7 +22,7 @@ public class UniversalLevelManager : MonoBehaviour
     public bool inCutscene;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         if(levelInstance != null)
         {
