@@ -38,13 +38,10 @@ public class Lights : MonoBehaviour
         {
             lightbulb.SetActive(false);
         }
-
-
-
     }
 
-    //toggles a specific light on or off depending on what is happening with it
-    public void toggleRoomLights()
+        //toggles a specific light on or off depending on what is happening with it
+        public void toggleRoomLights()
     {
         if (lightOn)
         {
