@@ -8,7 +8,8 @@ public class EnemyAI : MonoBehaviour
     public float detectionRange = 8f;      // How far the enemy can see the player
     public float fieldOfView = 45f;        // The angle for player detection (FOV)
     public float moveSpeed = 3.5f;         // Movement speed toward the sound
-    public int minimumSoundLevel = 3;      // Minimum sound level that the enemy can hear
+    public int minimumSoundLevel = 3;     // Minimum sound level that the enemy can hear
+    public float runAwaySpeed = 7f;       //runaway speed for lights
 
     [Header("Patrolling Settings")]
     public Transform[] patrolPoints;       // Array of patrol points
@@ -32,14 +33,29 @@ public class EnemyAI : MonoBehaviour
     private Transform player;
     private float patrolTimer = 0f;        // Timer to track wait time at patrol points
 
+    [Header("Light Interaction Settings")]
+    private bool isInLight = false; // Track if the enemy is in a light zone
+
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        agent.speed = moveSpeed;
+        Patrol();
         lastHeardPosition = Vector3.zero;
     }
 
     private void Update()
     {
+
+        // Prevent any action if the enemy is in the light
+        if (isInLight)
+        {
+            // Run away from light if accidentally inside
+            RunOutOfLight();
+            return;
+        }
+
+
         if (CanSeePlayer())
         {
             MoveToPlayer();
@@ -90,6 +106,87 @@ public class EnemyAI : MonoBehaviour
             }
         }
     }
+
+
+    // Trigger when entering a light zone
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Light"))
+        {
+            Debug.Log(name + " entered the light zone!");
+            isInLight = true;  // Enemy is now in the light
+        }
+    }
+
+
+
+
+
+    // Trigger when exiting a light zone
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Light"))
+        {
+            Debug.Log(name + " exited the light zone.");
+            isInLight = false;  // Enemy is no longer in the light
+            agent.speed = moveSpeed;  // Reset speed to normal
+        }
+    }
+
+
+
+    // Run the enemy out of the lighted area
+    private void RunOutOfLight()
+    {
+        // Stop other behaviors
+        StopAllCoroutines();
+        isChasingPlayer = false;
+        isMovingToSound = false;
+
+        // Get a direction to move away from the light source
+        Vector3 runDirection = (transform.position - FindClosestLightPosition()).normalized;
+
+        // Calculate a new position far enough from the light
+        Vector3 runPosition = transform.position + runDirection * 10f;  // Run 10 units away from the light
+
+        // Set this as the new destination
+        agent.SetDestination(runPosition);
+
+        // Debug for checking if the destination is set
+        Debug.Log("Enemy running away to: " + runPosition);
+
+        // Increase speed temporarily to escape
+        agent.speed = moveSpeed * 2;
+    }
+
+
+    // Helper function to find the closest light source
+    private Vector3 FindClosestLightPosition()
+    {
+        // Assuming the light object is tagged with "Light", find the closest light
+        GameObject[] lights = GameObject.FindGameObjectsWithTag("Light");
+
+        // Get the closest light object
+        GameObject closestLight = null;
+        float minDistance = Mathf.Infinity;
+
+        foreach (GameObject light in lights)
+        {
+            float distance = Vector3.Distance(transform.position, light.transform.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                closestLight = light;
+            }
+        }
+
+        // Return the position of the closest light
+        return closestLight != null ? closestLight.transform.position : Vector3.zero;
+    }
+
+
+
+
 
     // Move the enemy toward the last heard sound position
     private void MoveToSound()
