@@ -52,7 +52,7 @@ public class DialogueBox : MonoBehaviour
     {
         SkipIndicator.enabled = CanContinue;
 
-        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
+        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton2) && !dialogueStarted)
         {
             dialogueStarted = true;
             DialogueIndex = 0;
