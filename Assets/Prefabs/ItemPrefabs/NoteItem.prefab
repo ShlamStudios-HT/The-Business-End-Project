@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4953188707203480026}
   - component: {fileID: 1865639412038465677}
   - component: {fileID: 6094293529595518812}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: NoteItem
   m_TagString: Item
   m_Icon: {fileID: 0}

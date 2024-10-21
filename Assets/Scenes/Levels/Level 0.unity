@@ -1218,6 +1218,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NoteItem (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4953188707203480026, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
+      propertyPath: referenceItem
+      value: 
+      objectReference: {fileID: 11400000, guid: db7d9a596f4d2274ab8911727fae3999, type: 2}
+    - target: {fileID: 6406740060304776843, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7720466303393226559, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.1
@@ -1257,6 +1265,10 @@ PrefabInstance:
     - target: {fileID: 7720466303393226559, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176975025307525166, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
