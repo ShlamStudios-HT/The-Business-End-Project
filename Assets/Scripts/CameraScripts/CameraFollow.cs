@@ -10,6 +10,7 @@ public class CameraFollow : MonoBehaviour
     public float pLerp = 0.02f;
     public float rLerp = 0.01f;
 
+
     [SerializeField]
     private Transform target;
 
@@ -68,8 +69,12 @@ public class CameraFollow : MonoBehaviour
             return;
         }
 
+        if(this.transform.position != target.TransformPoint(offsetPosition))
+        {
+            transform.position = Vector3.Lerp(transform.position, target.TransformPoint(offsetPosition), pLerp);
+        }
         // compute position
-        if (offsetPositionSpace == Space.Self)
+        else if (offsetPositionSpace == Space.Self)
         {
             transform.position = target.TransformPoint(offsetPosition);
         }
