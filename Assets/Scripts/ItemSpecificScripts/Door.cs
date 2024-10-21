@@ -24,4 +24,6 @@ public class Door : MonoBehaviour
             //Show popup in dialogue that will tell players the door is locked
         }
     }
+
+    
 }
