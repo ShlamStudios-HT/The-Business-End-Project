@@ -1796,10 +1796,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 196946011}
     m_Modifications:
-    - target: {fileID: 217312502045525157, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1878153983476958622, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: m_Name
       value: Room10ToStairs
@@ -1847,10 +1843,6 @@ PrefabInstance:
     - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6429274211595512197, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3841,21 +3833,13 @@ PrefabInstance:
       value: Lobby Door
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: destination.y
+      propertyPath: lockType
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: doorDestination
       value: 
       objectReference: {fileID: 1613020445}
-    - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.1296651
-      objectReference: {fileID: 0}
-    - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.9688945
-      objectReference: {fileID: 0}
     - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.18
