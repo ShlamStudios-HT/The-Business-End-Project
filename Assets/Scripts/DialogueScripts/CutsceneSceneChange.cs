@@ -5,26 +5,23 @@ using UnityEngine.SceneManagement;
 
 public class CutsceneSceneChange : MonoBehaviour
 {
-    public DialogueBox dialogueBox;  // Reference to the DialogueBox component
+    public static CutsceneSceneChange Instance;
 
-    void Start()
+    void Awake()
     {
-        // Subscribe to the dialogue end event
-        dialogueBox.OnDialogueEnded += ChangeScene;
-    }
-
-    void ChangeScene()
-    {
-        // Load the new scene when dialogue ends
-        SceneManager.LoadScene("Level 0");
-    }
-
-    void OnDestroy()
-    {
-        // Unsubscribe from the event when this script is destroyed
-        if (dialogueBox != null)
+        if (Instance == null)
         {
-            dialogueBox.OnDialogueEnded -= ChangeScene;
+            Instance = this;
+            DontDestroyOnLoad(gameObject);  // Keeps this object across scenes
         }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void ChangeScene(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
     }
 }
