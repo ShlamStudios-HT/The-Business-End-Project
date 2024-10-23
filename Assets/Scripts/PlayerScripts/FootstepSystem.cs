@@ -18,13 +18,41 @@ public class FootstepSystem : MonoBehaviour
     private RaycastHit hit;
 
     // Cooldown duration between footstep sounds
-    public float footstepCooldown = 0.5f; // Half a second cooldown (adjust as needed)
+    public float footstepCooldown = 0.5f; // Half a second cooldown
     private float lastFootstepTime;
+
+    // Variables to check player movement
+    private Vector3 lastPosition;
+    public float movementThreshold = 0.1f; // Minimum distance player must move before triggering a footstep
+
+    private bool isMoving = false; // Track if the player is currently moving
+
+    void Start()
+    {
+        lastPosition = transform.position; // Initialize with the player's starting position
+    }
 
     void Update()
     {
         // Draw a debug ray to visualize ground check in the editor
         Debug.DrawRay(rayStart.position, Vector3.down * range, Color.green);
+
+        // Check if the player has moved a significant distance since the last frame
+        if (Vector3.Distance(lastPosition, transform.position) > movementThreshold)
+        {
+            isMoving = true; // Player is moving
+        }
+        else
+        {
+            isMoving = false; // Player is not moving
+        }
+
+        // Call Footstep if moving and cooldown allows
+        if (isMoving)
+        {
+            Footstep();
+            lastPosition = transform.position; // Update last position to the current position
+        }
     }
 
     public void Footstep()
@@ -50,7 +78,6 @@ public class FootstepSystem : MonoBehaviour
                 }
                 else if (hit.collider.CompareTag("stairwell"))
                 {
-                    // Echo effect for stairwell or play special clip
                     PlayFootstepSound(stairwell, echo: true);
                 }
             }
@@ -65,7 +92,7 @@ public class FootstepSystem : MonoBehaviour
         // Slightly randomize pitch for variety
         audioSource.pitch = Random.Range(0.8f, 1.2f);
 
-        // Optional echo effect handling
+        // Echo effect handling
         if (echo)
         {
             audioSource.reverbZoneMix = 1.0f; // Fully applies reverb effects (set up in Unity Editor)
