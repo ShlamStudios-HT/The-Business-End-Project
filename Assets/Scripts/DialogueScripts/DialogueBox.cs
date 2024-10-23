@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class DialogueBox : MonoBehaviour
 {
@@ -24,19 +25,24 @@ public class DialogueBox : MonoBehaviour
     private bool CanContinue;
     private int DialogueIndex;
     private bool dialogueStarted = false;
+    private bool isTyping = false;
 
     public GameObject player;
 
-
     public bool isItem;
 
-    
     public delegate void DialogueEnded();
     public event DialogueEnded OnDialogueEnded;
 
     void Start()
     {
         SetUIElementsActive(false);
+        player = FindObjectOfType<Player>()?.gameObject;
+        if (player == null)
+        {
+            Debug.LogWarning("Player object not found in the scene.");
+        }
+
         if (cutscene == true)
         {
             dialogueStarted = true;
@@ -45,8 +51,6 @@ public class DialogueBox : MonoBehaviour
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
-
-        player = FindObjectOfType<Player>().gameObject;    
     }
 
     void Update()
@@ -61,10 +65,10 @@ public class DialogueBox : MonoBehaviour
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
-        else if (Input.GetKeyDown(KeyCode.Space) && CanContinue && dialogueStarted)
+        else if (Input.GetKeyDown(KeyCode.Space) && CanContinue && dialogueStarted && !isTyping)
         {
             DialogueIndex++;
-            if (DialogueIndex == DialogueSegments.Length)
+            if (DialogueIndex >= DialogueSegments.Length)
             {
                 EndDialogue();
                 return;
@@ -102,6 +106,7 @@ public class DialogueBox : MonoBehaviour
     IEnumerator PlayDialogue(string Dialogue)
     {
         CanContinue = false;
+        isTyping = true;
         TextDisplay.SetText(string.Empty);
 
         for (int i = 0; i < Dialogue.Length; i++)
@@ -109,6 +114,8 @@ public class DialogueBox : MonoBehaviour
             TextDisplay.text += Dialogue[i];
             yield return new WaitForSeconds(1f / TextSpeed);
         }
+
+        isTyping = false;
         CanContinue = true;
     }
 
@@ -129,10 +136,13 @@ public class DialogueBox : MonoBehaviour
 
         OnDialogueEnded?.Invoke();
 
-        
         if (isItem)
         {
             Destroy(gameObject);
+        }
+        if (cutscene)
+        {
+            CutsceneSceneChange.Instance.ChangeScene("Level 0"); 
         }
     }
 }
@@ -143,6 +153,8 @@ public class DialogueSegment
     public string Dialogue;
     public Subject Speaker;
 }
+
+
 
 
 
