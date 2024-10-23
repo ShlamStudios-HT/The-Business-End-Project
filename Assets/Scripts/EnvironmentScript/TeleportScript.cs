@@ -52,14 +52,21 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
     public void Interact(GameObject player)
     {
+        if (isLock == false && isSceneTransition == true)
+        {
+         
+
+            SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
+            SceneManager.UnloadSceneAsync(2);
+
+        
+
+        }
         if (isLock == false)
         {
             player.transform.position = doorDestination.transform.position;
         }
-        if(isLock == false && isSceneTransition == true)
-        {
-            SceneManager.LoadScene(sceneName);
-        }
+        
 
         switch(lockType){
             case LockType.Password:
