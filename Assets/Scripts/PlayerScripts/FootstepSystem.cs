@@ -17,6 +17,10 @@ public class FootstepSystem : MonoBehaviour
 
     private RaycastHit hit;
 
+    // Cooldown duration between footstep sounds
+    public float footstepCooldown = 0.5f; // Half a second cooldown (adjust as needed)
+    private float lastFootstepTime;
+
     void Update()
     {
         // Draw a debug ray to visualize ground check in the editor
@@ -25,27 +29,34 @@ public class FootstepSystem : MonoBehaviour
 
     public void Footstep()
     {
-        // Raycast downwards from the rayStart to check for ground collision
-        if (Physics.Raycast(rayStart.position, Vector3.down, out hit, range, layerMask))
+        // Check if enough time has passed since the last footstep sound
+        if (Time.time >= lastFootstepTime + footstepCooldown)
         {
-            // Play different footstep sounds based on the surface tag
-            if (hit.collider.CompareTag("concrete"))
+            // Raycast downwards from the rayStart to check for ground collision
+            if (Physics.Raycast(rayStart.position, Vector3.down, out hit, range, layerMask))
             {
-                PlayFootstepSound(concrete);
+                // Play different footstep sounds based on the surface tag
+                if (hit.collider.CompareTag("concrete"))
+                {
+                    PlayFootstepSound(concrete);
+                }
+                else if (hit.collider.CompareTag("wood"))
+                {
+                    PlayFootstepSound(wood);
+                }
+                else if (hit.collider.CompareTag("rug"))
+                {
+                    PlayFootstepSound(rug);
+                }
+                else if (hit.collider.CompareTag("stairwell"))
+                {
+                    // Echo effect for stairwell or play special clip
+                    PlayFootstepSound(stairwell, echo: true);
+                }
             }
-            else if (hit.collider.CompareTag("wood"))
-            {
-                PlayFootstepSound(wood);
-            }
-            else if (hit.collider.CompareTag("rug"))
-            {
-                PlayFootstepSound(rug);
-            }
-            else if (hit.collider.CompareTag("stairwell"))
-            {
-                // Echo effect for stairwell or play special clip
-                PlayFootstepSound(stairwell, echo: true);
-            }
+
+            // Update the last footstep time to the current time
+            lastFootstepTime = Time.time;
         }
     }
 
