@@ -197,9 +197,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 40320040296892004, guid: 3011911e0b8b14448be1274c222dde0b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2082209120624046913, guid: 3011911e0b8b14448be1274c222dde0b, type: 3}
       propertyPath: m_Name
       value: PauseMenuManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 2082209120624046913, guid: 3011911e0b8b14448be1274c222dde0b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4769768593700549016, guid: 3011911e0b8b14448be1274c222dde0b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1269,9 +1277,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
+      propertyPath: sceneName
+      value: Level1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: doorDestination
       value: 
       objectReference: {fileID: 705439573}
+    - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
+      propertyPath: isSceneTransition
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2836087982579951544, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: unlockPassNum
       value: 445850

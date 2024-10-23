@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TeleportScript : MonoBehaviour, InteractInterface
 {
@@ -13,6 +14,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
     //whether the door is unlocked or not
     public Boolean isLock;
     public Boolean isSceneTransition;
+    public String sceneName;
 
     //if the door requires a keypad then itll have the keypad tool, else it will use the key id
     public GameObject keypadAsset;
@@ -56,7 +58,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         }
         if(isLock == false && isSceneTransition == true)
         {
-            CutsceneSceneChange.Instance.ChangeScene("Level 1");
+            SceneManager.LoadScene(sceneName);
         }
 
         switch(lockType){
