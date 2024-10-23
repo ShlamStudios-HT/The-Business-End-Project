@@ -2142,19 +2142,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: allowedPosition.x
-      value: -2.883178
+      value: -2.181801
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: allowedPosition.y
-      value: 218.23
+      value: 220.2526
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: allowedPosition.z
       value: 16.03
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: allowedPosTransform
+      value: 
+      objectReference: {fileID: 1162682652}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[1].Speaker
@@ -2163,18 +2167,18 @@ PrefabInstance:
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[2].Speaker
       value: 
-      objectReference: {fileID: 11400000, guid: e1a67a1a74f7c9342a0d1264034e41ce, type: 2}
+      objectReference: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[0].Dialogue
       value: Mr. Barkley are you there?
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[1].Dialogue
-      value: ....
+      value: Nothing can be heard from the other side of the door...
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[2].Dialogue
-      value: 
+      value: Maybe I should check downstairs?
       objectReference: {fileID: 0}
     - target: {fileID: 4264410698821845695, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: m_Name
@@ -2411,7 +2415,7 @@ Transform:
   m_GameObject: {fileID: 1162682651}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.68, y: 218.35, z: 16.03}
+  m_LocalPosition: {x: -2.68, y: 220.23, z: 16.03}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
