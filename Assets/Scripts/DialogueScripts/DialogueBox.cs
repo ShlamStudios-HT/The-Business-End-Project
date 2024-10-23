@@ -37,13 +37,13 @@ public class DialogueBox : MonoBehaviour
     void Start()
     {
         SetUIElementsActive(false);
-        player = FindObjectOfType<Player>()?.gameObject;
+        player = GameObject.FindWithTag("Player");  // Ensure player has the "Player" tag
         if (player == null)
         {
-            Debug.LogWarning("Player object not found in the scene.");
+            Debug.LogWarning("Player object not found in the scene. Make sure the player has the correct tag or component.");
         }
 
-        if (cutscene == true)
+        if (cutscene)
         {
             dialogueStarted = true;
             DialogueIndex = 0;
@@ -57,8 +57,14 @@ public class DialogueBox : MonoBehaviour
     {
         SkipIndicator.enabled = CanContinue;
 
+        if (IsPlayerWithinRange())
+        {
+            Debug.Log("Player is within range.");
+        }
+
         if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
         {
+            Debug.Log("Starting dialogue...");
             dialogueStarted = true;
             DialogueIndex = 0;
             SetUIElementsActive(true);
@@ -87,6 +93,7 @@ public class DialogueBox : MonoBehaviour
         }
         return false;
     }
+
 
     void SetStyle(Subject Speaker)
     {
