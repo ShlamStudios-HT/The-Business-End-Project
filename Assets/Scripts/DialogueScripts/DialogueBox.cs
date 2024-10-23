@@ -32,6 +32,7 @@ public class DialogueBox : MonoBehaviour
     public GameObject player;
 
     public bool isItem;
+    public Transform allowedPositionObj;
 
     public delegate void DialogueEnded();
     public event DialogueEnded OnDialogueEnded;
@@ -39,7 +40,11 @@ public class DialogueBox : MonoBehaviour
     void Start()
     {
         SetUIElementsActive(false);
-        player = FindObjectOfType<Player>()?.gameObject;
+        player = FindObjectOfType<Player>().gameObject;
+        if(allowedPositionObj != null )
+        {
+            allowedPosition = allowedPositionObj.position;
+        }
         if (player == null)
         {
             Debug.LogWarning("Player object not found in the scene.");

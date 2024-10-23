@@ -93,6 +93,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4563577259417059810, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: DialogueBox
+      value: 
+      objectReference: {fileID: 5054757989326543499}
     - target: {fileID: 7739485527811083328, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
       propertyPath: m_Name
       value: Waterbottle
@@ -229,6 +233,10 @@ PrefabInstance:
       propertyPath: cutscene
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: allowedPositionObj
+      value: 
+      objectReference: {fileID: 329130448149690014}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[0].Dialogue
       value: I picked up a waterbottle. Maybe I can throw it?

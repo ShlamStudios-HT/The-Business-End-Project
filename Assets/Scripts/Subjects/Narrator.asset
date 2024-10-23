@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78f7a1d101f2069448709d4673cd9c24, type: 3}
   m_Name: Narrator
   m_EditorClassIdentifier: 
-  SubjectName: 
+  SubjectName: Narrator
   SubjectFace: {fileID: 0}
