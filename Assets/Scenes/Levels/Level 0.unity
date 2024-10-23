@@ -1278,7 +1278,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: sceneName
-      value: Level1
+      value: Level 1
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: doorDestination
