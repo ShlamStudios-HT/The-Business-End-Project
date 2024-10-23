@@ -12,6 +12,8 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
     //whether the door is unlocked or not
     public Boolean isLock;
+    public Boolean isSceneTransition;
+
     //if the door requires a keypad then itll have the keypad tool, else it will use the key id
     public GameObject keypadAsset;
     public int keyID;
@@ -51,6 +53,10 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         if (isLock == false)
         {
             player.transform.position = doorDestination.transform.position;
+        }
+        if(isLock == false && isSceneTransition == true)
+        {
+            CutsceneSceneChange.Instance.ChangeScene("Level 1");
         }
 
         switch(lockType){
