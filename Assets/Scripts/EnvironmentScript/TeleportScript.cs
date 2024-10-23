@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,6 +15,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
     //whether the door is unlocked or not
     public Boolean isLock;
+    public int scenenum;
     public Boolean isSceneTransition;
     public String sceneName;
 
@@ -49,17 +52,65 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         }
     }
 
+    public IEnumerator scene1change(GameObject player)
+    {
+        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Level 1", LoadSceneMode.Additive);
+        yield return loadOperation;
+        Scene newActiveScene = SceneManager.GetSceneByName("Level 1");
+       
+        SceneManager.SetActiveScene(newActiveScene);
+        yield return new WaitForSeconds(3f);
+
+        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 0");
+        yield return unloadOperation;
+        player = GameObject.FindWithTag("Player");
+    }
+    public IEnumerator scene2change(GameObject player)
+    {
+        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Level2", LoadSceneMode.Additive);
+        yield return loadOperation;
+        Scene newActiveScene = SceneManager.GetSceneByName("Level2");
+
+        SceneManager.SetActiveScene(newActiveScene);
+        yield return new WaitForSeconds(3f);
+
+        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 1");
+        yield return unloadOperation;
+        player = GameObject.FindWithTag("Player");
+    }
+    public IEnumerator scene3change(GameObject player)
+    {
+        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Tobecontinued", LoadSceneMode.Additive);
+        yield return loadOperation;
+        Scene newActiveScene = SceneManager.GetSceneByName("Tobecontinued");
+
+        SceneManager.SetActiveScene(newActiveScene);
+        yield return new WaitForSeconds(3f);
+
+        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level2");
+        yield return unloadOperation;
+        player = GameObject.FindWithTag("Player");
+    }
+
 
     public void Interact(GameObject player)
     {
-        if (isLock == false && isSceneTransition == true)
+        if (isLock == false && isSceneTransition == true && scenenum == 1)
         {
-         
-
-            SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
-            SceneManager.UnloadSceneAsync(2);
-
         
+            StartCoroutine(scene1change(player));
+
+        }
+        if (isLock == false && isSceneTransition == true && scenenum == 2)
+        {
+
+            StartCoroutine(scene2change(player));
+
+        }
+        if (isLock == false && isSceneTransition == true && scenenum == 3)
+        {
+
+            StartCoroutine(scene3change(player));
 
         }
         if (isLock == false)
