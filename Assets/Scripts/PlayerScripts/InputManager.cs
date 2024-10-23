@@ -35,5 +35,11 @@ public class InputManager : MonoBehaviour
         {
             playerManager.actions.FindActionMap("Gameplay").Disable();
         }
+
+        if(playerManager == null)
+        {
+            playerManager.actions = FindAnyObjectByType<Player>().playerControls;
+            FindAnyObjectByType<Player>().resetPlayerInputs();
+        }
     }
 }
