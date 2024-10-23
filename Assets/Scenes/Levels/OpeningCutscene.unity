@@ -391,6 +391,7 @@ MonoBehaviour:
   allowedPosition: {x: 450, y: 200, z: 1}
   allowedRange: 1
   cutscene: 1
+  sceneChange: 0
   player: {fileID: 2046937300}
   isItem: 0
 --- !u!114 &607478164
@@ -1611,6 +1612,10 @@ PrefabInstance:
       objectReference: {fileID: 2046937300}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: cutscene
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: sceneChange
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}

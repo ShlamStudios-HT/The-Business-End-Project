@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2291260513418408102}
   - component: {fileID: 7554507106489686633}
   - component: {fileID: 7621022523727100357}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: TextBoxBorder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 8279352560743447526}
   - component: {fileID: 3251424836038272842}
   - component: {fileID: 2201824669251576226}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Dialogue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,7 +205,9 @@ MonoBehaviour:
   TextSpeed: 25
   allowedPosition: {x: 1, y: 1, z: 1}
   allowedRange: 1
+  cutscene: 0
   player: {fileID: 0}
+  isItem: 0
 --- !u!1 &5190360395704556749
 GameObject:
   m_ObjectHideFlags: 0
@@ -217,7 +219,7 @@ GameObject:
   - component: {fileID: 5000693644722542840}
   - component: {fileID: 8261449845421503984}
   - component: {fileID: 8313038366565168274}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: NameDisplay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -351,7 +353,7 @@ GameObject:
   - component: {fileID: 7975581020024485807}
   - component: {fileID: 900597813236118606}
   - component: {fileID: 2232707383628346038}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: InnerTextBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -430,7 +432,7 @@ GameObject:
   - component: {fileID: 3017529036397830369}
   - component: {fileID: 6749881327177569413}
   - component: {fileID: 6118576403514856134}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: TextDisplay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -564,7 +566,7 @@ GameObject:
   - component: {fileID: 3361064042228339648}
   - component: {fileID: 6123292057267291113}
   - component: {fileID: 8097949665920199247}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: SkipIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -639,7 +641,7 @@ GameObject:
   - component: {fileID: 7361896558825636786}
   - component: {fileID: 7897658720853237515}
   - component: {fileID: 7390254926874418755}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Speaker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
