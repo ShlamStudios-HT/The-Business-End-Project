@@ -15,5 +15,5 @@ MonoBehaviour:
   itemName: Passkey Note for Door
   itemID: 14
   icon: {fileID: 2046610853, guid: 961679d4b70987449a02e0b60ae8883d, type: 3}
-  prefab: {fileID: 4442916963860017909, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
+  prefab: {fileID: 2593781255968660421, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
   itemDescript: A note showing another pass code for some door on the 5th floor.

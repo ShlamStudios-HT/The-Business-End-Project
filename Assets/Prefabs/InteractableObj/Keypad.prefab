@@ -849,8 +849,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ans: 
   screenText: {fileID: 5435828613664969549}
+  isLocked: 1
   unlockPassNum: 000010
-  unlockableObject: {fileID: 0}
 --- !u!1 &977959604633972344
 GameObject:
   m_ObjectHideFlags: 0
@@ -998,7 +998,7 @@ GameObject:
   - component: {fileID: 3455262083345288386}
   - component: {fileID: 6173559838109730720}
   m_Layer: 5
-  m_Name: Button Num (6)
+  m_Name: Button Num (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1113,7 +1113,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 6
+          m_IntArgument: 5
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1366,7 +1366,7 @@ GameObject:
   - component: {fileID: 8716954327068574673}
   - component: {fileID: 3521073190209788947}
   m_Layer: 5
-  m_Name: Button Num (5)
+  m_Name: Button Num (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1481,7 +1481,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 5
+          m_IntArgument: 6
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0

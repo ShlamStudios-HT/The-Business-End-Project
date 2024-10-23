@@ -212,7 +212,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_TargetDisplay: 0
 --- !u!114 &198477962279301410
 MonoBehaviour:
@@ -279,8 +279,10 @@ MonoBehaviour:
   allowedPosition: {x: 450, y: 200, z: 1}
   allowedRange: 1
   cutscene: 1
+  sceneChange: 0
   player: {fileID: 0}
   isItem: 0
+  allowedPosTransform: {fileID: 0}
 --- !u!1 &4298758334178384957
 GameObject:
   m_ObjectHideFlags: 0
