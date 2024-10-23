@@ -27,6 +27,8 @@ public class DialogueBox : MonoBehaviour
     private bool dialogueStarted = false;
     private bool isTyping = false;
 
+    public bool sceneChange = false;
+
     public GameObject player;
 
     public bool isItem;
@@ -140,7 +142,7 @@ public class DialogueBox : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        if (cutscene)
+        if (cutscene && sceneChange == true)
         {
             CutsceneSceneChange.Instance.ChangeScene("Level 0"); 
         }
