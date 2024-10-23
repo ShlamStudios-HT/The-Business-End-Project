@@ -20,7 +20,7 @@ public class InputManager : MonoBehaviour
             DontDestroyOnLoad(this.gameObject);
         }
         playerManager = this.GetComponent<PlayerInput>();
-        playerManager.actions.FindActionMap("Aim").Enable();
+        
     }
 
     public void switchMap()

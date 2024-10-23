@@ -306,7 +306,7 @@ public class Player : MonoBehaviour
     public void OnThrow()
     {
         Debug.Log("Throw button is working correctly");
-        if (current.inventory.Count != 0 && equipedItemNum != phoneRef && isThrowing)
+        if (equipedItemNum != null && current.hasItem(equipedItemNum) == true && equipedItemNum != phoneRef && isThrowing)
         {
             Vector3 spawnPosition = throwSpawnPoint.position;
                 //new Vector3(this.transform.position.x+1f, this.transform.position.y + 1.5f, this.transform.position.z);
@@ -333,17 +333,21 @@ public class Player : MonoBehaviour
         RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, itemMask);
         for (int i = 0; i < hitObjects.Length; i++)
         {
-            hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
-            Debug.Log(current.inventory.Count);
+            ExecuteEvents.Execute<InteractInterface>(hitObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
+            //hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
+            //Debug.Log(current.inventory.Count);
         }
-
+        
+        //checks specifically for doors
         RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
         for (int i = 0; i < doorObjects.Length; i++)
         {
-            Vector3 destination = doorObjects[i].transform.GetComponent<TeleportScript>().destination;
-            this.gameObject.transform.position = destination;
-            Debug.Log("Teleporting player to " + destination.ToString());
-            
+            ExecuteEvents.Execute<InteractInterface>(doorObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
+
+            //Vector3 destination = doorObjects[i].transform.GetComponent<TeleportScript>().destination;
+            //this.gameObject.transform.position = destination;
+            //Debug.Log("Teleporting player to " + destination.ToString());
+
         }
     }
 
