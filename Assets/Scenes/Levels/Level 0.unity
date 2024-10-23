@@ -3258,6 +3258,10 @@ PrefabInstance:
       value: DeskJockey 1
       objectReference: {fileID: 0}
     - target: {fileID: 5602197502810887213, guid: 6d106f92b5aedf54c8748a3710c2f746, type: 3}
+      propertyPath: detectionRange
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5602197502810887213, guid: 6d106f92b5aedf54c8748a3710c2f746, type: 3}
       propertyPath: patrolPoints.Array.data[0]
       value: 
       objectReference: {fileID: 1276647110}
