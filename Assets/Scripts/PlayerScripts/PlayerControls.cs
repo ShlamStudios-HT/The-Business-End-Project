@@ -81,6 +81,11 @@ public class Player : MonoBehaviour
     public InventoryItemData equipedItemNum;
     public InventoryItemData phoneRef;
 
+    public AudioSource walkingAudioSource; // The audio source for walking/running sounds
+    public float walkingSpeedThreshold = 0.1f; // Threshold to determine if player is moving
+
+    private Vector3 previousPosition;
+
     void Awake()
     {
 
@@ -165,6 +170,14 @@ public class Player : MonoBehaviour
         soundEmitter = this.GetComponentInChildren<SoundEmitter>();
 
         inputManager.GetComponent<PlayerInput>().actions.FindActionMap("UI").Enable();
+
+        if (walkingAudioSource == null)
+        {
+            Debug.LogError("Walking audio source is not assigned in PlayerInput script.");
+        }
+
+        // Initialize the previous position
+        previousPosition = transform.position;
     }
 
     // Update is called once per frame
@@ -173,11 +186,44 @@ public class Player : MonoBehaviour
         if (inventoryActive == false && phoneActive == false)
         {
             playerMove();
-        }
-        if(moveInput == Vector2.zero)
-        {
-            anim.SetBool("isWalking", false);
-            soundEmitter.soundLevel = 0;
+
+            // Check if the player is walking
+            if (moveInput != Vector2.zero)
+            {
+                anim.SetBool("isWalking", true);
+                soundEmitter.soundLevel = isRunning ? 7 : defaultSound;
+
+                // Calculate the movement speed
+                Vector3 currentPosition = transform.position;
+                float movementSpeed = Vector3.Distance(currentPosition, previousPosition) / Time.deltaTime;
+
+                // Check if the player is moving
+                if (movementSpeed > walkingSpeedThreshold)
+                {
+                    // If the audio is not playing, play it
+                    if (!walkingAudioSource.isPlaying)
+                    {
+                        walkingAudioSource.Play();
+                    }
+                }
+                else
+                {
+                    // If the audio is playing but the player is not moving, stop it
+                    if (walkingAudioSource.isPlaying)
+                    {
+                        walkingAudioSource.Stop();
+                    }
+                }
+
+                // Update the previous position for the next frame
+                previousPosition = currentPosition;
+            }
+            else
+            {
+                anim.SetBool("isWalking", false);
+                soundEmitter.soundLevel = 0;
+            }
+
         }
         
         Vector3 atAngle = this.transform.forward;

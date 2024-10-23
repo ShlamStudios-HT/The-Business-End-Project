@@ -9,6 +9,10 @@ TagManager:
   - Doors
   - Item
   - Light
+  - rug
+  - concrete
+  - stairwell
+  - wood
   layers:
   - Default
   - TransparentFX
@@ -19,7 +23,7 @@ TagManager:
   - Walls
   - Items
   - Doors
-  - 
+  - Floor
   - 
   - 
   - 
