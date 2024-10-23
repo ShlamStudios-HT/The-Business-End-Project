@@ -13,6 +13,7 @@ using static UniversalLevelManager;
 using static InventoryManager;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
+using UnityEngine.Rendering;
 
 public class Player : MonoBehaviour
 {
@@ -89,9 +90,6 @@ public class Player : MonoBehaviour
     void Awake()
     {
 
-        //playerControls = playerManager.actions;
-        
-
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
         hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
         lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
@@ -103,9 +101,6 @@ public class Player : MonoBehaviour
         throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
 
         RegisterInputActions();
-
-       
-        
     }
 
     void RegisterInputActions()
@@ -135,8 +130,39 @@ public class Player : MonoBehaviour
 
         inventoryAction.performed += context => openInventory();
     }
+
+    public void UnregisterActions()
+    {
+        moveAction.performed -= context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
+        moveAction.canceled -= context => moveInput = Vector2.zero; //when no player input, defaults to 0
+
+        runAction.performed -= context => isRunning = true;
+        runAction.canceled -= context => isRunning = false;
+
+        hideAction.performed -= context => toggleHide();
+        //hideAction.canceled -= context => playerNotHidden();
+
+        lookAction.performed -= context => lookInput = context.ReadValue<Vector2>();
+        lookAction.performed -= context => playerLook(lookInput);
+        lookAction.canceled -= context => lookInput = Vector2.zero;
+
+        aimAction.performed -= context => playerAim();
+        aimAction.canceled -= context => stopThrowing();
+
+        throwAction.performed -= context => OnThrow();
+
+        interactAction.performed -= context => playerInteract();
+        interactAction.canceled -= context => isInteracting = false;
+
+        phoneAction.performed -= context => openPhone();
+
+        inventoryAction.performed -= context => openInventory();
+    }
+
+
     private void onEnable()
     {
+
         moveAction.Enable();
         hideAction.Enable();
         aimAction.Enable();
@@ -145,11 +171,12 @@ public class Player : MonoBehaviour
         phoneAction.Enable();
         inventoryAction.Enable();
         throwAction.Enable();
-        
+      
     }
 
     private void onDisable()
     {
+        
         moveAction.Disable();
         hideAction.Disable();
         aimAction.Disable();
@@ -158,7 +185,23 @@ public class Player : MonoBehaviour
         phoneAction.Disable();
         inventoryAction.Disable();
         throwAction.Disable();
-        
+        UnregisterActions();
+
+    }
+
+    public void resetPlayerInputs()
+    {
+        moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
+        hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
+        lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
+        aimAction = playerControls.FindActionMap(actionMapName).FindAction(pAim);
+        interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
+        runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
+        phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
+        inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
+        throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
+
+        RegisterInputActions();
     }
 
     void Start()
@@ -183,6 +226,7 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         if (inventoryActive == false && phoneActive == false)
         {
             playerMove();
@@ -254,6 +298,11 @@ public class Player : MonoBehaviour
             anim.SetBool("isHiding", false);
         }
         
+    }
+
+    private void OnDestroy()
+    {
+        UnregisterActions();
     }
 
     //movement script

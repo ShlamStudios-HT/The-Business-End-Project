@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class TeleportScript : MonoBehaviour, InteractInterface
@@ -58,6 +59,8 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         }
         if(isLock == false && isSceneTransition == true)
         {
+            EventSystem.current.GetComponent<UniversalLevelManager>().currentLevel++;
+            
             SceneManager.LoadScene(sceneName);
         }
 
