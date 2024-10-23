@@ -27,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2293380452149528109}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.6984591, y: -0, z: -0, w: 0.71564996}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.02, y: 0.095, z: 0}
   m_LocalScale: {x: 29.474007, y: 26.417501, z: 26.417501}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9090607859398991072}
-  m_LocalEulerAnglesHint: {x: -88.607, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!108 &250192257171206436
 Light:
   m_ObjectHideFlags: 0
@@ -43,13 +43,13 @@ Light:
   m_GameObject: {fileID: 2293380452149528109}
   m_Enabled: 1
   serializedVersion: 10
-  m_Type: 2
+  m_Type: 0
   m_Shape: 0
-  m_Color: {r: 0.8160377, g: 0.8406346, b: 1, a: 1}
-  m_Intensity: 31.2
-  m_Range: 15
-  m_SpotAngle: 171.01114
-  m_InnerSpotAngle: 63.67431
+  m_Color: {r: 1, g: 0.6638306, b: 0.4764151, a: 1}
+  m_Intensity: 60
+  m_Range: 17.1
+  m_SpotAngle: 173.17886
+  m_InnerSpotAngle: 65.84203
   m_CookieSize: 10
   m_Shadows:
     m_Type: 1
@@ -240,8 +240,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e07ed6d80e5bb0744831ee1409be17cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lightObject: {fileID: 250192257171206436}
-  lightRadius: {fileID: 1720610536231564003}
+  lightbulb: {fileID: 0}
+  toggle: {fileID: 0}
 --- !u!4 &9090607859398991072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
