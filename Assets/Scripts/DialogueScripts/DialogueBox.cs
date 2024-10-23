@@ -32,6 +32,7 @@ public class DialogueBox : MonoBehaviour
     public GameObject player;
 
     public bool isItem;
+    public Transform allowedPosTransform;
 
     public delegate void DialogueEnded();
     public event DialogueEnded OnDialogueEnded;
@@ -40,6 +41,10 @@ public class DialogueBox : MonoBehaviour
     {
         SetUIElementsActive(false);
         player = GameObject.FindWithTag("Player");  // Ensure player has the "Player" tag
+        if(allowedPosTransform != null )
+        {
+            allowedPosition = allowedPosTransform.position;
+        }
         if (player == null)
         {
             Debug.LogWarning("Player object not found in the scene. Make sure the player has the correct tag or component.");
