@@ -21,6 +21,16 @@ public class EnemyAI : MonoBehaviour
     private float timeSinceLastSeenPlayer = 0f;  // Timer to track how long since player was last seen
     private bool isChasingPlayer = false; // Track if the enemy is currently chasing the player
 
+    [Header("Audio Settings")]
+    public AudioSource audioSource;                 // Reference to the AudioSource component
+    public AudioClip[] footstepClips;               // Array of footstep audio clips
+    public float footstepInterval = 0.5f;           // Time between each footstep sound
+    private float footstepTimer = 0f;               // Timer to track the interval between footstep sounds
+
+    public AudioClip[] randomSoundBites;            // Array of random sound bite clips
+    public float soundBiteInterval = 5f;            // Interval between random sound bites
+    private float soundBiteTimer = 0f;              // Timer to track when to play a random sound bite
+
 
     [Header("Other Settings")]
     public LayerMask playerLayer;          // Layer for the player
@@ -40,6 +50,9 @@ public class EnemyAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         agent.speed = moveSpeed;
+
+        audioSource = GetComponent<AudioSource>(); // Reference to the AudioSource
+
         Patrol();
         lastHeardPosition = Vector3.zero;
     }
@@ -86,10 +99,58 @@ public class EnemyAI : MonoBehaviour
         {
             Patrol();
         }
+
+        PlayFootstepSounds(); // Call footstep sound handling
+        PlayRandomSoundBites(); // Call random sound bite handling
     }
 
-    // Called when the enemy hears a sound
-    public void HearSound(Vector3 soundPosition, int soundLevel)
+
+
+    // Play footstep sounds based on movement
+    private void PlayFootstepSounds()
+    {
+        if (agent.velocity.magnitude > 0.1f && agent.remainingDistance > agent.stoppingDistance)
+        {
+            footstepTimer += Time.deltaTime;
+
+            // If the timer exceeds the interval, play a footstep sound
+            if (footstepTimer >= footstepInterval)
+            {
+                // Play a random footstep clip from the array
+                if (footstepClips.Length > 0)
+                {
+                    int index = Random.Range(0, footstepClips.Length);
+                    audioSource.PlayOneShot(footstepClips[index]);
+                }
+
+                footstepTimer = 0f; // Reset the timer
+            }
+        }
+    }
+
+    // Play random sound bites at intervals
+    private void PlayRandomSoundBites()
+    {
+        soundBiteTimer += Time.deltaTime;
+
+        // If the timer exceeds the interval, play a random sound bite
+        if (soundBiteTimer >= soundBiteInterval)
+        {
+            if (randomSoundBites.Length > 0)
+            {
+                int index = Random.Range(0, randomSoundBites.Length);
+                audioSource.PlayOneShot(randomSoundBites[index]);
+            }
+
+            soundBiteTimer = 0f; // Reset the timer
+        }
+    }
+
+
+
+
+// Called when the enemy hears a sound
+public void HearSound(Vector3 soundPosition, int soundLevel)
     {
         float distanceToSound = Vector3.Distance(transform.position, soundPosition);
 
