@@ -451,6 +451,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8535988993940825136, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: walkingAudioSource
+      value: 
+      objectReference: {fileID: 1118770608}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2279,6 +2283,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!82 &1118770608 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 904025794518882551, guid: 6d106f92b5aedf54c8748a3710c2f746, type: 3}
+  m_PrefabInstance: {fileID: 2052774509}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1131961723
 GameObject:
   m_ObjectHideFlags: 0
@@ -4271,27 +4280,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3252826996876219127, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3252826996876219127, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3252826996876219127, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 3252826996876219127, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 3280505933353745328, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3280505933353745328, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 4268028621564685713, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_Enabled
@@ -4299,15 +4308,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4624188042103607090, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4624188042103607090, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4624188042103607090, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.39000005
       objectReference: {fileID: 0}
     - target: {fileID: 5104115358484340027, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: openInventoryObj
@@ -4315,19 +4324,19 @@ PrefabInstance:
       objectReference: {fileID: 1226979388}
     - target: {fileID: 7120039638167808843, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7120039638167808843, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 8684532287809834580, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8684532287809834580, guid: 51d3ddcd664a0734d8277727c71c0822, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

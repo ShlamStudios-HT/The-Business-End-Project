@@ -275,7 +275,7 @@ MonoBehaviour:
   SkipIndicator: {fileID: 1817305404645664562}
   NameDisplay: {fileID: 7640935936484140831}
   TextDisplay: {fileID: 2955991614420591565}
-  TextSpeed: 25
+  TextSpeed: 50
   allowedPosition: {x: 450, y: 200, z: 1}
   allowedRange: 1
   cutscene: 1
