@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7695661317971217587
 Transform:
   m_ObjectHideFlags: 0
@@ -45,7 +45,7 @@ Light:
   serializedVersion: 10
   m_Type: 0
   m_Shape: 0
-  m_Color: {r: 1, g: 0.6638306, b: 0.4764151, a: 1}
+  m_Color: {r: 0.53648984, g: 0.6789466, b: 0.8301887, a: 1}
   m_Intensity: 60
   m_Range: 17.1
   m_SpotAngle: 173.17886
@@ -85,7 +85,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -150,31 +150,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7.2225
+      value: 3.2468402
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalScale.y
-      value: 7.2225
+      value: 3.2468402
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalScale.z
-      value: 7.2225
+      value: 3.2468402
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -29.7
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 56.4
+      value: 231.99
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.248249
+      value: 3.06
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalRotation.x
@@ -182,11 +182,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -194,7 +194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -240,8 +240,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e07ed6d80e5bb0744831ee1409be17cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lightbulb: {fileID: 0}
+  lightbulb: {fileID: 2293380452149528109}
   toggle: {fileID: 0}
+  lightTimer: 10
+  lightType: 1
 --- !u!4 &9090607859398991072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4cb7da18db3c7b644978ca389d4c6ae2, type: 3}

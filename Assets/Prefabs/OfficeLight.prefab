@@ -238,6 +238,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lightbulb: {fileID: 8860354664692678941}
   toggle: {fileID: 0}
+  lightTimer: 10
+  lightType: 1
 --- !u!4 &2014248041764201485 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 090a73333b4c0184ebc129559a019272, type: 3}

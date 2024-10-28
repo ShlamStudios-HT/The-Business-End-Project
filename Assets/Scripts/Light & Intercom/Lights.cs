@@ -8,8 +8,12 @@ public class Lights : MonoBehaviour
 {
     public GameObject lightbulb;
     public Toggle toggle;
+    public float lightTimer = 5f;
 
     bool lightOn;
+
+    public enum LightType { PermanentLight, Flickering };
+    [SerializeField] public LightType lightType;
     
     private void Awake()
     {
@@ -28,16 +32,39 @@ public class Lights : MonoBehaviour
 
     private void Update()
     {
-        if (lightOn)
-        {
-            lightbulb.SetActive(true);
-            StartCoroutine(lightFlickerTimer());
+        switch (lightType)
+        {   
+            case LightType.PermanentLight:
+                {
+                    lightbulb.SetActive(true);
+                    break;
+                }
+            case LightType.Flickering:
+                {
+                    if (lightOn)
+                    {
+                        lightbulb.SetActive(true);
+                        StartCoroutine(lightFlickerTimer());
 
+                    }
+                    else
+                    {
+                        lightbulb.SetActive(false);
+                    }
+                    break;
+                }
         }
-        else
-        {
-            lightbulb.SetActive(false);
-        }
+
+        //if (lightOn)
+        //{
+        //    lightbulb.SetActive(true);
+        //    StartCoroutine(lightFlickerTimer());
+
+        //}
+        //else
+        //{
+        //    lightbulb.SetActive(false);
+        //}
     }
 
         //toggles a specific light on or off depending on what is happening with it
@@ -68,7 +95,7 @@ public class Lights : MonoBehaviour
 
     IEnumerator lightFlickerTimer()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(lightTimer);
         toggle.isOn = false;
 
         yield break;
