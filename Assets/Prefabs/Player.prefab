@@ -246,6 +246,7 @@ MonoBehaviour:
   cameras:
   - {fileID: 7014998863102914605}
   throwSpawnPoint: {fileID: 4124873035155567989}
+  back: {fileID: 2951370549511496548}
   equipedItemNum: {fileID: 0}
   phoneRef: {fileID: 11400000, guid: 54957fba16bbebb4b8d04c4e74c0036d, type: 2}
   walkingAudioSource: {fileID: 5121023394818381174}

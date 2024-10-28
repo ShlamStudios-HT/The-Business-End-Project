@@ -77,6 +77,7 @@ public class Player : MonoBehaviour
     //list of cameras
     public GameObject[] cameras;
     public Transform throwSpawnPoint;
+    public GameObject back;
 
     //finds the index of the equipped item 
     public InventoryItemData equipedItemNum;
@@ -298,6 +299,20 @@ public class Player : MonoBehaviour
             anim.SetBool("isHiding", false);
         }
         
+        //whenever the player switches direction that they are facing, they will also switch the camera position behind the players back to match that orientation
+        switch (idleDir)
+        {
+            case 1:
+                {
+                    back.transform.localPosition = new Vector3(1.23f, 0.59f, -2.98f);
+                    break;
+                }
+            case -1:
+                {
+                    back.transform.localPosition = new Vector3(-1.23f, 0.59f, -2.98f);
+                    break;
+                }
+        }
     }
 
     private void OnDestroy()
