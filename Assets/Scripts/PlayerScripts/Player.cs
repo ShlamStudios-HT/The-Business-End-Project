@@ -90,7 +90,7 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
-
+        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
         hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
         lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
@@ -441,7 +441,7 @@ public class Player : MonoBehaviour
             //instantiates items above players and then throws it
             GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation);
             ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
-            current.Remove(current.inventory[0].data);
+            
         }
     }
 

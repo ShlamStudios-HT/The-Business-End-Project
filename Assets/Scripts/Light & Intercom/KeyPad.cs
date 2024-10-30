@@ -41,4 +41,16 @@ public class KeyPad : MonoBehaviour
         }
         ans = "";
     }
+
+    public void toggleCursor()
+    {
+        if (Cursor.lockState == CursorLockMode.Locked || Cursor.lockState == CursorLockMode.Confined)
+        {
+            Cursor.lockState = CursorLockMode.None;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+    }
 }
