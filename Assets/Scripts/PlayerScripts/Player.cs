@@ -15,11 +15,12 @@ using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine.Rendering;
 
+
 public class Player : MonoBehaviour
 {
     //[Header("Input Action Asset")]
     [SerializeField] public InputActionAsset playerControls;
-    
+
 
     [Header("Action Map Name References")]
     [SerializeField] private string actionMapName = "Gameplay";
@@ -47,13 +48,13 @@ public class Player : MonoBehaviour
     private InputAction phoneAction;
     private InputAction inventoryAction;
     private InputAction throwAction;
-    
+
 
 
     //Variables for the action that change when the button is pressed
     public Vector2 moveInput { get; private set; }
     public Vector2 lookInput { get; private set; }
-    
+
 
     Rigidbody rb;
     Animator anim;
@@ -67,6 +68,8 @@ public class Player : MonoBehaviour
     public bool isHidden { get; private set; }
     public bool phoneActive;
     public bool inventoryActive;
+    public GameObject players1;
+
 
 
     public int idleDir;
@@ -88,9 +91,11 @@ public class Player : MonoBehaviour
 
     private Vector3 previousPosition;
 
+
+ 
     void Awake()
     {
-        
+
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
         hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
@@ -118,7 +123,7 @@ public class Player : MonoBehaviour
 
         lookAction.performed += context => lookInput = context.ReadValue<Vector2>();
         lookAction.performed += context => playerLook(lookInput);
-        lookAction.canceled += context => lookInput =  Vector2.zero;
+        lookAction.canceled += context => lookInput = Vector2.zero;
 
         aimAction.performed += context => playerAim();
         aimAction.canceled += context => stopAiming();
@@ -173,12 +178,12 @@ public class Player : MonoBehaviour
         phoneAction.Enable();
         inventoryAction.Enable();
         throwAction.Enable();
-      
+
     }
 
     private void onDisable()
     {
-        
+
         moveAction.Disable();
         hideAction.Disable();
         aimAction.Disable();
@@ -208,6 +213,7 @@ public class Player : MonoBehaviour
 
     void Start()
     {
+        players1 = GameObject.FindWithTag("Player");
         rb = GetComponent<Rigidbody>();
         anim = this.GetComponentInChildren<Animator>();
         spriteRenderer = this.GetComponentInChildren<SpriteRenderer>();
@@ -228,81 +234,103 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (players1 == null)
+        {
+            players1 = GameObject.FindWithTag("Player");
+        }
+
         if (inventoryActive == false && phoneActive == false)
         {
-            playerMove();
-
-            // Check if the player is walking
-            if (moveInput != Vector2.zero)
+            if (players1 != null && players1.activeInHierarchy)
             {
-                anim.SetBool("isWalking", true);
-                soundEmitter.soundLevel = isRunning ? 7 : defaultSound;
+                playerMove();
 
-                // Calculate the movement speed
-                Vector3 currentPosition = transform.position;
-                float movementSpeed = Vector3.Distance(currentPosition, previousPosition) / Time.deltaTime;
-
-                // Check if the player is moving
-                if (movementSpeed > walkingSpeedThreshold)
+                // Check if the player is walking
+                if (moveInput != Vector2.zero)
                 {
-                    // If the audio is not playing, play it
-                    if (!walkingAudioSource.isPlaying)
+                    anim.SetBool("isWalking", true);
+                    soundEmitter.soundLevel = isRunning ? 7 : defaultSound;
+
+                    // Calculate the movement speed
+                    Vector3 currentPosition = transform.position;
+                    float movementSpeed = Vector3.Distance(currentPosition, previousPosition) / Time.deltaTime;
+
+                    // Check if the player is moving
+                    if (movementSpeed > walkingSpeedThreshold)
                     {
-                        walkingAudioSource.Play();
+                        // If the audio is not playing, play it
+                        if (!walkingAudioSource.isPlaying)
+                        {
+                            walkingAudioSource.Play();
+                        }
                     }
+                    else
+                    {
+                        // If the audio is playing but the player is not moving, stop it
+                        if (walkingAudioSource.isPlaying)
+                        {
+                            walkingAudioSource.Stop();
+                        }
+                    }
+
+                    // Update the previous position for the next frame
+                    previousPosition = currentPosition;
                 }
                 else
                 {
-                    // If the audio is playing but the player is not moving, stop it
-                    if (walkingAudioSource.isPlaying)
-                    {
-                        walkingAudioSource.Stop();
-                    }
+                    anim.SetBool("isWalking", false);
+                    soundEmitter.soundLevel = 0;
                 }
-
-                // Update the previous position for the next frame
-                previousPosition = currentPosition;
-            }
-            else
-            {
-                anim.SetBool("isWalking", false);
-                soundEmitter.soundLevel = 0;
             }
 
         }
-        
-        Vector3 atAngle = this.transform.forward;
-        Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
-        Vector3 dir = spreadAngle * atAngle;
-        Debug.DrawRay(this.transform.position, dir, Color.red);
-
-        playerLook(lookInput) ;
-        if(isRunning)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            moveSpeed = 7 * (int)levelInstance.universalSpeed;
-            soundEmitter.soundLevel = 7;
-            soundEmitter.EmitSound();
+            Vector3 atAngle = this.transform.forward;
+            Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
+            Vector3 dir = spreadAngle * atAngle;
+            Debug.DrawRay(this.transform.position, dir, Color.red);
+
+            playerLook(lookInput);
+        }
+        if (isRunning)
+        {
+            if (players1 != null && players1.activeInHierarchy)
+            {
+                moveSpeed = 7 * (int)levelInstance.universalSpeed;
+                soundEmitter.soundLevel = 7;
+                soundEmitter.EmitSound();
+            }
         }
         else
         {
-            moveSpeed = 3 * (int)levelInstance.universalSpeed;
-            soundEmitter.soundLevel = defaultSound;
+            if (players1 != null && players1.activeInHierarchy)
+            {
+                moveSpeed = 3 * (int)levelInstance.universalSpeed;
+                soundEmitter.soundLevel = defaultSound;
+            }
         }
 
 
         if (isHidden)
         {
-            anim.SetBool("isHiding", true);
+            if (players1 != null && players1.activeInHierarchy)
+            {
+                anim.SetBool("isHiding", true);
+            }
         }
         else if (!isHidden)
         {
-            anim.SetBool("isHiding", false);
+            if (players1 != null && players1.activeInHierarchy)
+            {
+                anim.SetBool("isHiding", false);
+            }
         }
-        
+
         //whenever the player switches direction that they are facing, they will also switch the camera position behind the players back to match that orientation
         switch (idleDir)
         {
+              
             case 1:
                 {
                     back.transform.localPosition = new Vector3(1.23f, 0.59f, -2.98f);
@@ -313,8 +341,9 @@ public class Player : MonoBehaviour
                     back.transform.localPosition = new Vector3(-1.23f, 0.59f, -2.98f);
                     break;
                 }
+            }
         }
-    }
+     
 
     private void OnDestroy()
     {
@@ -324,164 +353,197 @@ public class Player : MonoBehaviour
     //movement script
     public void playerMove()
     {
-        Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
-        Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
-        rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
-        anim.SetFloat("moveY", moveInput.y);
-        anim.SetFloat("moveSpeed", moveSpeed);
-        if (moveInput.x != 0)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            idleDir = (int)moveInput.x;
-            anim.SetFloat("moveX", idleDir);
+            Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y);
+            Vector3 moveVector = transform.TransformDirection(direction) * moveSpeed;
+            rb.velocity = new Vector3(moveVector.x, rb.velocity.y, moveVector.z);
+            anim.SetFloat("moveY", moveInput.y);
+            anim.SetFloat("moveSpeed", moveSpeed);
+            if (moveInput.x != 0)
+            {
+                idleDir = (int)moveInput.x;
+                anim.SetFloat("moveX", idleDir);
+            }
+
+            anim.SetBool("isWalking", true);
+
         }
-        
-        anim.SetBool("isWalking", true);
-        
     }
 
     public void toggleRun()
     {
-        if(isRunning)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            isRunning = false;
-        }
-        else
-        {
-            isRunning = true;
+            if (isRunning)
+            {
+                isRunning = false;
+            }
+            else
+            {
+                isRunning = true;
+            }
         }
     }
 
     //togging hiding with this method
     public void toggleHide()
     {
-        if(isHidden)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            playerNotHidden();
-        }
-        else
-        {
-            playerHide();
+            if (isHidden)
+            {
+                playerNotHidden();
+            }
+            else
+            {
+                playerHide();
+            }
         }
     }
     public void playerHide()
     {
-        isHidden = true;
-        //add code to make players smaller with smaller collider 
-        pcCollider.height = 1.9f;
-        pcCollider.center = new Vector3(0, -1.4f, 0.07253164f);
+        if (players1 != null && players1.activeInHierarchy)
+        {
+            isHidden = true;
+            //add code to make players smaller with smaller collider 
+            pcCollider.height = 1.9f;
+            pcCollider.center = new Vector3(0, -1.4f, 0.07253164f);
 
-        anim.SetTrigger("CrouchTrigger");
-
+            anim.SetTrigger("CrouchTrigger");
+        }
     }
 
     public void playerNotHidden()
     {
-        isHidden = false;
-        //code to make player colliders go back to original size 
-        pcCollider.height = 3.521872f;
-        pcCollider.center = new Vector3(0, -0.6789588f, 0.07253164f);
-
+        if (players1 != null && players1.activeInHierarchy)
+        {
+            isHidden = false;
+            //code to make player colliders go back to original size 
+            pcCollider.height = 3.521872f;
+            pcCollider.center = new Vector3(0, -0.6789588f, 0.07253164f);
+        }
     }
+
 
     public void playerLook(Vector2 directionIn)
     {
-        float rotateSpeed = 80f;
-        if (directionIn.x > 0)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            //transform.Rotate(-Vector3.up * rotateSpeed);
-            transform.Rotate(-Vector3.up * rotateSpeed * Time.deltaTime) ;
-        }
-        else if(directionIn.x < 0)
-        {
-            //transform.Rotate(Vector3.up * rotateSpeed);
-            transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+            float rotateSpeed = 80f;
+            if (directionIn.x > 0)
+            {
+                //transform.Rotate(-Vector3.up * rotateSpeed);
+                transform.Rotate(-Vector3.up * rotateSpeed * Time.deltaTime);
+            }
+            else if (directionIn.x < 0)
+            {
+                //transform.Rotate(Vector3.up * rotateSpeed);
+                transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+            }
         }
     }
 
+
+
     public void playerAim()
     {
-        //entire sequence is a test on how exactly an item will be called and then executed for its function
-        isThrowing = true;
-        cameras[0].GetComponent<CameraFollow>().aimMode = true;
-        
-        if (current.inventory.Count != 0  && equipedItemNum != phoneRef)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            //Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
-            //Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
-            ////computing direction to throw
-            //Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
-            //throwingDirection = Quaternion.Euler(0, -90, 0) * throwingDirection;
+            //entire sequence is a test on how exactly an item will be called and then executed for its function
+            isThrowing = true;
+            cameras[0].GetComponent<CameraFollow>().aimMode = true;
 
-            ////instantiates items above players and then throws it
-            //GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation); 
-            //ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
-            //current.Remove(current.inventory[0].data);  
+            if (current.inventory.Count != 0 && equipedItemNum != phoneRef)
+            {
+                //Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y + 2.5f, this.transform.position.z);
+                //Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+                ////computing direction to throw
+                //Vector3 throwingDirection = Camera.main.transform.position - this.transform.position;
+                //throwingDirection = Quaternion.Euler(0, -90, 0) * throwingDirection;
+
+                ////instantiates items above players and then throws it
+                //GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation); 
+                //ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
+                //current.Remove(current.inventory[0].data);  
+            }
         }
         
     }
 
     public void stopAiming()
     {
-        isThrowing = false;
-        cameras[0].GetComponent<CameraFollow>().aimMode = false;
+        if (players1 != null && players1.activeInHierarchy)
+        {
+            isThrowing = false;
+            cameras[0].GetComponent<CameraFollow>().aimMode = false;
+        }
     }
 
     public void OnThrow()
     {
-        Debug.Log("Throw button is working correctly");
-        if (equipedItemNum != null && current.hasItem(equipedItemNum) == true && equipedItemNum != phoneRef && isThrowing)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            Vector3 spawnPosition = throwSpawnPoint.position;
+            Debug.Log("Throw button is working correctly");
+            if (equipedItemNum != null && current.hasItem(equipedItemNum) == true && equipedItemNum != phoneRef && isThrowing)
+            {
+                Vector3 spawnPosition = throwSpawnPoint.position;
                 //new Vector3(this.transform.position.x+1f, this.transform.position.y + 1.5f, this.transform.position.z);
-            Quaternion spawnRotation = Quaternion.Euler(throwSpawnPoint.rotation.x, throwSpawnPoint.rotation.y, throwSpawnPoint.rotation.z);
+                Quaternion spawnRotation = Quaternion.Euler(throwSpawnPoint.rotation.x, throwSpawnPoint.rotation.y, throwSpawnPoint.rotation.z);
                 //Quaternion.Euler(cameras[0].transform.rotation.x, cameras[0].transform.rotation.y, cameras[0].transform.rotation.z);
-            //computing direction to throw
-            Vector3 throwingDirection = throwSpawnPoint.forward;
-            //throwingDirection = Quaternion.Euler(0, 0, 0) * throwingDirection;
+                //computing direction to throw
+                Vector3 throwingDirection = throwSpawnPoint.forward;
+                //throwingDirection = Quaternion.Euler(0, 0, 0) * throwingDirection;
 
-            //instantiates items above players and then throws it
-            GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation);
-            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
-            
+                //instantiates items above players and then throws it
+                GameObject tempObj = Instantiate(current.Get(equipedItemNum).data.prefab, spawnPosition, spawnRotation);
+                ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Throw(idleDir, throwingDirection));
+            }
         }
     }
 
     public void playerInteract()
     {
-        Vector3 atAngle = this.transform.forward;
-        Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
-        Vector3 dir = spreadAngle * atAngle;
-        Debug.DrawRay(this.transform.position, dir, Color.red);
-        Vector3 halfExtents = new Vector3(1, 1, (transform.position).magnitude);
-        RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, itemMask);
-        for (int i = 0; i < hitObjects.Length; i++)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            ExecuteEvents.Execute<InteractInterface>(hitObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
-            //hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
-            //Debug.Log(current.inventory.Count);
-        }
-        
-        //checks specifically for doors
-        RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
-        for (int i = 0; i < doorObjects.Length; i++)
-        {
-            ExecuteEvents.Execute<InteractInterface>(doorObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
+            Vector3 atAngle = this.transform.forward;
+            Quaternion spreadAngle = Quaternion.AngleAxis(50, new Vector3(1, 0, 0));
+            Vector3 dir = spreadAngle * atAngle;
+            Debug.DrawRay(this.transform.position, dir, Color.red);
+            Vector3 halfExtents = new Vector3(1, 1, (transform.position).magnitude);
+            RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, itemMask);
+            for (int i = 0; i < hitObjects.Length; i++)
+            {
+                ExecuteEvents.Execute<InteractInterface>(hitObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
+                //hitObjects[i].transform.GetComponent<ItemObject>().OnHandlePickupItem();
+                //Debug.Log(current.inventory.Count);
+            }
 
-            //Vector3 destination = doorObjects[i].transform.GetComponent<TeleportScript>().destination;
-            //this.gameObject.transform.position = destination;
-            //Debug.Log("Teleporting player to " + destination.ToString());
+            //checks specifically for doors
+            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
+            for (int i = 0; i < doorObjects.Length; i++)
+            {
+                ExecuteEvents.Execute<InteractInterface>(doorObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
 
+                //Vector3 destination = doorObjects[i].transform.GetComponent<TeleportScript>().destination;
+                //this.gameObject.transform.position = destination;
+                //Debug.Log("Teleporting player to " + destination.ToString());
+
+            }
         }
     }
 
     public void UseItem(InventoryItemData item)
     {
-        if (current.inventory.Count > 0)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
-            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
-            GameObject tempObj = Instantiate(current.Get(item).data.prefab, spawnPosition, spawnRotation);
-            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
+            if (current.inventory.Count > 0)
+            {
+                Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
+                Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+                GameObject tempObj = Instantiate(current.Get(item).data.prefab, spawnPosition, spawnRotation);
+                ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
+            }
         }
         
     }
@@ -489,24 +551,27 @@ public class Player : MonoBehaviour
     //instantiates a phone object somewhere and then shows the canvas tied to that phone object
     public void openPhone()
     {
-        GameObject tempObj;
-        if (current.inventory.Count != 0 && phoneActive == false && current.Get(phoneRef) != null)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            //find phone item in inventory then instantiate
-            Vector3 spawnPosition = new Vector3(this.transform.position.x+2f, -1000, this.transform.position.z);
-            Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
-            tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
-            ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
-            phoneActive = true;
-            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
-            UnityEngine.Cursor.lockState = CursorLockMode.None;
-        }
-        else if(current.Get(phoneRef) != null) //only activates if you have a phone so that errors do no occur when players do not have one but try to access the feature
-        {
-            tempObj = FindObjectOfType<PlayerPhone>().GameObject();
-            tempObj.GetComponent<PlayerPhone>().ExitPhone();
-            phoneActive = false;
-            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+            GameObject tempObj;
+            if (current.inventory.Count != 0 && phoneActive == false && current.Get(phoneRef) != null)
+            {
+                //find phone item in inventory then instantiate
+                Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
+                Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+                tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
+                ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
+                phoneActive = true;
+                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+                UnityEngine.Cursor.lockState = CursorLockMode.None;
+            }
+            else if (current.Get(phoneRef) != null) //only activates if you have a phone so that errors do no occur when players do not have one but try to access the feature
+            {
+                tempObj = FindObjectOfType<PlayerPhone>().GameObject();
+                tempObj.GetComponent<PlayerPhone>().ExitPhone();
+                phoneActive = false;
+                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+            }
         }
         
         
@@ -515,38 +580,47 @@ public class Player : MonoBehaviour
 
     public void closePhone()
     {
-        phoneActive = false;
-        inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
-        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        if (players1 != null && players1.activeInHierarchy)
+        {
+            phoneActive = false;
+            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        }
     }
 
     //method to opening up an inventory UI which may be attached to the player
     public void openInventory()
     {
-        if(inventoryActive == false)
+        if (players1 != null && players1.activeInHierarchy)
         {
-            inventoryManagerInstance.openInventoryObj.SetActive(true);
-            inventoryActive = true;
-            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
-            UnityEngine.Cursor.lockState = CursorLockMode.None;
+            if (inventoryActive == false)
+            {
+                inventoryManagerInstance.openInventoryObj.SetActive(true);
+                inventoryActive = true;
+                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+                UnityEngine.Cursor.lockState = CursorLockMode.None;
 
-        }
-        else
-        {
-            inventoryManagerInstance.openInventoryObj.SetActive(false);
-            inventoryActive = false;
-            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
-            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-        }
+            }
+            else
+            {
+                inventoryManagerInstance.openInventoryObj.SetActive(false);
+                inventoryActive = false;
+                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+                UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            }
 
-        playerManager.SwitchCurrentActionMap(actionMapName);
+            playerManager.SwitchCurrentActionMap(actionMapName);
+        }
     }
 
     IEnumerator transitionCrouch(float time)
     {
-        anim.SetTrigger("CrouchTrigger");
-        
-        yield return new WaitForSeconds(time);
+        if (players1 != null && players1.activeInHierarchy)
+        {
+            anim.SetTrigger("CrouchTrigger");
+
+            yield return new WaitForSeconds(time);
+        }
     }
 
 }

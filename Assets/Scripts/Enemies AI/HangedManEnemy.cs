@@ -11,16 +11,21 @@ public class HangedManEnemy : MonoBehaviour
     public AudioClip screamClip; // Sound clip for the loud scream
 
     private Transform player;
+    public GameObject players1;
     private bool isPlayerNearby = false;
     private bool isScreaming = false;
     private bool hasScreamed = false; // Prevent scream from playing multiple times
     private AudioSource audioSource;
     private float screamTimer = 0f;
+ 
 
     private void Start()
     {
-        player = GameObject.FindWithTag("Player").transform; // Find the player in the scene
+
+        players1 = GameObject.FindWithTag("Player");// Find the player in the scene
+        player = players1.transform;
         audioSource = GetComponent<AudioSource>();
+
     }
 
     private void Update()
@@ -40,15 +45,18 @@ public class HangedManEnemy : MonoBehaviour
     // Check the distance between the player and the hanged man
     private void CheckPlayerDistance()
     {
-        float distance = Vector3.Distance(transform.position, player.position);
+        if (players1 != null && players1.activeInHierarchy)
+        {
+            float distance = Vector3.Distance(transform.position, player.position);
 
-        if (distance <= detectionRadius)
-        {
-            isPlayerNearby = true;
-        }
-        else
-        {
-            ResetScream();
+            if (distance <= detectionRadius)
+            {
+                isPlayerNearby = true;
+            }
+            else
+            {
+                ResetScream();
+            }
         }
     }
 

@@ -3388,11 +3388,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   emitter: {fileID: 0}
---- !u!1 &1613020445 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8956861618724490134, guid: 9ea2ceabbd965934aa9abd48727d6c7f, type: 3}
-  m_PrefabInstance: {fileID: 9099914187993350260}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1691600508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5269,16 +5264,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
+      propertyPath: scenenum
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: sceneName
-      value: ' '
+      value: Level 1
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: doorDestination
       value: 
-      objectReference: {fileID: 1613020445}
+      objectReference: {fileID: 47836849}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: isSceneTransition
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3697042718315431468, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: m_LocalPosition.x

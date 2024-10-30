@@ -51,7 +51,22 @@ public class TeleportScript : MonoBehaviour, InteractInterface
                 }
         }
     }
+    GameObject FindSceneSpecificPlayer(string sceneName)
+    {
+        Scene Scenetest = SceneManager.GetSceneByName(sceneName);
+        
 
+        foreach(GameObject rootObj in Scenetest.GetRootGameObjects())
+        {
+            if (rootObj.CompareTag("Player" + sceneName))
+            {
+                return rootObj;
+            }
+            return rootObj;
+
+        }
+        return null;
+    }
     public IEnumerator scene1change(GameObject player)
     {
         UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Level 1", LoadSceneMode.Additive);
@@ -59,11 +74,11 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         Scene newActiveScene = SceneManager.GetSceneByName("Level 1");
        
         SceneManager.SetActiveScene(newActiveScene);
-        yield return new WaitForSeconds(3f);
+     
 
         UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 0");
         yield return unloadOperation;
-        player = GameObject.FindWithTag("Player");
+        player = FindSceneSpecificPlayer("Level 1");
     }
     public IEnumerator scene2change(GameObject player)
     {
@@ -72,11 +87,11 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         Scene newActiveScene = SceneManager.GetSceneByName("Level2");
 
         SceneManager.SetActiveScene(newActiveScene);
-        yield return new WaitForSeconds(3f);
+        
 
         UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 1");
         yield return unloadOperation;
-        player = GameObject.FindWithTag("Player");
+        player = FindSceneSpecificPlayer("Level2");
     }
     public IEnumerator scene3change(GameObject player)
     {
@@ -85,35 +100,35 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         Scene newActiveScene = SceneManager.GetSceneByName("Tobecontinued");
 
         SceneManager.SetActiveScene(newActiveScene);
-        yield return new WaitForSeconds(3f);
+        
 
         UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level2");
         yield return unloadOperation;
-        player = GameObject.FindWithTag("Player");
+        player = FindSceneSpecificPlayer("Tobecontinued");
     }
 
 
     public void Interact(GameObject player)
     {
-        if (isLock == false && isSceneTransition == true && scenenum == 1)
+        if (player != null && isLock == false && isSceneTransition == true && scenenum == 1)
         {
         
             StartCoroutine(scene1change(player));
 
         }
-        if (isLock == false && isSceneTransition == true && scenenum == 2)
+        if (player != null && isLock == false && isSceneTransition == true && scenenum == 2)
         {
 
             StartCoroutine(scene2change(player));
 
         }
-        if (isLock == false && isSceneTransition == true && scenenum == 3)
+        if (player != null && isLock == false && isSceneTransition == true && scenenum == 3)
         {
 
             StartCoroutine(scene3change(player));
 
         }
-        if (isLock == false)
+        if (player != null && isLock == false)
         {
             player.transform.position = doorDestination.transform.position;
         }
