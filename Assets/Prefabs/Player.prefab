@@ -206,7 +206,7 @@ Transform:
   - {fileID: 1655516545453642777}
   - {fileID: 156650091697294897}
   - {fileID: 4124873035155567989}
-  - {fileID: 4161744531685400823}
+  - {fileID: 102820033048827206}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8535988993940825136
@@ -244,7 +244,7 @@ MonoBehaviour:
   moveSpeed: 3
   defaultSound: 3
   cameras:
-  - {fileID: 7014998863102914605}
+  - {fileID: 6482507874741749148}
   throwSpawnPoint: {fileID: 4124873035155567989}
   back: {fileID: 2951370549511496548}
   equipedItemNum: {fileID: 0}
@@ -418,7 +418,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1001 &7546519641723092319
+--- !u!1001 &5770986331015121134
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -442,6 +442,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 541407749956800747}
+    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
+      propertyPath: aimMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
       propertyPath: camTarget
       value: 
@@ -495,13 +499,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
---- !u!4 &4161744531685400823 stripped
+--- !u!4 &102820033048827206 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-  m_PrefabInstance: {fileID: 7546519641723092319}
+  m_PrefabInstance: {fileID: 5770986331015121134}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &7014998863102914605 stripped
+--- !u!1 &6482507874741749148 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 711806154038906226, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-  m_PrefabInstance: {fileID: 7546519641723092319}
+  m_PrefabInstance: {fileID: 5770986331015121134}
   m_PrefabAsset: {fileID: 0}

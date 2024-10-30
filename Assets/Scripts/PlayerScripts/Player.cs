@@ -109,8 +109,8 @@ public class Player : MonoBehaviour
         moveAction.performed += context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
         moveAction.canceled += context => moveInput = Vector2.zero; //when no player input, defaults to 0
 
-        runAction.performed += context => isRunning = true;
-        runAction.canceled += context => isRunning = false;
+        runAction.performed += context => toggleRun();
+        //runAction.canceled += context => isRunning = false;
 
         hideAction.performed += context => toggleHide();
         //hideAction.canceled += context => playerNotHidden();
@@ -120,7 +120,7 @@ public class Player : MonoBehaviour
         lookAction.canceled += context => lookInput =  Vector2.zero;
 
         aimAction.performed += context => playerAim();
-        aimAction.canceled += context => stopThrowing();
+        aimAction.canceled += context => stopAiming();
 
         throwAction.performed += context => OnThrow();
 
@@ -137,8 +137,8 @@ public class Player : MonoBehaviour
         moveAction.performed -= context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
         moveAction.canceled -= context => moveInput = Vector2.zero; //when no player input, defaults to 0
 
-        runAction.performed -= context => isRunning = true;
-        runAction.canceled -= context => isRunning = false;
+        runAction.performed -= context => toggleRun();
+        //runAction.canceled -= context => isRunning = false;
 
         hideAction.performed -= context => toggleHide();
         //hideAction.canceled -= context => playerNotHidden();
@@ -148,7 +148,7 @@ public class Player : MonoBehaviour
         lookAction.canceled -= context => lookInput = Vector2.zero;
 
         aimAction.performed -= context => playerAim();
-        aimAction.canceled -= context => stopThrowing();
+        aimAction.canceled -= context => stopAiming();
 
         throwAction.performed -= context => OnThrow();
 
@@ -338,6 +338,18 @@ public class Player : MonoBehaviour
         
     }
 
+    public void toggleRun()
+    {
+        if(isRunning)
+        {
+            isRunning = false;
+        }
+        else
+        {
+            isRunning = true;
+        }
+    }
+
     //togging hiding with this method
     public void toggleHide()
     {
@@ -407,7 +419,7 @@ public class Player : MonoBehaviour
         
     }
 
-    public void stopThrowing()
+    public void stopAiming()
     {
         isThrowing = false;
         cameras[0].GetComponent<CameraFollow>().aimMode = false;

@@ -26,7 +26,10 @@ public class Lights : MonoBehaviour
         {
             lightOn = false;
         }
-        toggle.isOn = lightOn;
+        if(toggle != null)
+        {
+            toggle.isOn = lightOn;
+        }
 
     }
 
@@ -96,7 +99,10 @@ public class Lights : MonoBehaviour
     IEnumerator lightFlickerTimer()
     {
         yield return new WaitForSeconds(lightTimer);
-        toggle.isOn = false;
+        if(toggle != null)
+        {
+            toggle.isOn = false;
+        }
 
         yield break;
     }
