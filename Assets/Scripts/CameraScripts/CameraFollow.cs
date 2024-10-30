@@ -34,6 +34,8 @@ public class CameraFollow : MonoBehaviour
         //    DontDestroyOnLoad(gameObject);
         //}
         aimMode = false;
+        camTarget = GameObject.FindGameObjectWithTag("Back");
+        target = GameObject.FindGameObjectWithTag("Player").transform;
         
     }
     private void Update()

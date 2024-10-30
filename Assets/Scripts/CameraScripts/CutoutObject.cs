@@ -13,6 +13,7 @@ public class Cutout : MonoBehaviour
 
     private void Awake()
     {
+
         mainCamera = GetComponent<Camera>();
     }
 

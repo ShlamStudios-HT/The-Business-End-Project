@@ -95,7 +95,7 @@ public class Player : MonoBehaviour
  
     void Awake()
     {
-
+        cameras[0] = FindObjectOfType<Camera>().gameObject;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
         hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);

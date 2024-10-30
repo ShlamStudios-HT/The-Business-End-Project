@@ -148,7 +148,7 @@ GameObject:
   - component: {fileID: 156650091697294897}
   m_Layer: 3
   m_Name: Back
-  m_TagString: Untagged
+  m_TagString: Back
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -206,7 +206,6 @@ Transform:
   - {fileID: 1655516545453642777}
   - {fileID: 156650091697294897}
   - {fileID: 4124873035155567989}
-  - {fileID: 102820033048827206}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8535988993940825136
@@ -240,11 +239,12 @@ MonoBehaviour:
     m_Bits: 256
   phoneActive: 0
   inventoryActive: 0
+  players1: {fileID: 0}
   idleDir: 0
   moveSpeed: 3
   defaultSound: 3
   cameras:
-  - {fileID: 6482507874741749148}
+  - {fileID: 0}
   throwSpawnPoint: {fileID: 4124873035155567989}
   back: {fileID: 2951370549511496548}
   equipedItemNum: {fileID: 0}
@@ -418,94 +418,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1001 &5770986331015121134
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 541407749956800747}
-    m_Modifications:
-    - target: {fileID: 85898482251966463, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_Depth
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 711806154038906226, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_Name
-      value: Main Camera
-      objectReference: {fileID: 0}
-    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: pLerp
-      value: 0.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 541407749956800747}
-    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: aimMode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: camTarget
-      value: 
-      objectReference: {fileID: 2951370549511496548}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -6.5999994
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.9914449
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.13052616
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027435758238505990, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-      propertyPath: targetObject
-      value: 
-      objectReference: {fileID: 541407749956800747}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
---- !u!4 &102820033048827206 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-  m_PrefabInstance: {fileID: 5770986331015121134}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &6482507874741749148 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 711806154038906226, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
-  m_PrefabInstance: {fileID: 5770986331015121134}
-  m_PrefabAsset: {fileID: 0}
