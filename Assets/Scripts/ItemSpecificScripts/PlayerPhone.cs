@@ -16,6 +16,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     public Button button;
 
     public int currentLevel;
+    Player player;
 
     void Start()
     {   
@@ -23,6 +24,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
 
     void Awake()
     {
+        player = FindAnyObjectByType<Player>();
         canvas.gameObject.SetActive(isActive);
         button.Select();
     }
@@ -50,7 +52,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
 
     public void ExitPhone()
     {
-        FindAnyObjectByType<Player>().phoneActive = false;
+        player.phoneActive = false;
         levelInstance.closeMap();
         inputManager.GetComponent<PlayerInput>().actions.FindActionMap("Gameplay").Enable();
         Destroy(this.gameObject);
@@ -59,7 +61,10 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     //method for the intercom system, may need to make a new script but for now it is in here
     public void Intercom()
     {
-
+        if (levelInstance.floorMaps.Count > 0)
+        {
+            levelInstance.openMap();
+        }
     }
 
     //method for the light system to control what lights are on, may need new script but for now

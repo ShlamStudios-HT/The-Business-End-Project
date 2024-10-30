@@ -1542,10 +1542,6 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
-      propertyPath: scenenum
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2771071031839534798, guid: ac40e615ba88ccf41bdd4ffe2fa8d969, type: 3}
       propertyPath: sceneName
       value: Level 1
       objectReference: {fileID: 0}
@@ -1964,7 +1960,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.31666666
+  m_VoxelSize: 0.29999998
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: dbf6bbbacaf19de44977fee4387b283a, type: 2}
   m_BuildHeightMesh: 0
