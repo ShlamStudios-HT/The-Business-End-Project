@@ -30,7 +30,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
         //item needs to use its function first before it can be destroyed due to the fact that by "Using the waterbottle" players are equipping it for throwing
         Debug.Log("Waterbottle used!");
         //sets waterbottle as eqipped throwing item
-        Player player = Object.FindAnyObjectByType<Player>(); 
+        Player player = GameObject.FindGameObjectWithTag("Player").gameObject.GetComponent<Player>(); 
         player.equipedItemNum = waterBottleRef.referenceItem;
         //soundEmitter.EmitSound();
         Destroy(this.gameObject); 

@@ -13,6 +13,7 @@ public class Cutout : MonoBehaviour
 
     private void Awake()
     {
+        targetObject = GameObject.FindGameObjectWithTag("Player").transform;
 
         mainCamera = GetComponent<Camera>();
     }

@@ -18,6 +18,7 @@ using UnityEngine.Rendering;
 
 public class Player : MonoBehaviour
 {
+    public static Player mainPlayer;
     //[Header("Input Action Asset")]
     [SerializeField] public InputActionAsset playerControls;
 
@@ -95,19 +96,38 @@ public class Player : MonoBehaviour
  
     void Awake()
     {
-        cameras[0] = FindObjectOfType<Camera>().gameObject;
-        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-        moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
-        hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
-        lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
-        aimAction = playerControls.FindActionMap(actionMapName).FindAction(pAim);
-        interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
-        runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
-        phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
-        inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
-        throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
+        //reassigning the static mainplayer 
+        if(this != mainPlayer)
+        {
+            mainPlayer = this;
+            cameras[0] = FindObjectOfType<Camera>().gameObject;
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
+            hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
+            lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
+            aimAction = playerControls.FindActionMap(actionMapName).FindAction(pAim);
+            interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
+            runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
+            phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
+            inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
+            throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
 
-        RegisterInputActions();
+            RegisterInputActions();
+        }
+       
+        //cameras[0] = FindObjectOfType<Camera>().gameObject;
+        //UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        //moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
+        //hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
+        //lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
+        //aimAction = playerControls.FindActionMap(actionMapName).FindAction(pAim);
+        //interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
+        //runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
+        //phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
+        //inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
+        //throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
+
+        //RegisterInputActions();
     }
 
     void RegisterInputActions()

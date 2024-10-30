@@ -28,7 +28,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
     private void Awake()
     {
-        if(destination == new Vector3(0,0, 0))
+        if(destination == new Vector3(0,0, 0) && doorDestination != null)
         {
             destination = doorDestination.transform.position;
         }
@@ -128,7 +128,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
             StartCoroutine(scene3change(player));
 
         }
-        if (player != null && isLock == false)
+        if (player != null && isLock == false && !isSceneTransition)
         {
             player.transform.position = doorDestination.transform.position;
         }

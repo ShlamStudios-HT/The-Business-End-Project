@@ -24,7 +24,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
 
     void Awake()
     {
-        player = FindAnyObjectByType<Player>();
+        player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>() ;
         canvas.gameObject.SetActive(isActive);
         button.Select();
     }
