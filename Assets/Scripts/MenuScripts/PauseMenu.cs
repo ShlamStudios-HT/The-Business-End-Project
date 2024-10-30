@@ -36,12 +36,14 @@ public class PauseMenu : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         StayPaused = false;
+        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
     }
     public void PauseGame()
     {
         pauseMenu.SetActive(true);
         isPaused = true;
         Time.timeScale = 0f;
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
     }
     public void BackToMenu()
     {

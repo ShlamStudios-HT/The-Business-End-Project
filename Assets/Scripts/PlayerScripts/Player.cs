@@ -498,6 +498,7 @@ public class Player : MonoBehaviour
             ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
             phoneActive = true;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
         }
         else if(current.Get(phoneRef) != null) //only activates if you have a phone so that errors do no occur when players do not have one but try to access the feature
         {
@@ -515,6 +516,7 @@ public class Player : MonoBehaviour
     {
         phoneActive = false;
         inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
     }
 
     //method to opening up an inventory UI which may be attached to the player
@@ -525,6 +527,7 @@ public class Player : MonoBehaviour
             inventoryManagerInstance.openInventoryObj.SetActive(true);
             inventoryActive = true;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
 
         }
         else
@@ -532,6 +535,7 @@ public class Player : MonoBehaviour
             inventoryManagerInstance.openInventoryObj.SetActive(false);
             inventoryActive = false;
             inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         }
 
         playerManager.SwitchCurrentActionMap(actionMapName);

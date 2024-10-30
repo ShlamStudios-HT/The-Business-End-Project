@@ -3744,9 +3744,9 @@ PrefabInstance:
       propertyPath: m_text
       value: '
 
-        left mouse = aim
+        right mouse = aim
 
-        right mouse = throw'
+        left mouse = throw'
       objectReference: {fileID: 0}
     - target: {fileID: 700749888671607619, guid: 071186a1bca3a5a4eb3cda2e269bc3bf, type: 3}
       propertyPath: m_margin.z

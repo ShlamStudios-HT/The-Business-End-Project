@@ -126,6 +126,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
                     {
                         //place the keypad object here
                         keypadAsset.GetComponentInChildren<Canvas>().enabled = true;
+                        Cursor.lockState = CursorLockMode.None;
                     }
                     else
                     {
@@ -145,6 +146,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
                 {
                     //place the keypad object here
                     isLock = keypadAsset.GetComponent<KeyPad>().isLocked;
+                    Cursor.lockState = CursorLockMode.Locked;
                     break;
                 }
             case LockType.Key:

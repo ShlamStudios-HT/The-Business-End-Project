@@ -24,6 +24,11 @@ public class KeyPad : MonoBehaviour
         {
             ans = "";
         }
+
+        //if(this.gameObject.GetComponentInChildren<Canvas>().isActiveAndEnabled)
+        //{
+        //    UnityEngine.Cursor.lockState = CursorLockMode.None;
+        //}
     }
 
     public void Number(int number)
@@ -44,13 +49,14 @@ public class KeyPad : MonoBehaviour
 
     public void toggleCursor()
     {
-        if (Cursor.lockState == CursorLockMode.Locked || Cursor.lockState == CursorLockMode.Confined)
-        {
-            Cursor.lockState = CursorLockMode.None;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-        }
+        Cursor.lockState = CursorLockMode.Locked;
+        //if (Cursor.lockState == CursorLockMode.Locked || Cursor.lockState == CursorLockMode.Confined)
+        //{
+        //    Cursor.lockState = CursorLockMode.None;
+        //}
+        //else
+        //{
+        //    Cursor.lockState = CursorLockMode.Locked;
+        //}
     }
 }
