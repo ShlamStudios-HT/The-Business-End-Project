@@ -40,8 +40,8 @@ public class DialogueBox : MonoBehaviour
     void Start()
     {
         SetUIElementsActive(false);
-        player = GameObject.FindWithTag("Player");  // Ensure player has the "Player" tag
-        if(allowedPosTransform != null )
+        player = GameObject.FindWithTag("Player");  
+        if (allowedPosTransform != null)
         {
             allowedPosition = allowedPosTransform.position;
         }
@@ -89,6 +89,14 @@ public class DialogueBox : MonoBehaviour
             SetStyle(DialogueSegments[DialogueIndex].Speaker);
             StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
         }
+        
+        else if (Input.GetKeyDown(KeyCode.Space) && isTyping)
+        {
+            StopAllCoroutines();
+            TextDisplay.text = DialogueSegments[DialogueIndex].Dialogue;
+            isTyping = false;
+            CanContinue = true;
+        }
     }
 
     bool IsPlayerWithinRange()
@@ -100,7 +108,6 @@ public class DialogueBox : MonoBehaviour
         }
         return false;
     }
-
 
     void SetStyle(Subject Speaker)
     {
@@ -156,7 +163,7 @@ public class DialogueBox : MonoBehaviour
         }
         if (cutscene && sceneChange == true)
         {
-            CutsceneSceneChange.Instance.ChangeScene("Level 0"); 
+            CutsceneSceneChange.Instance.ChangeScene("Level 0");
         }
     }
 }
@@ -167,6 +174,7 @@ public class DialogueSegment
     public string Dialogue;
     public Subject Speaker;
 }
+
 
 
 
