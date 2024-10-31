@@ -18,12 +18,9 @@ public class InventoryManager : MonoBehaviour
     public GameObject openInventoryObj;
 
     // Start is called before the first frame update
-    void Start()
-    {
-        //InventorySystem.current.onInventoryChangedEvent += OnUpdateInventory;
-    }
 
-    private void Awake()
+
+    private void Start()
     {
         if(inventoryManagerInstance != null)
         {

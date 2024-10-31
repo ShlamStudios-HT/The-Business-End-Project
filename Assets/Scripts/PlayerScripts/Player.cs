@@ -90,6 +90,8 @@ public class Player : MonoBehaviour
     public AudioSource walkingAudioSource; // The audio source for walking/running sounds
     public float walkingSpeedThreshold = 0.1f; // Threshold to determine if player is moving
 
+    public float rotateSpeed = 100f;
+
     private Vector3 previousPosition;
 
 
@@ -353,13 +355,13 @@ public class Player : MonoBehaviour
             case 1:
                 {
                     back.transform.localPosition = new Vector3(1.23f, 0.59f, -2.98f);
-                    throwSpawnPoint.transform.position = new Vector3(1.23f, 0.59f, -0.08f);
+                    throwSpawnPoint.transform.localPosition = new Vector3(1.23f, 0.59f, -0.08f);
                     break;
                 }
             case -1:
                 {
                     back.transform.localPosition = new Vector3(-1.23f, 0.59f, -2.98f);
-                    throwSpawnPoint.transform.position = new Vector3(-1.23f, 0.59f, -0.08f);
+                    throwSpawnPoint.transform.localPosition = new Vector3(-1.23f, 0.59f, -0.08f);
                     break;
                 }
             }
@@ -451,7 +453,7 @@ public class Player : MonoBehaviour
     {
         if (players1 != null && players1.activeInHierarchy)
         {
-            float rotateSpeed = 80f;
+            
             if (directionIn.x > 0)
             {
                 //transform.Rotate(-Vector3.up * rotateSpeed);
