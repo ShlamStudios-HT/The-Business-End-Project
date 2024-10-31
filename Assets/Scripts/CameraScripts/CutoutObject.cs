@@ -21,7 +21,10 @@ public class Cutout : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(targetObject == null)
+        {
+            targetObject = GameObject.FindGameObjectWithTag("Player").transform;
+        }
         RaycastHit hit;
         Vector3 dir = targetObject.position - mainCamera.transform.position;
         Debug.DrawRay(mainCamera.transform.position, dir, Color.blue);
