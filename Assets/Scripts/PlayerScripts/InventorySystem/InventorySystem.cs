@@ -17,7 +17,7 @@ public class InventorySystem : MonoBehaviour
     //keeping track of how many items the player currently has 
     int currentInventorySpace = 0;
     int inventoryMaxSize = 50;
-    private void Awake()
+    private void Start()
     {
         
         current = this;

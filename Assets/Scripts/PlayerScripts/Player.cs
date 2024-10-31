@@ -506,6 +506,7 @@ public class Player : MonoBehaviour
         if (players1 != null && players1.activeInHierarchy)
         {
             Debug.Log("Throw button is working correctly");
+            
             if (equipedItemNum != null && current.hasItem(equipedItemNum) == true && equipedItemNum != phoneRef && isThrowing)
             {
                 Debug.Log("Thrown item is equipped.");
