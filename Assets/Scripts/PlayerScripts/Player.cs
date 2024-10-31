@@ -508,6 +508,7 @@ public class Player : MonoBehaviour
             Debug.Log("Throw button is working correctly");
             if (equipedItemNum != null && current.hasItem(equipedItemNum) == true && equipedItemNum != phoneRef && isThrowing)
             {
+                Debug.Log("Thrown item is equipped.");
                 Vector3 spawnPosition = throwSpawnPoint.position;
                 //new Vector3(this.transform.position.x+1f, this.transform.position.y + 1.5f, this.transform.position.z);
                 Quaternion spawnRotation = Quaternion.Euler(throwSpawnPoint.rotation.x, throwSpawnPoint.rotation.y, throwSpawnPoint.rotation.z);

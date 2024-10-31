@@ -38,7 +38,7 @@ public class ThrowingItemSlot : MonoBehaviour
 
     }
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
         if(player == null)
         {
