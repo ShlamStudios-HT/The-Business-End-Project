@@ -212,7 +212,6 @@ public class Player : MonoBehaviour
         phoneAction.Disable();
         inventoryAction.Disable();
         throwAction.Disable();
-        UnregisterActions();
 
     }
 

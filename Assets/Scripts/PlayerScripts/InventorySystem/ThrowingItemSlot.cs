@@ -40,6 +40,10 @@ public class ThrowingItemSlot : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if(player == null)
+        {
+            player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
+        }
         if(player.equipedItemNum != null && current.hasItem(player.equipedItemNum))
         {
             Set(current.Get(player.equipedItemNum));
