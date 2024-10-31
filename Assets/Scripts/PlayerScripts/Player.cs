@@ -353,11 +353,13 @@ public class Player : MonoBehaviour
             case 1:
                 {
                     back.transform.localPosition = new Vector3(1.23f, 0.59f, -2.98f);
+                    throwSpawnPoint.transform.position = new Vector3(1.23f, 0.59f, -0.08f);
                     break;
                 }
             case -1:
                 {
                     back.transform.localPosition = new Vector3(-1.23f, 0.59f, -2.98f);
+                    throwSpawnPoint.transform.position = new Vector3(-1.23f, 0.59f, -0.08f);
                     break;
                 }
             }
@@ -628,7 +630,7 @@ public class Player : MonoBehaviour
                 UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             }
 
-            playerManager.SwitchCurrentActionMap(actionMapName);
+            inputManager.playerManager.SwitchCurrentActionMap(actionMapName);
         }
     }
 

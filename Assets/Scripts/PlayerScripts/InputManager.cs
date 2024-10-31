@@ -6,7 +6,7 @@ using static UniversalLevelManager;
 
 public class InputManager : MonoBehaviour
 {
-    [SerializeField] public static PlayerInput playerManager;
+    [SerializeField] public  PlayerInput playerManager;
     [SerializeField] public static InputManager inputManager;
 
     void Awake()
@@ -38,6 +38,10 @@ public class InputManager : MonoBehaviour
 
         if(playerManager == null)
         {
+            playerManager = this.GetComponent<PlayerInput>();
+            playerManager.ActivateInput();
+            playerManager.actions.FindActionMap("Gameplay").Enable();
+            playerManager.actions.FindActionMap("QuickslotMap").Enable();
             playerManager.actions = FindAnyObjectByType<Player>().playerControls;
             FindAnyObjectByType<Player>().resetPlayerInputs();
         }

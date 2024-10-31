@@ -30,6 +30,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     }
     public void Use()
     {
+        player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         Debug.Log("Phone is used ");
         if (!isActive)
         {
@@ -53,7 +54,10 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     public void ExitPhone()
     {
         player.phoneActive = false;
-        levelInstance.closeMap();
+        if (levelInstance.floorMaps != null)
+        {
+            levelInstance.closeMap();
+        }
         inputManager.GetComponent<PlayerInput>().actions.FindActionMap("Gameplay").Enable();
         Destroy(this.gameObject);
     }

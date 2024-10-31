@@ -949,6 +949,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   referenceItem: {fileID: 11400000, guid: 54957fba16bbebb4b8d04c4e74c0036d, type: 2}
+  DialogueBox: {fileID: 0}
 --- !u!65 &7930018607370584574
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -983,6 +984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   freezeZAxis: 1
+  activeCamera: {fileID: 0}
 --- !u!114 &2874782622672510439
 MonoBehaviour:
   m_ObjectHideFlags: 0
