@@ -66,6 +66,8 @@ public class CameraFollow : MonoBehaviour
     {
         if (target == null)
         {
+            camTarget = GameObject.FindGameObjectWithTag("Back");
+            target = GameObject.FindGameObjectWithTag("Player").transform;
             Debug.LogWarning("Missing target ref !", this);
 
             return;
