@@ -160,7 +160,7 @@ public void HearSound(Vector3 soundPosition, int soundLevel)
             // Prioritize louder sounds
             if (soundLevel > lastHeardSoundLevel)
             {
-                Debug.Log(name + " heard sound at " + soundPosition + " with sound level " + soundLevel);
+                //Debug.Log(name + " heard sound at " + soundPosition + " with sound level " + soundLevel);
                 lastHeardPosition = soundPosition;
                 lastHeardSoundLevel = soundLevel;
                 isMovingToSound = true;
