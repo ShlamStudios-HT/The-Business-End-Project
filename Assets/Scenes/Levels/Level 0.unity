@@ -122,6 +122,90 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &26888315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 26888316}
+  - component: {fileID: 26888317}
+  m_Layer: 0
+  m_Name: Light Probe Group (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &26888316
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26888315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.69, y: 119.5, z: 68.4}
+  m_LocalScale: {x: 2.943166, y: 3.157081, z: 1.9811}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1952172276}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &26888317
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26888315}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: 1, y: -0.074143864, z: 1}
+  - {x: 1, y: -0.074143864, z: -9.602361}
+  - {x: 1, y: -1, z: 1}
+  - {x: 1, y: -1, z: -9.602361}
+  - {x: -1, y: -0.074143864, z: 1}
+  - {x: -1, y: -0.074143864, z: -9.602361}
+  - {x: -1, y: -1, z: 1}
+  - {x: -1, y: -1, z: -9.602361}
+  - {x: 1, y: -0.074143864, z: -1}
+  - {x: 1, y: -1, z: -1}
+  - {x: -1, y: -0.074143864, z: -1}
+  - {x: -1, y: -1, z: -1}
+  - {x: 1, y: -0.074143864, z: -2.999896}
+  - {x: 1, y: -1, z: -2.999896}
+  - {x: -1, y: -0.074143864, z: -2.999896}
+  - {x: -1, y: -1, z: -2.999896}
+  - {x: 1, y: -0.074143864, z: -4.817974}
+  - {x: 1, y: -1, z: -4.817974}
+  - {x: -1, y: -0.074143864, z: -4.817974}
+  - {x: -1, y: -1, z: -4.817974}
+  - {x: 1, y: -0.074143864, z: -6.4537807}
+  - {x: 1, y: -1, z: -6.4537807}
+  - {x: -1, y: -0.074143864, z: -6.4537807}
+  - {x: -1, y: -1, z: -6.4537807}
+  - {x: 1, y: -0.074143864, z: -8.040183}
+  - {x: 1, y: -1, z: -8.040183}
+  - {x: -1, y: -0.074143864, z: -8.040183}
+  - {x: -1, y: -1, z: -8.040183}
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: -9.602361}
+  - {x: -1, y: 1, z: 1}
+  - {x: -1, y: 1, z: -9.602361}
+  - {x: 1, y: 1, z: -1}
+  - {x: -1, y: 1, z: -1}
+  - {x: 1, y: 1, z: -2.999896}
+  - {x: -1, y: 1, z: -2.999896}
+  - {x: 1, y: 1, z: -4.817974}
+  - {x: -1, y: 1, z: -4.817974}
+  - {x: 1, y: 1, z: -6.4537807}
+  - {x: -1, y: 1, z: -6.4537807}
+  - {x: 1, y: 1, z: -8.040183}
+  - {x: -1, y: 1, z: -8.040183}
+  m_Dering: 1
 --- !u!1001 &33425884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2788,6 +2872,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2015992351}
     m_Modifications:
+    - target: {fileID: 2117633246142526791, guid: 3a98eed3bd488dd4ebf7c44f474a5f56, type: 3}
+      propertyPath: m_Intensity
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3907228692710819358, guid: 3a98eed3bd488dd4ebf7c44f474a5f56, type: 3}
       propertyPath: m_LocalPosition.x
       value: 36.02
@@ -3436,6 +3524,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   emitter: {fileID: 0}
+--- !u!1 &1671652034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1671652035}
+  - component: {fileID: 1671652036}
+  m_Layer: 0
+  m_Name: Light Probe Group Stairs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1671652035
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671652034}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.14, y: 74, z: 39.45}
+  m_LocalScale: {x: 8.67463, y: 12.867438, z: 3.4878}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1952172276}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &1671652036
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671652034}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: -1}
+  - {x: 0.6975509, y: -0.48223785, z: 1}
+  - {x: 0.6975509, y: -0.48223785, z: -1}
+  - {x: -1, y: 1, z: 1}
+  - {x: -1, y: 1, z: -1}
+  - {x: -0.546365, y: -0.8918567, z: 1}
+  - {x: -0.546365, y: -0.8918567, z: -1}
+  - {x: -0.6870002, y: -0.028933436, z: 0.5494868}
+  - {x: -0.01785731, y: 0.761615, z: -0.16110255}
+  - {x: -0.4542013, y: 0.761615, z: -0.16110255}
+  - {x: 0.39443365, y: 0.44094822, z: -0.16110255}
+  - {x: 0.66595507, y: 0.30046234, z: 0.5494868}
+  - {x: 0.11846568, y: 0.12619646, z: 0.5494868}
+  m_Dering: 1
 --- !u!1001 &1691600508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3669,6 +3813,69 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ab722ad739f9fe4cb2f8e2dbc1b96ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1751893866
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1751893867}
+  - component: {fileID: 1751893868}
+  m_Layer: 0
+  m_Name: Light Probe Group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1751893867
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751893866}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 35.28215, y: 7.7761307, z: 27.396515}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1952172276}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &1751893868
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751893866}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: 1, y: 1, z: 1}
+  - {x: 0.7190246, y: 1, z: -0.7158943}
+  - {x: 1, y: -1, z: 1}
+  - {x: -0.67220205, y: -0.04880729, z: -0.7158943}
+  - {x: -0.70592403, y: 1, z: 0.59469545}
+  - {x: -1, y: 1, z: -1}
+  - {x: -0.70592403, y: -1, z: 0.59469545}
+  - {x: -1, y: -1, z: -1}
+  - {x: -0.3931174, y: -0.7392706, z: -0.85068864}
+  - {x: -0.94836503, y: 0.29907104, z: 0.64715785}
+  - {x: -1.0683802, y: -0.16542439, z: -0.12660591}
+  - {x: -0.7666952, y: 0.04114067, z: -0.07333263}
+  - {x: 0.7190246, y: -1, z: -0.7158943}
+  - {x: 0.44286132, y: -0.6521217, z: 0.64715785}
+  - {x: 0.62453157, y: -0.91005194, z: -0.07333263}
+  - {x: 0.2800762, y: -1, z: -0.7158943}
+  - {x: 0.0039129257, y: -0.6521217, z: 0.64715785}
+  - {x: 0.18558317, y: -0.91005194, z: -0.07333263}
+  - {x: -0.23087674, y: -1, z: -0.7158943}
+  - {x: -0.5070399, y: -0.6521217, z: 0.64715785}
+  - {x: -0.32536983, y: -0.91005194, z: -0.07333263}
+  m_Dering: 1
 --- !u!108 &1753110238 stripped
 Light:
   m_CorrespondingSourceObject: {fileID: 8518228727023098049, guid: f046dbcb441cf9e46b95b0799dff363e, type: 3}
@@ -3883,6 +4090,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2015992351}
     m_Modifications:
+    - target: {fileID: 2117633246142526791, guid: 3a98eed3bd488dd4ebf7c44f474a5f56, type: 3}
+      propertyPath: m_Intensity
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3907228692710819358, guid: 3a98eed3bd488dd4ebf7c44f474a5f56, type: 3}
       propertyPath: m_LocalPosition.x
       value: -35.37
@@ -4180,6 +4391,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e07ed6d80e5bb0744831ee1409be17cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1952172275
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1952172276}
+  m_Layer: 0
+  m_Name: Light Probe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1952172276
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952172275}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 102, z: -50.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1751893867}
+  - {fileID: 1671652035}
+  - {fileID: 26888316}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1986394830 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
@@ -5494,6 +5739,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NoteItem (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5139125963039135201, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
+      propertyPath: DialogueSegments.Array.data[0].Dialogue
+      value: 'These folders probably contain the door code somewhere. '
+      objectReference: {fileID: 0}
     - target: {fileID: 8462831106018424335, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.1
@@ -5764,3 +6013,4 @@ SceneRoots:
   - {fileID: 621484778}
   - {fileID: 1423552071}
   - {fileID: 2015992351}
+  - {fileID: 1952172276}
