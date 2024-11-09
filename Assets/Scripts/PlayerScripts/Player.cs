@@ -83,6 +83,9 @@ public class Player : MonoBehaviour
     public Transform throwSpawnPoint;
     public GameObject back;
 
+    //this is the child object of the player that holds the flashlight
+    public GameObject phoneFlashlight;
+
     //finds the index of the equipped item 
     public InventoryItemData equipedItemNum;
     public InventoryItemData phoneRef;
@@ -582,20 +585,22 @@ public class Player : MonoBehaviour
             if (current.inventory.Count != 0 && phoneActive == false && current.Get(phoneRef) != null)
             {
                 //find phone item in inventory then instantiate
-                Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
-                Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
-                tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
-                ExecuteEvents.Execute<IUseEvent>(tempObj, null, (x, y) => x.Use());
+                //Vector3 spawnPosition = new Vector3(this.transform.position.x + 2f, -1000, this.transform.position.z);
+                //Quaternion spawnRotation = Quaternion.Euler(this.transform.rotation.x, this.transform.rotation.y, this.transform.rotation.z);
+                //tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
+                phoneFlashlight.SetActive(true);
+                //ExecuteEvents.Execute<IUseEvent>(phoneFlashlight, null, (x, y) => x.Use());
                 phoneActive = true;
-                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
-                UnityEngine.Cursor.lockState = CursorLockMode.None;
+                //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+                //UnityEngine.Cursor.lockState = CursorLockMode.None;
             }
             else if (current.Get(phoneRef) != null) //only activates if you have a phone so that errors do no occur when players do not have one but try to access the feature
             {
-                tempObj = FindObjectOfType<PlayerPhone>().GameObject();
-                tempObj.GetComponent<PlayerPhone>().ExitPhone();
+                //tempObj = FindObjectOfType<PlayerPhone>().GameObject();
+                //tempObj.GetComponent<PlayerPhone>().ExitPhone();
                 phoneActive = false;
-                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+                phoneFlashlight.SetActive(false);
+                //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
             }
         }
         

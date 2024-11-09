@@ -32,17 +32,16 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
     {
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         Debug.Log("Phone is used ");
-        if (!isActive)
-        {
-            canvas.gameObject.SetActive(true);
-            isActive = true;
-        }
-        else
-        {
-            canvas.gameObject.SetActive(false);
-            isActive = false;
-            ExitPhone();
-        }
+        //if (!isActive)
+        //{
+        //    //canvas.gameObject.SetActive(true);
+        //    isActive = true;
+        //}
+        //else
+        //{
+        //    //canvas.gameObject.SetActive(false);
+        //    isActive = false;
+        //}
     }
 
     public void Throw(int i, Vector3 player)
