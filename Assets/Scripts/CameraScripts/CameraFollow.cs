@@ -44,10 +44,14 @@ public class CameraFollow : MonoBehaviour
         if (aimMode)
         {
             transitionCam();
+            pLerp = 0.08f;
+            rLerp = 0.08f;
 
         }
         else
         {
+            pLerp = 0.02f;
+            rLerp = 0.01f;
             Refresh();
         }
     }
