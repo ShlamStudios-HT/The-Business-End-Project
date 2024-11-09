@@ -3078,6 +3078,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OfficeLight
       objectReference: {fileID: 0}
+    - target: {fileID: 1206924295504264887, guid: b99045059209f544aad04ee19d899800, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2014248041764201485, guid: b99045059209f544aad04ee19d899800, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.0739884
@@ -3167,8 +3171,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 853006372}
     - target: {fileID: 7778899069629064362, guid: b99045059209f544aad04ee19d899800, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7778899069629064362, guid: b99045059209f544aad04ee19d899800, type: 3}
       propertyPath: m_TagString
       value: Light
+      objectReference: {fileID: 0}
+    - target: {fileID: 8860354664692678941, guid: b99045059209f544aad04ee19d899800, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8860354664692678941, guid: b99045059209f544aad04ee19d899800, type: 3}
       propertyPath: m_IsActive
