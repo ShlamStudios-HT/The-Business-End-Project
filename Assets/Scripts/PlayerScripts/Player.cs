@@ -263,7 +263,7 @@ public class Player : MonoBehaviour
             players1 = GameObject.FindWithTag("Player");
         }
 
-        if (inventoryActive == false && phoneActive == false)
+        if (inventoryActive == false )
         {
             if (players1 != null && players1.activeInHierarchy)
             {
@@ -590,7 +590,7 @@ public class Player : MonoBehaviour
                 //tempObj = Instantiate(current.Get(phoneRef).data.prefab, spawnPosition, spawnRotation);
                 phoneFlashlight.SetActive(true);
                 //ExecuteEvents.Execute<IUseEvent>(phoneFlashlight, null, (x, y) => x.Use());
-                //phoneActive = true;
+                phoneActive = true;
                 //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
                 //UnityEngine.Cursor.lockState = CursorLockMode.None;
             }
@@ -598,7 +598,7 @@ public class Player : MonoBehaviour
             {
                 //tempObj = FindObjectOfType<PlayerPhone>().GameObject();
                 //tempObj.GetComponent<PlayerPhone>().ExitPhone();
-                //phoneActive = false;
+                phoneActive = false;
                 phoneFlashlight.SetActive(false);
                 //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
             }
