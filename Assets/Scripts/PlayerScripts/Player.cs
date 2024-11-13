@@ -467,6 +467,16 @@ public class Player : MonoBehaviour
                 //transform.Rotate(Vector3.up * rotateSpeed);
                 transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
             }
+
+            //rotating the back which will rotate camera up or down 
+            if(isThrowing)
+            {
+                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * Time.deltaTime * rotateSpeed);
+            }
+            else
+            {
+                back.transform.localRotation = Quaternion.Euler(new Vector3(0, 0, 0));
+            }
         }
     }
 

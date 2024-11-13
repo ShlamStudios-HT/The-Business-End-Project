@@ -46,6 +46,7 @@ public class CameraFollow : MonoBehaviour
             transitionCam();
             pLerp = 0.08f;
             rLerp = 0.08f;
+            
 
         }
         else
