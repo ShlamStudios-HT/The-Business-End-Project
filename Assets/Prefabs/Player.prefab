@@ -601,8 +601,8 @@ Light:
   m_Color: {r: 0.7783019, g: 0.98290503, b: 1, a: 1}
   m_Intensity: 4.23
   m_Range: 12
-  m_SpotAngle: 43.462536
-  m_InnerSpotAngle: 35.264618
+  m_SpotAngle: 82.21988
+  m_InnerSpotAngle: 74.02197
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
