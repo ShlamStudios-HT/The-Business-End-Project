@@ -262,6 +262,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1646432713100242888, guid: 8b30997ee4d5c6b488d557da7aae3c40, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1646432713100242888, guid: 8b30997ee4d5c6b488d557da7aae3c40, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: e66fc56680e6ff84a80c01a51bd3e423, type: 2}
+    - target: {fileID: -1646432713100242888, guid: 8b30997ee4d5c6b488d557da7aae3c40, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: fa8279cc258c8284e9bbdc4c070e3e33, type: 2}
     - target: {fileID: 919132149155446097, guid: 8b30997ee4d5c6b488d557da7aae3c40, type: 3}
       propertyPath: m_Name
       value: folder
