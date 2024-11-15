@@ -5,6 +5,7 @@ using UnityEngine;
 public class Flashlight : MonoBehaviour
 {
     public Light light;
+    public Light pointLight;
     public bool drainOverTime;
     public float maxBrightness = 1;
     public float minBrightness = 0.1f;
@@ -20,6 +21,7 @@ public class Flashlight : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //limits how much can be drained and drains the intensity until it becomes small enough to turn off
         Mathf.Clamp(light.intensity, minBrightness, maxBrightness);
         if (drainOverTime && light.enabled == true)
         {
@@ -29,14 +31,21 @@ public class Flashlight : MonoBehaviour
             }
         }
 
+        //turns the lights on and off
         if(light.intensity <= minBrightness)
         {
-            this.gameObject.SetActive(false);
+            light.gameObject.SetActive(false);
+            pointLight.gameObject.SetActive(false);
+        }
+        else
+        {
+            light.gameObject.SetActive(true);
+            pointLight.gameObject.SetActive(true);
         }
     }
 
-    public void rechargeLight()
+    public void rechargeLight(float amount)
     {
-        light.intensity += 1;
+        light.intensity += amount;
     }
 }

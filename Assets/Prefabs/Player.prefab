@@ -803,7 +803,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03c187e9c25040b4d90aea83cc3b0233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  drainOverTime: 0
+  light: {fileID: 8569626272364480177}
+  pointLight: {fileID: 9020146252705297766}
+  drainOverTime: 1
   maxBrightness: 4.23
   minBrightness: 0.1
   drainRate: 5
