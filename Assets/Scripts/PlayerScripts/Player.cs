@@ -70,7 +70,7 @@ public class Player : MonoBehaviour
     public bool phoneActive;
     public bool inventoryActive;
     public GameObject players1;
-
+    public string characterDialogue;
 
 
     public int idleDir;
@@ -662,5 +662,9 @@ public class Player : MonoBehaviour
             yield return new WaitForSeconds(time);
         }
     }
-
+    public string JuneDialogue(string dialogueInput)
+    {
+        dialogueInput = characterDialogue;
+        return dialogueInput;
+    }
 }
