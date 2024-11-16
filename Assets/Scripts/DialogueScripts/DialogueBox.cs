@@ -47,7 +47,7 @@ public class DialogueBox : MonoBehaviour
         }
         if (player == null)
         {
-            Debug.LogWarning("Player object not found in the scene. Make sure the player has the correct tag or component.");
+            Debug.LogWarning("Player object not found.");
         }
 
         if (cutscene)
@@ -71,7 +71,7 @@ public class DialogueBox : MonoBehaviour
 
         if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
         {
-            Debug.Log("Starting dialogue...");
+            Debug.Log("Starting dialogue.");
             dialogueStarted = true;
             DialogueIndex = 0;
             SetUIElementsActive(true);
@@ -166,12 +166,28 @@ public class DialogueBox : MonoBehaviour
             CutsceneSceneChange.Instance.ChangeScene("Level 0");
         }
     }
+    //Method for June interacting with an object
+    public string JuneInteract(string interactDialogue)
+    {
+        if (DialogueSegments != null && DialogueSegments.Length > 0)
+        {
+            SetUIElementsActive(true);
+            StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].InteractDialogue));
+            interactDialogue = DialogueSegments[DialogueIndex].InteractDialogue;
+            SetStyle(DialogueSegments[DialogueIndex].Speaker);
+            Debug.Log("Starting interact dialogue.");
+            dialogueStarted = true;
+            DialogueIndex = 0;
+        }
+        return interactDialogue;
+    }
 }
     
 [System.Serializable]
 public class DialogueSegment
 {
     public string Dialogue;
+    public string InteractDialogue;
     public Subject Speaker;
 }
 

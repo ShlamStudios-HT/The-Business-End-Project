@@ -482,6 +482,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: DialogueSegments.Array.data[0].InteractDialogue
+      value: Interact Test
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
