@@ -97,7 +97,7 @@ public class Player : MonoBehaviour
 
     private Vector3 previousPosition;
 
-
+    public DialogueBox dialogue; 
  
     void Awake()
     {
@@ -569,8 +569,8 @@ public class Player : MonoBehaviour
                 //Debug.Log(current.inventory.Count);
             }
 
-            //checks specifically for doors
-            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
+            //checks specifically for doors, but also items that are interactable that have dialogue
+            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 5f, doorMask);
             for (int i = 0; i < doorObjects.Length; i++)
             {
                 ExecuteEvents.Execute<InteractInterface>(doorObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));

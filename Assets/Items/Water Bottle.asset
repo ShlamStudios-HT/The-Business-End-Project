@@ -16,4 +16,5 @@ MonoBehaviour:
   itemID: 02
   icon: {fileID: 21300000, guid: e96e61a8b000bfe418067a8eee1e40ec, type: 3}
   prefab: {fileID: 7739485527811083328, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
-  itemDescript: A cool refresher inside a glass bottle. Maybe it can douse some flames.
+  itemDescript: 'A cool refresher inside a glass bottle. Maybe I can throw it to
+    douse some flames or make some noise? '
