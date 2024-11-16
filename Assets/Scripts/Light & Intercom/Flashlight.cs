@@ -15,7 +15,6 @@ public class Flashlight : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        light = GetComponent<Light>();
     }
 
     // Update is called once per frame
