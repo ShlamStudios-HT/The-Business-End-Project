@@ -130,8 +130,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1646432713100242888, guid: 7065af3e0e2461740a0eea24b25b9ee8, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -1646432713100242888, guid: 7065af3e0e2461740a0eea24b25b9ee8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: fa8279cc258c8284e9bbdc4c070e3e33, type: 2}
     - target: {fileID: -1646432713100242888, guid: 7065af3e0e2461740a0eea24b25b9ee8, type: 3}
       propertyPath: m_Materials.Array.data[1]
       value: 

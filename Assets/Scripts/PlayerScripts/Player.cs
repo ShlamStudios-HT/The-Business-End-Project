@@ -98,7 +98,7 @@ public class Player : MonoBehaviour
 
     private Vector3 previousPosition;
 
-
+    public DialogueBox dialogue; 
  
     void Awake()
     {
@@ -398,13 +398,13 @@ public class Player : MonoBehaviour
             //flip the flashlight around
             if(moveInput.y == -1)
             {
-                phoneFlashlight.transform.localPosition = new Vector3(0, -0.511f, -0.19f);
-                phoneFlashlight.transform.localRotation = Quaternion.Euler(11.804f, 180, 0);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localPosition = new Vector3(0, -0.511f, -0.19f);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localRotation = Quaternion.Euler(11.804f, 180, 0);
             }
             else
             {
-                phoneFlashlight.transform.localPosition = new Vector3(0, -0.511f, 0.19f);
-                phoneFlashlight.transform.localRotation = Quaternion.Euler(11.804f, 0, 0);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localPosition = new Vector3(0, -0.511f, 0.19f);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localRotation = Quaternion.Euler(11.804f, 0, 0);
             }
 
         }
@@ -570,8 +570,8 @@ public class Player : MonoBehaviour
                 //Debug.Log(current.inventory.Count);
             }
 
-            //checks specifically for doors
-            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 8f, doorMask);
+            //checks specifically for doors, but also items that are interactable that have dialogue
+            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 5f, doorMask);
             for (int i = 0; i < doorObjects.Length; i++)
             {
                 ExecuteEvents.Execute<InteractInterface>(doorObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
