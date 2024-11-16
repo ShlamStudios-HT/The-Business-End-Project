@@ -45,14 +45,6 @@ PrefabInstance:
       propertyPath: dBox
       value: 
       objectReference: {fileID: 5054757989326543499}
-    - target: {fileID: -2859470594978249449, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
-      propertyPath: soundEmitter
-      value: 
-      objectReference: {fileID: 3528015995327275489}
-    - target: {fileID: -2859470594978249449, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
-      propertyPath: waterBottleRef
-      value: 
-      objectReference: {fileID: 3869752663991028577}
     - target: {fileID: 1040407084743425053, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -93,20 +85,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1856881596318690893, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: e6a9947cc4f634444b402b1409d84754, type: 2}
     - target: {fileID: 4563577259417059810, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
       propertyPath: DialogueBox
       value: 
       objectReference: {fileID: 5054757989326543499}
+    - target: {fileID: 5052967281150981415, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1679
+      objectReference: {fileID: 0}
+    - target: {fileID: 5052967281150981415, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1679
+      objectReference: {fileID: 0}
+    - target: {fileID: 5052967281150981415, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.1679
+      objectReference: {fileID: 0}
+    - target: {fileID: 5052967281150981415, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7739485527811083328, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
       propertyPath: m_Name
       value: Waterbottle
       objectReference: {fileID: 0}
-    - target: {fileID: 9060035078873897039, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
-      propertyPath: m_Mass
-      value: 20
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 272644074664534771, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
@@ -115,28 +124,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1040407084743425053, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
   m_PrefabInstance: {fileID: 783919755069508227}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3528015995327275489 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4185828698726116194, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
-  m_PrefabInstance: {fileID: 783919755069508227}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 497479cc417932c428af6a9271697102, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &3869752663991028577 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4563577259417059810, guid: 15f3fd11bc3666444af8e5917a49b9df, type: 3}
-  m_PrefabInstance: {fileID: 783919755069508227}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cada501a75db7348be80d5a51fb76de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &6132301042134762173
 PrefabInstance:
   m_ObjectHideFlags: 0
