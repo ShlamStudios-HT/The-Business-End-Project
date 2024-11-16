@@ -167,7 +167,7 @@ public class DialogueBox : MonoBehaviour
         }
     }
 }
-
+    
 [System.Serializable]
 public class DialogueSegment
 {
