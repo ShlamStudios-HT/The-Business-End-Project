@@ -397,13 +397,13 @@ public class Player : MonoBehaviour
             //flip the flashlight around
             if(moveInput.y == -1)
             {
-                phoneFlashlight.transform.localPosition = new Vector3(0, -0.511f, -0.19f);
-                phoneFlashlight.transform.localRotation = Quaternion.Euler(11.804f, 180, 0);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localPosition = new Vector3(0, -0.511f, -0.19f);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localRotation = Quaternion.Euler(11.804f, 180, 0);
             }
             else
             {
-                phoneFlashlight.transform.localPosition = new Vector3(0, -0.511f, 0.19f);
-                phoneFlashlight.transform.localRotation = Quaternion.Euler(11.804f, 0, 0);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localPosition = new Vector3(0, -0.511f, 0.19f);
+                phoneFlashlight.GetComponent<Flashlight>().light.gameObject.transform.localRotation = Quaternion.Euler(11.804f, 0, 0);
             }
 
         }
