@@ -27,7 +27,7 @@ public class InteractDialogue : MonoBehaviour, InteractInterface
         {
             cooldown += Time.deltaTime;
         }
-        if(cooldown >= 5)
+        if(cooldown >= 10)
         {
             canInteract = true;
         }

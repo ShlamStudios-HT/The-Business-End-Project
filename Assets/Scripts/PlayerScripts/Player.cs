@@ -563,7 +563,7 @@ public class Player : MonoBehaviour
             Vector3 dir = spreadAngle * atAngle;
             Debug.DrawRay(this.transform.position, dir, Color.red);
             Vector3 halfExtents = new Vector3(1, 1, (transform.position).magnitude);
-            RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 10f, itemMask);
+            RaycastHit[] hitObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 0.5f, itemMask);
             for (int i = 0; i < hitObjects.Length; i++)
             {
                 ExecuteEvents.Execute<InteractInterface>(hitObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));
@@ -572,7 +572,7 @@ public class Player : MonoBehaviour
             }
 
             //checks specifically for doors, but also items that are interactable that have dialogue
-            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 5f, doorMask);
+            RaycastHit[] doorObjects = Physics.BoxCastAll(transform.position, halfExtents, dir, spreadAngle, 0.7f, doorMask);
             for (int i = 0; i < doorObjects.Length; i++)
             {
                 ExecuteEvents.Execute<InteractInterface>(doorObjects[i].transform.gameObject, null, (x, y) => x.Interact(this.gameObject));

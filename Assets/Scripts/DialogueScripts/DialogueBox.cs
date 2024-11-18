@@ -69,7 +69,7 @@ public class DialogueBox : MonoBehaviour
             Debug.Log("Player is within range.");
         }
 
-        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
+        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted && !isItem)
         {
             Debug.Log("Starting dialogue...");
             dialogueStarted = true;
@@ -157,10 +157,7 @@ public class DialogueBox : MonoBehaviour
 
         OnDialogueEnded?.Invoke();
 
-        if (isItem)
-        {
-            Destroy(gameObject);
-        }
+       
         if (cutscene && sceneChange == true)
         {
             CutsceneSceneChange.Instance.ChangeScene("Level 0");

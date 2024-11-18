@@ -436,7 +436,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.62
+      value: -4.17
       objectReference: {fileID: 0}
     - target: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_LocalPosition.y
@@ -444,7 +444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.83
+      value: 0.71
       objectReference: {fileID: 0}
     - target: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_LocalRotation.w
@@ -479,17 +479,9 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1331930981}
-    - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
-      propertyPath: cutscene
-      value: 0
+      propertyPath: isItem
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
-      propertyPath: allowedPosTransform
-      value: 
-      objectReference: {fileID: 1331930988}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2379,8 +2371,29 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.data[1].Speaker
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.data[2].Speaker
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[0].Dialogue
-      value: Maybe I should check on the boss.
+      value: 'Woah, I didn''t realize the time! '
+      objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.data[1].Dialogue
+      value: It has gotten so dark, but I didn't notice. Maybe I should clock out
+        now.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.data[2].Dialogue
+      value: But first let me grab my phone.
       objectReference: {fileID: 0}
     - target: {fileID: 4264410698821845695, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: m_Name
@@ -3077,16 +3090,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8067222498942c043986cca70f5d023b, type: 3}
   m_PrefabInstance: {fileID: 1293833803}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1331930981 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4581819048297813818, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
-  m_PrefabInstance: {fileID: 130436917}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1331930988 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
-  m_PrefabInstance: {fileID: 130436917}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1358351581
 GameObject:
   m_ObjectHideFlags: 0
@@ -3479,15 +3482,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5860308475189841274, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.31
+      value: -2.1
       objectReference: {fileID: 0}
     - target: {fileID: 5860308475189841274, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 220.13
+      value: 220.11
       objectReference: {fileID: 0}
     - target: {fileID: 5860308475189841274, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.7698438
+      value: 2.09
       objectReference: {fileID: 0}
     - target: {fileID: 5860308475189841274, guid: c09c341deada5f541ba1be1d61f0f6e4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4845,6 +4848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cooldown: 0
   dialogueLine: "Mr. Barkley\u2019s desk\u2026just thinking about how many people
     have been at the receiving end of this desk\u2026makes me feel woozy."
 --- !u!1001 &1992847479
@@ -5586,17 +5590,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1659366756003024814, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
-      propertyPath: allowedRange
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 8470620203214339117, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
       propertyPath: m_Name
       value: Waterbottle Package
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 7941101379317497858, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
