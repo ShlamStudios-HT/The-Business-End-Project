@@ -47,7 +47,7 @@ public class DialogueBox : MonoBehaviour
         }
         if (player == null)
         {
-            Debug.LogWarning("Player object not found.");
+            Debug.LogWarning("Player object not found in the scene. Make sure the player has the correct tag or component.");
         }
 
         if (cutscene)
@@ -69,9 +69,9 @@ public class DialogueBox : MonoBehaviour
             Debug.Log("Player is within range.");
         }
 
-        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted)
+        if (IsPlayerWithinRange() && Input.GetKeyDown(KeyCode.Space) && !dialogueStarted && !isItem)
         {
-            Debug.Log("Starting dialogue.");
+            Debug.Log("Starting dialogue...");
             dialogueStarted = true;
             DialogueIndex = 0;
             SetUIElementsActive(true);
@@ -157,37 +157,29 @@ public class DialogueBox : MonoBehaviour
 
         OnDialogueEnded?.Invoke();
 
-        if (isItem)
-        {
-            Destroy(gameObject);
-        }
+       
         if (cutscene && sceneChange == true)
         {
             CutsceneSceneChange.Instance.ChangeScene("Level 0");
         }
     }
-    //Method for June interacting with an object
-    public string JuneInteract(string interactDialogue)
+
+    public void addDialogueSegments(string line)
     {
-        if (DialogueSegments != null && DialogueSegments.Length > 0)
-        {
-            SetUIElementsActive(true);
-            StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].InteractDialogue));
-            interactDialogue = DialogueSegments[DialogueIndex].InteractDialogue;
-            SetStyle(DialogueSegments[DialogueIndex].Speaker);
-            Debug.Log("Starting interact dialogue.");
-            dialogueStarted = true;
-            DialogueIndex = 0;
-        }
-        return interactDialogue;
+        DialogueSegments[0].Dialogue = line;
+        dialogueStarted = true;
+        DialogueIndex = 0;
+        SetUIElementsActive(true);
+        SetStyle(DialogueSegments[DialogueIndex].Speaker);
+        StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
     }
-}
     
+}
+
 [System.Serializable]
 public class DialogueSegment
 {
     public string Dialogue;
-    public string InteractDialogue;
     public Subject Speaker;
 }
 

@@ -859,7 +859,6 @@ GameObject:
   - component: {fileID: 1353547072239697768}
   - component: {fileID: 5043115099885024942}
   - component: {fileID: 7930018607370584574}
-  - component: {fileID: 3071685668855888235}
   - component: {fileID: 2874782622672510439}
   m_Layer: 7
   m_Name: June's Phone
@@ -878,7 +877,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.69948, y: 0.69948, z: 0.69948}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8485081952217958536}
@@ -949,7 +948,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   referenceItem: {fileID: 11400000, guid: 54957fba16bbebb4b8d04c4e74c0036d, type: 2}
-  DialogueBox: {fileID: 0}
 --- !u!65 &7930018607370584574
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -971,20 +969,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.84197617, y: 1.2729754, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3071685668855888235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6946646640096533047}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 026737dc140f8c345a9418c8cd372f38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  freezeZAxis: 1
-  activeCamera: {fileID: 0}
 --- !u!114 &2874782622672510439
 MonoBehaviour:
   m_ObjectHideFlags: 0

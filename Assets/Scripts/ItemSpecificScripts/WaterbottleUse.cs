@@ -9,9 +9,6 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     public SpriteRenderer sRenderer; //for the breaking animation that plays
     public Sprite[] sprites;
     public ItemObject waterBottleRef;
-
-    public DialogueBox dBox;
-    
     public SoundEmitter soundEmitter;
 
     void Awake()
@@ -20,10 +17,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
         sRenderer = GetComponent<SpriteRenderer>();
         waterBottleRef = this.GetComponent<ItemObject>();
         soundEmitter = this.GetComponent<SoundEmitter>();
-        if(dBox != null )
-        {
-            dBox.allowedPosition = this.transform.position;
-        }
+       
     }
     public void Use()
     {
