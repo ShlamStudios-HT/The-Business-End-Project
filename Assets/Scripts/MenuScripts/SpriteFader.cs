@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Diagnostics;
 
 public class SpriteFader : MonoBehaviour
 {
@@ -11,8 +10,12 @@ public class SpriteFader : MonoBehaviour
     [Tooltip("Fade out time.")]
     public float fadeOutTime = 1.0f;
 
+    [Tooltip("List of sprites.")]
+    public Sprite[] sprites;
+
     private SpriteRenderer spriteRenderer;
     private Coroutine fadeCoroutine;
+    private int currentSpriteIndex = 0;
 
     private void Awake()
     {
@@ -22,8 +25,9 @@ public class SpriteFader : MonoBehaviour
     private void OnEnable()
     {
         // Start the fades
-        if (spriteRenderer != null)
+        if (spriteRenderer != null && sprites.Length > 0)
         {
+            spriteRenderer.sprite = sprites[currentSpriteIndex];
             fadeCoroutine = StartCoroutine(FadeRoutine());
         }
     }
@@ -42,11 +46,11 @@ public class SpriteFader : MonoBehaviour
     {
         while (true)
         {
-            // Fades in
             yield return Fade(0f, 1f, fadeInTime);
-
-            // Fades out
             yield return Fade(1f, 0f, fadeOutTime);
+
+            currentSpriteIndex = (currentSpriteIndex + 1) % sprites.Length;
+            spriteRenderer.sprite = sprites[currentSpriteIndex];
         }
     }
 
@@ -70,6 +74,7 @@ public class SpriteFader : MonoBehaviour
         spriteRenderer.color = color;
     }
 }
+
 
 
 
