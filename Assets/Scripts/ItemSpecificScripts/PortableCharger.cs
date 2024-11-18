@@ -14,11 +14,13 @@ public class PortableCharger : MonoBehaviour, IUseEvent
         body = GetComponent<Rigidbody>();   
         chargerRef = GetComponent<ItemObject>();
     }
+
+    //this item cannot be thrown, there is no way to equip it to the throwing slot as of now
     public void Throw(int throwDir, Vector3 player)
     {
-        body.isKinematic = false; //allows physics to work on the item 
-        body.AddForce(player.x * 17, player.y * 2, player.z * 17, ForceMode.Impulse);
-        current.Remove(chargerRef.referenceItem);
+        //body.isKinematic = false; //allows physics to work on the item 
+        //body.AddForce(player.x * 17, player.y * 2, player.z * 17, ForceMode.Impulse);
+        //current.Remove(chargerRef.referenceItem);
     }
 
     public void Use()
