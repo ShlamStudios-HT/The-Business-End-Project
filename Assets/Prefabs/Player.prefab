@@ -985,6 +985,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 4581819048297813818}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: cutscene
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: allowedPosTransform
+      value: 
+      objectReference: {fileID: 541407749956800747}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.data[0].Dialogue
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715783056766815113, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4264410698821845695, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: m_Name
       value: DialoguePrefab

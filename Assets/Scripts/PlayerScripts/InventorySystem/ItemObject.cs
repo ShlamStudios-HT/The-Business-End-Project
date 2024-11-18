@@ -16,9 +16,9 @@ public class ItemObject : MonoBehaviour, InteractInterface
 
     public void Interact(GameObject player)
     {
-        OnHandlePickupItem();
         //feeds in description string 
-        //player.GetComponent<Player>().dialogue.feedString(refernceItem.descript);
+        player.GetComponent<Player>().dialogue.addDialogueSegments(referenceItem.itemDescript.ToString());
+        OnHandlePickupItem();
     }
     private void Update()
     {

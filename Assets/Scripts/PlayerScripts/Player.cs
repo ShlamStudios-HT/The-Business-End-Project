@@ -484,7 +484,7 @@ public class Player : MonoBehaviour
             if(isThrowing)
             {
                 back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * Time.deltaTime * rotateSpeed);
-                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0) * Time.deltaTime * rotateSpeed);
+                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0) * Time.deltaTime * rotateSpeed*5);
             }
             else
             {

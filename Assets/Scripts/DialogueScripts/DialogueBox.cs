@@ -166,6 +166,17 @@ public class DialogueBox : MonoBehaviour
             CutsceneSceneChange.Instance.ChangeScene("Level 0");
         }
     }
+
+    public void addDialogueSegments(string line)
+    {
+        DialogueSegments[0].Dialogue = line;
+        dialogueStarted = true;
+        DialogueIndex = 0;
+        SetUIElementsActive(true);
+        SetStyle(DialogueSegments[DialogueIndex].Speaker);
+        StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
+    }
+    
 }
 
 [System.Serializable]

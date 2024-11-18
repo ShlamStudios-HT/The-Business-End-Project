@@ -478,6 +478,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1331930981}
+    - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: cutscene
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7594127581292174002, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: allowedPosTransform
+      value: 
+      objectReference: {fileID: 1331930988}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3065,6 +3077,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8067222498942c043986cca70f5d023b, type: 3}
   m_PrefabInstance: {fileID: 1293833803}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1331930981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4581819048297813818, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+  m_PrefabInstance: {fileID: 130436917}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1331930988 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 541407749956800747, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+  m_PrefabInstance: {fileID: 130436917}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1358351581
 GameObject:
   m_ObjectHideFlags: 0
@@ -5573,7 +5595,8 @@ PrefabInstance:
       value: Waterbottle Package
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7941101379317497858, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
