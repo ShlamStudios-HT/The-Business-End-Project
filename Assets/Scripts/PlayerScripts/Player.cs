@@ -93,7 +93,7 @@ public class Player : MonoBehaviour
     public AudioSource walkingAudioSource; // The audio source for walking/running sounds
     public float walkingSpeedThreshold = 0.1f; // Threshold to determine if player is moving
 
-    public float rotateSpeed = 100f;
+    public float rotateSpeed = 200f;
 
     private Vector3 previousPosition;
 
