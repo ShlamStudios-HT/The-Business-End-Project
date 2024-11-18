@@ -5,7 +5,6 @@ using UnityEngine;
 public class ItemObject : MonoBehaviour, InteractInterface
 {
     public InventoryItemData referenceItem; //makes the item reference that can be placed inside the inventory dictionary 
-    public DialogueBox DialogueBox;
     public void OnHandlePickupItem()
     {
         InventorySystem.current.Add(referenceItem);
