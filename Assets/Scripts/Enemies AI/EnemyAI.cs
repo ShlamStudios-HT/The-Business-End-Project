@@ -1,3 +1,5 @@
+using System.Collections.Specialized;
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -31,11 +33,16 @@ public class EnemyAI : MonoBehaviour
     public float soundBiteInterval = 5f;            // Interval between random sound bites
     private float soundBiteTimer = 0f;              // Timer to track when to play a random sound bite
 
-
+    [Header("Animation Values")]
+    public float ActionCurrently = 0;
+    public float lastdirection = 0;
+    public Vector3 prevmove;
+    public Animator animator;
+ 
     [Header("Other Settings")]
     public LayerMask playerLayer;          // Layer for the player
     public LayerMask obstructionLayer;     // Obstacles that block vision (walls, etc.)
-
+    public Vector3 move;
     private Vector3 lastHeardPosition;
     private bool isMovingToSound = false;
     private int lastHeardSoundLevel = 0;   // Track the sound level of the last heard sound
@@ -48,6 +55,7 @@ public class EnemyAI : MonoBehaviour
 
     private void Start()
     {
+        prevmove = transform.position;
         agent = GetComponent<NavMeshAgent>();
         agent.speed = moveSpeed;
 
@@ -59,6 +67,36 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
+
+        
+        Vector3 move = transform.position - prevmove;
+        prevmove = transform.position;
+        if (move.x > 0)
+        {
+            animator.SetFloat("ActionCurrently",3);
+            lastdirection = 0;
+        }
+        else if(move.x < 0)
+        {
+            animator.SetFloat("ActionCurrently", 2);
+          
+            lastdirection = 1;
+        }
+        else if(move.x == 0 && lastdirection == 0)
+        {
+            animator.SetFloat("ActionCurrently", 0);
+  
+        }
+        else if (move.x == 0 && lastdirection == 1)
+        {
+            animator.SetFloat("ActionCurrently", 1);
+          
+        }
+
+    
+
+
+
 
         // Prevent any action if the enemy is in the light
         if (isInLight)
