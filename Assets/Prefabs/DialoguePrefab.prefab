@@ -269,6 +269,10 @@ MonoBehaviour:
   DialogueSegments:
   - Dialogue: Test
     Speaker: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
+  - Dialogue: Test
+    Speaker: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
+  - Dialogue: Test
+    Speaker: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
   SpeakerFaceDisplay: {fileID: 5016199021498248714}
   TextBoxBorder: {fileID: 6222697282229688963}
   InnerTextBox: {fileID: 2769226598910523730}
