@@ -4282,6 +4282,68 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 904398cdcdb1a6a4081d01bfbf582241, type: 3}
+--- !u!1001 &896234224
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1216093414}
+    m_Modifications:
+    - target: {fileID: 7913623667569429835, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_Name
+      value: Portable Charger (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 64.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.276
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -35.099
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9838344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.17908092
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 20.632
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+--- !u!4 &896234225 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8991820537815431815, guid: 16e061990a7ba594b9b6512487c700d0, type: 3}
+  m_PrefabInstance: {fileID: 896234224}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &899481953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6259,6 +6321,8 @@ Transform:
   m_Children:
   - {fileID: 1040673819}
   - {fileID: 1376393731}
+  - {fileID: 896234225}
+  - {fileID: 1416915942}
   m_Father: {fileID: 1832268287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1225379480
@@ -7291,6 +7355,68 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 3d2aaf676eb14694b90eb68807fac812, type: 3}
+--- !u!1001 &1416915941
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1216093414}
+    m_Modifications:
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 69.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -29.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8470620203214339117, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+      propertyPath: m_Name
+      value: Waterbottle Package
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+--- !u!4 &1416915942 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 202332131572436279, guid: 3f70825fc579d0742a3c34e4aacd457e, type: 3}
+  m_PrefabInstance: {fileID: 1416915941}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1422889531 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1119119213069436495, guid: 38e13a88fa17dd34998087d4f8100f3a, type: 3}
