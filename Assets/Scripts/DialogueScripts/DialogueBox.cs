@@ -50,7 +50,7 @@ public class DialogueBox : MonoBehaviour
             Debug.LogWarning("Player object not found in the scene. Make sure the player has the correct tag or component.");
         }
 
-        if (cutscene)
+        if (cutscene && IsPlayerWithinRange())
         {
             dialogueStarted = true;
             DialogueIndex = 0;

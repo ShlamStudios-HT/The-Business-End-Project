@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b6859c1cfa46144a99ca170c33d260, type: 3}
+  m_Name: Ripped Note #3
+  m_EditorClassIdentifier: 
+  itemName: Ripped Note #3
+  itemID: 18
+  icon: {fileID: 21300000, guid: 88fb32ba16b4bd5499fe3ec7cff6c26a, type: 3}
+  prefab: {fileID: 2805379584600542018, guid: 7b1012069f316404b9ec07b334b6d480, type: 3}
+  itemDescript: A ripped piece of paper containing some numbers. This one is covered
+    in blood.

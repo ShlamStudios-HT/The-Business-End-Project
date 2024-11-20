@@ -376,6 +376,7 @@ MonoBehaviour:
   inventoryActive: 0
   players1: {fileID: 0}
   characterDialogue: 
+  DialogueBox: {fileID: 0}
   idleDir: 0
   moveSpeed: 3
   defaultSound: 3
@@ -986,6 +987,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: isItem
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 4581819048297813818}
@@ -997,6 +1002,10 @@ PrefabInstance:
       propertyPath: allowedPosTransform
       value: 
       objectReference: {fileID: 541407749956800747}
+    - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: DialogueSegments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.data[0].Dialogue
       value: 
