@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58b6859c1cfa46144a99ca170c33d260, type: 3}
   m_Name: Ripped Note #2
   m_EditorClassIdentifier: 
-  itemName: Ripped Note #2
+  itemName: 17
   itemID: 17
   icon: {fileID: 21300000, guid: 88fb32ba16b4bd5499fe3ec7cff6c26a, type: 3}
   prefab: {fileID: 3762115695841153437, guid: d13f7c530381d0941981705e18ae36cf, type: 3}

@@ -869,6 +869,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2323778163727112750, guid: 071186a1bca3a5a4eb3cda2e269bc3bf, type: 3}
   m_PrefabInstance: {fileID: 440260596}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &443629484 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4581819048297813818, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+  m_PrefabInstance: {fileID: 130436917}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &462218604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5813,6 +5818,10 @@ PrefabInstance:
       propertyPath: isItem
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6415176368309779665, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 443629484}
     - target: {fileID: 6415176368309779665, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
       propertyPath: cutscene
       value: 0

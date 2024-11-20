@@ -100,7 +100,7 @@ Animator:
   m_GameObject: {fileID: 3347456795619489762}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b75e6a3c600ab7e4c8ce3f60b8ccd53e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -135,7 +135,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  patrolWaitTime: 2
+  patrolWaitTime: 4
   memoryDuration: 3
   audioSource: {fileID: 904025794518882551}
   footstepClips:
@@ -145,12 +145,17 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ac27f7abb8ff8ab4aa3e147b2ad66504, type: 3}
   - {fileID: 8300000, guid: 8f65c30e964cc824ab45b0bba3cfd37b, type: 3}
   soundBiteInterval: 8
+  ActionCurrently: 0
+  lastdirection: 0
+  prevmove: {x: 0, y: 0, z: 0}
+  animator: {fileID: 4423572924390399242}
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
   obstructionLayer:
     serializedVersion: 2
     m_Bits: 64
+  move: {x: 0, y: 0, z: 0}
 --- !u!195 &6115272797016063145
 NavMeshAgent:
   m_ObjectHideFlags: 0
