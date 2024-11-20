@@ -627,6 +627,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &127067867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127067862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: I wonder how if Emily left anything behind that I could use in her
+    desk? Doesn't look like there is anything.
 --- !u!1001 &133640019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -800,6 +815,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &168531162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168531157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Empty desk with no owner. Nothing of value to be taken here.
 --- !u!1001 &219163179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1714,8 +1743,16 @@ PrefabInstance:
       value: Table (16)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -1728,6 +1765,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 168531161}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 168531162}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!4 &401013531 stripped
 Transform:
@@ -3122,6 +3162,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &665695857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665695852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Nothing of value...Maybe I should stop checking these desks.
 --- !u!1 &692839496 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3130868001073529844, guid: 33224168ee049df4b847e540025eb866, type: 3}
@@ -3845,6 +3899,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &801997681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801997676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Nothing of value here.
 --- !u!4 &823202591 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1119119213069436495, guid: 38e13a88fa17dd34998087d4f8100f3a, type: 3}
@@ -4063,6 +4131,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 33224168ee049df4b847e540025eb866, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1073715664}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 33224168ee049df4b847e540025eb866, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1073715665}
   m_SourcePrefab: {fileID: 100100000, guid: 33224168ee049df4b847e540025eb866, type: 3}
 --- !u!1001 &855006550
 PrefabInstance:
@@ -5021,6 +5092,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 33224168ee049df4b847e540025eb866, type: 3}
+--- !u!114 &1073715665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073715660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: 'I remember this lounge area. There use to be so many people here. '
 --- !u!1001 &1104040668
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5336,8 +5421,16 @@ PrefabInstance:
       value: Table (15)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -5350,6 +5443,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1261867445}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1261867446}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1001 &1136868738
 PrefabInstance:
@@ -5420,6 +5516,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -5430,6 +5530,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1561200522}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1561200523}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1001 &1151377496
 PrefabInstance:
@@ -6009,8 +6112,16 @@ PrefabInstance:
       value: Table (10)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -6023,6 +6134,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 801997680}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 801997681}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1001 &1215017234
 PrefabInstance:
@@ -6372,6 +6486,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &1261867446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261867441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Nothing of value here either...
 --- !u!1001 &1268682669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6437,8 +6565,16 @@ PrefabInstance:
       value: Table (6)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -6451,6 +6587,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 665695856}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 665695857}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1001 &1296738528
 PrefabInstance:
@@ -6557,6 +6696,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &1302491254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302491249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: This is getting a bit tedious. This room has nothing more of value...
 --- !u!1 &1307601757 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
@@ -7485,6 +7638,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &1561200523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561200518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: This was John's desk. It seems he left his coffee here after the
+    last all nighter he had to pull.
 --- !u!1001 &1568040597
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8540,6 +8708,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &1745977180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745977175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Nothing of value here.
 --- !u!1001 &1763438959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9004,8 +9186,16 @@ PrefabInstance:
       value: Table (14)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -9018,6 +9208,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 127067866}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 127067867}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1001 &1914127483
 PrefabInstance:
@@ -11896,8 +12089,16 @@ PrefabInstance:
       value: Table (7)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -11910,6 +12111,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1302491253}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1302491254}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!4 &1927076952 stripped
 Transform:
@@ -12227,8 +12431,16 @@ PrefabInstance:
       value: Table (12)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12241,6 +12453,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2035565151}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2035565152}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1001 &1982554615
 PrefabInstance:
@@ -12387,8 +12602,16 @@ PrefabInstance:
       value: Table (17)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12401,6 +12624,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1745977179}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1745977180}
   m_SourcePrefab: {fileID: 100100000, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
 --- !u!1 &2013591768 stripped
 GameObject:
@@ -12702,6 +12928,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 607603000665971326, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
+--- !u!114 &2035565152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035565147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Nothing of value here.
 --- !u!1 &2047540372 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3130868001073529844, guid: 88189e786733e4a44891809f0754fb0b, type: 3}
@@ -12874,8 +13114,16 @@ PrefabInstance:
       value: NFcoffee (2)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130868001073529844, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3130868001073529844, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12884,8 +13132,56 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2080408734}
+    - targetCorrespondingSourceObject: {fileID: 3130868001073529844, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2080408733}
   m_SourcePrefab: {fileID: 100100000, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+--- !u!1 &2080408732 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3130868001073529844, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+  m_PrefabInstance: {fileID: 2080408731}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &2080408733
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080408732}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 607603000665971326, guid: f6f51eeec91b021439ed70e5cac9c5b9, type: 3}
+--- !u!114 &2080408734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080408732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b8976095b352341bb8a644973e3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  dialogueLine: Someone didn't finish their coffee. Maybe I could throw the mug next
+    update...
 --- !u!1001 &2082325502
 PrefabInstance:
   m_ObjectHideFlags: 0
