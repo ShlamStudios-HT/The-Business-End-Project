@@ -5169,9 +5169,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 933611827988898802, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2111597880725220606, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
       propertyPath: m_Name
       value: PauseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3424096682021953282, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5087429868637681787, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6376298806597829945, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5211,6 +5223,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6376298806597829945, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8483746785064257972, guid: a72ad3f073aa76f44ae390c9d7a150e7, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
