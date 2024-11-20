@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3109262067005053834}
   - component: {fileID: 6163974060714265439}
   - component: {fileID: 2066158123134049609}
+  - component: {fileID: 1273526630073439705}
   m_Layer: 0
   m_Name: HangedMan
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.02, y: 1.57, z: 24.88}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -55,7 +56,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: e6a9947cc4f634444b402b1409d84754, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -76,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 29f704599df253841bf5c8984e78f11c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -104,6 +105,7 @@ MonoBehaviour:
   screamSoundLevel: 5
   screamBuildUpClip: {fileID: 8300000, guid: 96d29745ef338f647ae92e42d268eaab, type: 3}
   screamClip: {fileID: 8300000, guid: 7aef39742b4e5e44294a07ed027a3052, type: 3}
+  players1: {fileID: 0}
 --- !u!82 &6163974060714265439
 AudioSource:
   m_ObjectHideFlags: 0
@@ -213,3 +215,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundLevel: 5
+--- !u!114 &1273526630073439705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7675772938693844588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026737dc140f8c345a9418c8cd372f38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  freezeZAxis: 1
+  activeCamera: {fileID: 0}
