@@ -71,6 +71,7 @@ public class Player : MonoBehaviour
     public bool inventoryActive;
     public GameObject players1;
     public string characterDialogue;
+    public GameObject DialogueBox;
 
 
     public int idleDir;
@@ -678,6 +679,7 @@ public class Player : MonoBehaviour
     }
     public string JuneDialogue(string dialogueInput)
     {
+        DialogueBox.SetActive(true);
         dialogueInput = characterDialogue;
         return dialogueInput;
     }
