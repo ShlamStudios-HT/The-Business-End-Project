@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58b6859c1cfa46144a99ca170c33d260, type: 3}
   m_Name: Note A1
   m_EditorClassIdentifier: 
-  itemName: Passkey Note for Door
+  itemName: Pass:445850
   itemID: 14
   icon: {fileID: 2046610853, guid: 961679d4b70987449a02e0b60ae8883d, type: 3}
   prefab: {fileID: 2593781255968660421, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}

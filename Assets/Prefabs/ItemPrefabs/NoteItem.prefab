@@ -49,7 +49,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   referenceItem: {fileID: 11400000, guid: 7d71d9ced6832b1419d84309eaaf2137, type: 2}
-  DialogueBox: {fileID: 6415176368309779665}
 --- !u!114 &1865639412038465677
 MonoBehaviour:
   m_ObjectHideFlags: 0
