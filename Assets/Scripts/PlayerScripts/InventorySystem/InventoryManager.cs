@@ -9,13 +9,15 @@ public class InventoryManager : MonoBehaviour
     public static InventoryManager inventoryManagerInstance;
 
     public GameObject slotPrefab;
-    public List<GameObject> slotPositions;
+    
     public GameObject parentOpenInventory;
     int positionNum = 0;
 
 
     public Toggle firstSelect;
     public GameObject openInventoryObj;
+
+    public GameObject content;
 
     // Start is called before the first frame update
 
@@ -38,7 +40,7 @@ public class InventoryManager : MonoBehaviour
 
     public void OnUpdateInventory()
     {
-        foreach(Transform t in parentOpenInventory.transform)
+        foreach(Transform t in content.transform)
         {
             Debug.Log("This is the transform for item: " +t.gameObject.ToString());
             if(t.GetComponent<SlotField>() != null)
@@ -62,12 +64,12 @@ public class InventoryManager : MonoBehaviour
 
     public void AddInventorySlot(InventoryItem item)
     {
-        GameObject obj = Instantiate(slotPrefab);
-        obj.transform.SetParent(parentOpenInventory.transform, false);
+        GameObject obj = Instantiate(slotPrefab, content.transform);
+        //obj.transform.SetParent(content.transform, false);
 
         SlotField slot = obj.GetComponent<SlotField>();
-        slot.transform.position = slotPositions[positionNum].transform.position;
-        positionNum++;
+        //slot.transform.position = slotPositions[positionNum].transform.position;
+        //positionNum++;
         slot.Set(item);
 
         firstSelect = slot.button;

@@ -51,8 +51,8 @@ public class CameraFollow : MonoBehaviour
         }
         else
         {
-            pLerp = 0.02f;
-            rLerp = 0.01f;
+            pLerp = 0.09f;
+            rLerp = 0.09f;
             Refresh();
         }
     }

@@ -140,8 +140,17 @@ public class TeleportScript : MonoBehaviour, InteractInterface
                    if(isLock == true)
                     {
                         //place the keypad object here
-                        keypadAsset.GetComponentInChildren<Canvas>().enabled = true;
-                        Cursor.lockState = CursorLockMode.None;
+                        if(keypadAsset.GetComponentInChildren<Canvas>().isActiveAndEnabled)
+                        {
+                            keypadAsset.GetComponentInChildren<Canvas>().enabled = false;
+                            Cursor.lockState = CursorLockMode.Locked;
+                        }
+                        else
+                        {
+                            keypadAsset.GetComponentInChildren<Canvas>().enabled = true;
+                            Cursor.lockState = CursorLockMode.None;
+                        }
+
                     }
                     else
                     {

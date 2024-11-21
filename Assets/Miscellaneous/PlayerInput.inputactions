@@ -222,17 +222,6 @@
                 },
                 {
                     "name": "",
-                    "id": "cedaa9dd-67b1-4143-bbc0-b517c3d7ce72",
-                    "path": "<Keyboard>/f",
-                    "interactions": "Hold",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Aim",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "9456d9b0-b8c5-42dc-ad29-104b7ebdf21f",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "Hold",
@@ -455,6 +444,17 @@
                     "name": "",
                     "id": "1334ed91-0d4d-4a70-914b-ca571d5c3e41",
                     "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Inventory",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "db52817f-db90-4141-846b-eebd1a36df19",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

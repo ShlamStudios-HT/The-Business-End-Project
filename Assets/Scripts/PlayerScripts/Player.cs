@@ -473,19 +473,19 @@ public class Player : MonoBehaviour
             if (directionIn.x > 0)
             {
                 //transform.Rotate(-Vector3.up * rotateSpeed);
-                transform.Rotate(-Vector3.up * rotateSpeed * Time.deltaTime);
+                transform.Rotate(-Vector3.up * rotateSpeed);
             }
             else if (directionIn.x < 0)
             {
                 //transform.Rotate(Vector3.up * rotateSpeed);
-                transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+                transform.Rotate(Vector3.up * rotateSpeed);
             }
 
             //rotating the back which will rotate camera up or down 
             if(isThrowing)
             {
-                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * Time.deltaTime * rotateSpeed);
-                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0) * Time.deltaTime * rotateSpeed*5);
+                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * rotateSpeed);
+                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0)  * rotateSpeed*5);
             }
             else
             {

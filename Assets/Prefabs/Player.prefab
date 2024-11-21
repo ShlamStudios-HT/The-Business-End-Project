@@ -145,12 +145,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2670011958727853790}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.23, y: 0.59, z: -0.08}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 541407749956800747}
+  m_Father: {fileID: 156650091697294897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2951370549511496548
 GameObject:
@@ -180,7 +180,8 @@ Transform:
   m_LocalPosition: {x: 1.23, y: 0.59, z: -2.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4124873035155567989}
   m_Father: {fileID: 541407749956800747}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2974147961787517552
@@ -338,7 +339,6 @@ Transform:
   m_Children:
   - {fileID: 1655516545453642777}
   - {fileID: 156650091697294897}
-  - {fileID: 4124873035155567989}
   - {fileID: 4509427620603473609}
   - {fileID: 7496067791593927130}
   m_Father: {fileID: 0}
@@ -389,7 +389,7 @@ MonoBehaviour:
   phoneRef: {fileID: 11400000, guid: 54957fba16bbebb4b8d04c4e74c0036d, type: 2}
   walkingAudioSource: {fileID: 5121023394818381174}
   walkingSpeedThreshold: 0.1
-  rotateSpeed: 100
+  rotateSpeed: 1
   dialogue: {fileID: 7594127581292174002}
 --- !u!54 &4171104131861813787
 Rigidbody:
@@ -603,8 +603,8 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.7783019, g: 0.98290503, b: 1, a: 1}
-  m_Intensity: 4.23
-  m_Range: 12
+  m_Intensity: 11
+  m_Range: 30
   m_SpotAngle: 82.21988
   m_InnerSpotAngle: 74.02197
   m_CookieSize: 10
@@ -776,7 +776,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4509427620603473609
 Transform:
   m_ObjectHideFlags: 0
@@ -810,7 +810,7 @@ MonoBehaviour:
   light: {fileID: 8569626272364480177}
   pointLight: {fileID: 9020146252705297766}
   drainOverTime: 1
-  maxBrightness: 4.23
+  maxBrightness: 11
   minBrightness: 0.1
   drainRate: 5
 --- !u!1 &7470948741533347073
