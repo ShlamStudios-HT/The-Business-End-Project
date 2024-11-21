@@ -16,4 +16,4 @@ MonoBehaviour:
   itemID: 16
   icon: {fileID: 21300000, guid: 88fb32ba16b4bd5499fe3ec7cff6c26a, type: 3}
   prefab: {fileID: 9119289233592005668, guid: f351076f695a6854e9b3790bfec7221a, type: 3}
-  itemDescript: A ripped piece of paper containing numbers.
+  itemDescript: 'A ripped piece of paper containing numbers. '

@@ -36,7 +36,7 @@ public class WaterbottleUse : MonoBehaviour, IUseEvent
     {
         Debug.Log("Waterbottle thrown!");
         body.isKinematic = false; //allows physics to work on the item 
-        body.AddForce(player.x *15, player.y*2,player.z *15, ForceMode.Impulse);
+        body.AddForce(player.x *150, player.y*6,player.z *150, ForceMode.Impulse);
         current.Remove(waterBottleRef.referenceItem);
 
 

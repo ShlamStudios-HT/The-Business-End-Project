@@ -5,13 +5,11 @@ using UnityEngine;
 public class NoteScript : MonoBehaviour, IUseEvent
 {
     public string noteContent;
-    public DialogueBox dialogueBox;
 
 
     public void Use()
     {
-        dialogueBox.cutscene = true;
-        dialogueBox.DialogueSegments[0].Dialogue = noteContent;
+        FindAnyObjectByType<Player>().GetComponent<Player>().dialogue.addDialogueSegments(noteContent);
     }
 
     public void Throw(int i, Vector3 player)

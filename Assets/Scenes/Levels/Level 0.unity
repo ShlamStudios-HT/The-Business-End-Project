@@ -478,10 +478,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7204360227210615301, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5854,6 +5850,10 @@ PrefabInstance:
       propertyPath: cutscene
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6415176368309779665, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
+      propertyPath: DialogueSegments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7497338617354754457, guid: 2d5b9020bffc036438b59c811803f774, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -6386,8 +6386,16 @@ PrefabInstance:
       value: NoteItem (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5139125963039135201, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
+      propertyPath: DialogueSegments.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139125963039135201, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
+      propertyPath: DialogueSegments.Array.data[0].Speaker
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c074f9aad01a174aad0b2ebac7da5a9, type: 2}
+    - target: {fileID: 5139125963039135201, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
       propertyPath: DialogueSegments.Array.data[0].Dialogue
-      value: 'These folders probably contain the door code somewhere. '
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8462831106018424335, guid: 106aaf028dfa28f44b7269c40f5b4009, type: 3}
       propertyPath: m_LocalPosition.x
