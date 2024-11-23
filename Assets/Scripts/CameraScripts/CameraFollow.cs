@@ -33,15 +33,18 @@ public class CameraFollow : MonoBehaviour
         //    mainCamera = this;
         //    DontDestroyOnLoad(gameObject);
         //}
-        aimMode = false;
         camTarget = GameObject.FindGameObjectWithTag("Back");
         target = GameObject.FindGameObjectWithTag("Player").transform;
         
     }
     private void Update()
     {
-
-        if (aimMode)
+        if(camTarget == null)
+        {
+            camTarget = GameObject.FindGameObjectWithTag("Back");
+            target = GameObject.FindGameObjectWithTag("Player").transform;
+        }
+        if (aimMode && camTarget != null && target != null)
         {
             transitionCam();
             pLerp = 0.08f;

@@ -412,7 +412,7 @@ public class Player : MonoBehaviour
 
     public void toggleRun()
     {
-        if (players1 != null && players1.activeInHierarchy)
+        if (players1 != null && players1.activeInHierarchy && isHidden != true)
         {
             if (isRunning)
             {

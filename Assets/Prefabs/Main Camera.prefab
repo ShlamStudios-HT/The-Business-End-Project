@@ -162,7 +162,7 @@ MonoBehaviour:
   pLerp: 0.02
   rLerp: 0.01
   target: {fileID: 0}
-  offsetPosition: {x: 0, y: 2, z: -6}
+  offsetPosition: {x: 0, y: 1, z: -4}
   offsetPositionSpace: 1
   lookAt: 1
   aimMode: 0

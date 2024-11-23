@@ -474,6 +474,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2522525418837737299, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4581819048297813818, guid: 85e0561259c81c341b35a1adfde19689, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2406,6 +2410,14 @@ PrefabInstance:
     - target: {fileID: 711806154038906226, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
       propertyPath: m_Name
       value: Main Camera
+      objectReference: {fileID: 0}
+    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
+      propertyPath: offsetPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5607716062167718556, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
+      propertyPath: offsetPosition.z
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 5871536384138927528, guid: e95ed8156dd25ba44952da72d098a816, type: 3}
       propertyPath: m_LocalPosition.x
