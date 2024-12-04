@@ -207,6 +207,20 @@ public void HearSound(Vector3 soundPosition, int soundLevel)
     }
 
 
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            GameOverManager gameOverManager = FindObjectOfType<GameOverManager>();
+            if (gameOverManager != null)
+            {
+                gameOverManager.TriggerGameOver();
+            }
+        }
+    }
+
+
     // Trigger when entering a light zone
     private void OnTriggerEnter(Collider other)
     {
