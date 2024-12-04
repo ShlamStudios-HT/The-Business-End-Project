@@ -257,7 +257,7 @@ public class Player : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
         if (players1 == null)
         {
@@ -484,8 +484,8 @@ public class Player : MonoBehaviour
             //rotating the back which will rotate camera up or down 
             if(isThrowing)
             {
-                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * rotateSpeed);
-                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0)  * rotateSpeed*5);
+                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * rotateSpeed * Time.deltaTime);
+                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0)  * rotateSpeed*5 * Time.deltaTime);
             }
             else
             {
