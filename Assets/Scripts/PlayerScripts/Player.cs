@@ -94,7 +94,7 @@ public class Player : MonoBehaviour
     public AudioSource walkingAudioSource; // The audio source for walking/running sounds
     public float walkingSpeedThreshold = 0.1f; // Threshold to determine if player is moving
 
-    public float rotateSpeed = 200f;
+    public float rotateSpeed = 2000f;
 
     private Vector3 previousPosition;
 
@@ -473,19 +473,21 @@ public class Player : MonoBehaviour
             if (directionIn.x > 0)
             {
                 //transform.Rotate(-Vector3.up * rotateSpeed);
-                transform.Rotate(-Vector3.up * rotateSpeed);
+                //transform.Rotate(-Vector3.up * rotateSpeed);
+                transform.Rotate(new Vector3(Input.GetAxis("Mouse X") * 0, -1, 0) * rotateSpeed);
             }
             else if (directionIn.x < 0)
             {
                 //transform.Rotate(Vector3.up * rotateSpeed);
-                transform.Rotate(Vector3.up * rotateSpeed);
+                //transform.Rotate(Vector3.up * rotateSpeed);
+                transform.Rotate(new Vector3(Input.GetAxis("Mouse X") * 0, 1, 0) * rotateSpeed);
             }
 
             //rotating the back which will rotate camera up or down 
             if(isThrowing)
             {
-                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * rotateSpeed * Time.deltaTime);
-                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0)  * rotateSpeed*5 * Time.deltaTime);
+                back.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y")*-1, 0, 0) * rotateSpeed);
+                phoneFlashlight.transform.Rotate(new Vector3(Input.GetAxis("Mouse Y") * -1, 0, 0)  * rotateSpeed*5);
             }
             else
             {
