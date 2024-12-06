@@ -1,11 +1,10 @@
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
     [SerializeField] private Transform respawnPoint; // Assign in the inspector
     [SerializeField] private GameObject gameOverUI; // Game Over GUI
-    [SerializeField] private float respawnDelay = 5f; // Time before respawn
 
     private bool isGameOver = false;
 
@@ -18,13 +17,13 @@ public class GameOverManager : MonoBehaviour
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);
+            // Unlock cursor for mouse interaction
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
-
-        // Delay respawn
-        Invoke(nameof(RespawnPlayer), respawnDelay);
     }
 
-    private void RespawnPlayer()
+    public void Retry()
     {
         // Hide Game Over UI
         if (gameOverUI != null)
@@ -38,6 +37,15 @@ public class GameOverManager : MonoBehaviour
             Player.mainPlayer.transform.position = respawnPoint.position;
         }
 
+        // Lock cursor back if needed
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
         isGameOver = false;
+    }
+
+    public void Quit()
+    {
+        Application.Quit();
     }
 }
