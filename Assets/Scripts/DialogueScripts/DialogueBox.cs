@@ -28,7 +28,7 @@ public class DialogueBox : MonoBehaviour
     private bool isTyping = false;
 
     public bool sceneChange = false;
-
+    public Image CutsceneImage;
     public GameObject player;
 
     public bool isItem;
@@ -129,7 +129,6 @@ public class DialogueBox : MonoBehaviour
         CanContinue = false;
         isTyping = true;
         TextDisplay.SetText(string.Empty);
-
         for (int i = 0; i < Dialogue.Length; i++)
         {
             TextDisplay.text += Dialogue[i];
@@ -173,7 +172,6 @@ public class DialogueBox : MonoBehaviour
         SetStyle(DialogueSegments[DialogueIndex].Speaker);
         StartCoroutine(PlayDialogue(DialogueSegments[DialogueIndex].Dialogue));
     }
-    
 }
 
 [System.Serializable]
