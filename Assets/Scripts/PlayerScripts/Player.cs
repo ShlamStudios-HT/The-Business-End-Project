@@ -410,6 +410,36 @@ public class Player : MonoBehaviour
         }
     }
 
+
+    public void DisableControls()
+    {
+        // Disable the input actions so that the player cannot control the character
+        moveAction.Disable();
+        hideAction.Disable();
+        aimAction.Disable();
+        lookAction.Disable();
+        interactAction.Disable();
+        runAction.Disable();
+        phoneAction.Disable();
+        inventoryAction.Disable();
+        throwAction.Disable();
+    }
+
+
+    public void EnableControls()
+    {
+        // Re-enable the input actions to allow player control
+        moveAction.Enable();
+        hideAction.Enable();
+        aimAction.Enable();
+        lookAction.Enable();
+        interactAction.Enable();
+        runAction.Enable();
+        phoneAction.Enable();
+        inventoryAction.Enable();
+        throwAction.Enable();
+    }
+
     public void toggleRun()
     {
         if (players1 != null && players1.activeInHierarchy && isHidden != true)

@@ -13,31 +13,59 @@ public class GameOverManager : MonoBehaviour
         if (isGameOver) return;
         isGameOver = true;
 
+        Debug.Log("Game Over triggered!");
+
         // Show Game Over UI
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);
-            // Unlock cursor for mouse interaction
+            Debug.Log("Game Over UI shown.");
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+        }
+        else
+        {
+            Debug.LogError("Game Over UI not assigned!");
         }
     }
 
     public void Retry()
     {
+        Debug.Log("Retrying game...");
+
+        if (Player.mainPlayer != null)
+        {
+            Player.mainPlayer.EnableControls();  // Re-enable controls
+            Debug.Log("Player controls enabled.");
+        }
+        else
+        {
+            Debug.LogError("Player.mainPlayer is null!");
+        }
+
         // Hide Game Over UI
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(false);
+            Debug.Log("Game Over UI hidden.");
+        }
+        else
+        {
+            Debug.LogError("Game Over UI not assigned!");
         }
 
         // Reset player position to respawn point
         if (Player.mainPlayer != null && respawnPoint != null)
         {
             Player.mainPlayer.transform.position = respawnPoint.position;
+            Debug.Log("Player position reset to respawn point.");
+        }
+        else
+        {
+            Debug.LogError("Respawn point or player is null!");
         }
 
-        // Lock cursor back if needed
+        // Lock the cursor back to the default state (after retrying)
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
@@ -46,6 +74,7 @@ public class GameOverManager : MonoBehaviour
 
     public void Quit()
     {
+        Debug.Log("Quitting game...");
         Application.Quit();
     }
 }

@@ -3127,6 +3127,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 756055241125797023, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3105157403551392819}
+    - target: {fileID: 756055241125797023, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Quit
+      objectReference: {fileID: 0}
+    - target: {fileID: 756055241125797023, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameOverManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6191076675827164121, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
       propertyPath: m_UiScaleMode
       value: 1
@@ -3138,6 +3150,22 @@ PrefabInstance:
     - target: {fileID: 6191076675827164121, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
       propertyPath: m_ReferenceResolution.y
       value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550131044976418843, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550131044976418843, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3105157403551392819}
+    - target: {fileID: 8550131044976418843, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Retry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550131044976418843, guid: d878bcc75332c554ea4e4d49538254cc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameOverManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6328,6 +6356,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c662772a96b567f43978f0a13f6e602f, type: 3}
+--- !u!114 &3105157403551392819 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5278327174290112796, guid: c662772a96b567f43978f0a13f6e602f, type: 3}
+  m_PrefabInstance: {fileID: 3105157403551392818}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9ab1e0b26e371c43a6ecc0468ce0980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &4185992245670513363
 PrefabInstance:
   m_ObjectHideFlags: 0
