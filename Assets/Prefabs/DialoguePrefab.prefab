@@ -86,7 +86,6 @@ GameObject:
   - component: {fileID: 5873218372132957639}
   - component: {fileID: 5513552443642890504}
   - component: {fileID: 1903636687551558564}
-  - component: {fileID: 5025927760725610102}
   m_Layer: 10
   m_Name: Cutscene
   m_TagString: Untagged
@@ -151,20 +150,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5025927760725610102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1317078685583562169}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da3d929127c6ad94db048365c0e692fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dialogueBox: {fileID: 1386076048714831926}
-  endImage: {fileID: 1317078685583562169}
 --- !u!1 &2715783056766815113
 GameObject:
   m_ObjectHideFlags: 0
