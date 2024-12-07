@@ -388,7 +388,7 @@ MonoBehaviour:
   cutscene: 1
   sceneChange: 0
   CutsceneImage: {fileID: 0}
-  player: {fileID: 2046937300}
+  player: {fileID: 0}
   isItem: 0
   allowedPosTransform: {fileID: 0}
 --- !u!114 &607478164
@@ -1335,7 +1335,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1884985030}
   m_CullTransparentMesh: 1
---- !u!1 &2046937300
+--- !u!1 &1993259056
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1343,24 +1343,24 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2046937304}
-  - component: {fileID: 2046937303}
-  - component: {fileID: 2046937302}
-  - component: {fileID: 2046937301}
+  - component: {fileID: 1993259060}
+  - component: {fileID: 1993259059}
+  - component: {fileID: 1993259058}
+  - component: {fileID: 1993259057}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &2046937301
+--- !u!65 &1993259057
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046937300}
+  m_GameObject: {fileID: 1993259056}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1375,13 +1375,13 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &2046937302
+--- !u!23 &1993259058
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046937300}
+  m_GameObject: {fileID: 1993259056}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -1417,21 +1417,21 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &2046937303
+--- !u!33 &1993259059
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046937300}
+  m_GameObject: {fileID: 1993259056}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &2046937304
+--- !u!4 &1993259060
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046937300}
+  m_GameObject: {fileID: 1993259056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 450, y: 200, z: 1}
@@ -1531,7 +1531,7 @@ PrefabInstance:
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 2046937300}
+      objectReference: {fileID: 1993259056}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: cutscene
       value: 1
@@ -1543,7 +1543,7 @@ PrefabInstance:
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: allowedPosTransform
       value: 
-      objectReference: {fileID: 2046937304}
+      objectReference: {fileID: 0}
     - target: {fileID: 1386076048714831926, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: DialogueSegments.Array.size
       value: 13
@@ -1666,6 +1666,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5025927760725610102, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1680,4 +1684,4 @@ SceneRoots:
   - {fileID: 297142483}
   - {fileID: 607478167}
   - {fileID: 3449299549526846041}
-  - {fileID: 2046937304}
+  - {fileID: 1993259060}
