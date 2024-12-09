@@ -41,6 +41,14 @@ public class GameOverManager : MonoBehaviour
             Debug.LogError("Player.mainPlayer is null!");
         }
 
+        // Get the updated respawn point
+        Transform respawn = FindObjectOfType<RespawnManager>().GetRespawnPoint();
+        if (respawn != null)
+        {
+            Player.mainPlayer.transform.position = respawn.position;
+            Debug.Log("Player position reset to new respawn point.");
+        }
+
         // Hide Game Over UI
         if (gameOverUI != null)
         {
