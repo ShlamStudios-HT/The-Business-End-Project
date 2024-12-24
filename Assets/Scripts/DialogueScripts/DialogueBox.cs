@@ -127,6 +127,8 @@ public class DialogueBox : MonoBehaviour
     IEnumerator PlayDialogue(string Dialogue)
     {
         //InputManager.inputManager.playerManager.actions.FindActionMap("Gameplay").Disable();
+        Player player = FindAnyObjectByType<Player>();
+        player.playerControls.Gameplay.Disable();
 
         CanContinue = false;
         isTyping = true;
@@ -158,7 +160,8 @@ public class DialogueBox : MonoBehaviour
 
         OnDialogueEnded?.Invoke();
         //InputManager.inputManager.playerManager.actions.FindActionMap("Gameplay").Enable();
-       
+        InputManager.inputManager.playerManager.Gameplay.Enable();
+
         if (cutscene && sceneChange == true)
         {
             CutsceneSceneChange.Instance.ChangeScene("Level 0");

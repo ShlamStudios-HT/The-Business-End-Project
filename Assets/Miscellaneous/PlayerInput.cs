@@ -107,6 +107,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ToggleMouse"",
+                    ""type"": ""Button"",
+                    ""id"": ""4fbe5c8c-d2c6-4731-ad26-39b2c58255db"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -503,6 +512,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Throw"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5794f49a-dd41-4ed4-97b6-6dea875124f1"",
+                    ""path"": ""<Keyboard>/alt"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleMouse"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1267,6 +1287,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Gameplay_Phone = m_Gameplay.FindAction("Phone", throwIfNotFound: true);
         m_Gameplay_Inventory = m_Gameplay.FindAction("Inventory", throwIfNotFound: true);
         m_Gameplay_Throw = m_Gameplay.FindAction("Throw", throwIfNotFound: true);
+        m_Gameplay_ToggleMouse = m_Gameplay.FindAction("ToggleMouse", throwIfNotFound: true);
         // QuickslotMap
         m_QuickslotMap = asset.FindActionMap("QuickslotMap", throwIfNotFound: true);
         m_QuickslotMap_UseTwo = m_QuickslotMap.FindAction("UseTwo", throwIfNotFound: true);
@@ -1356,6 +1377,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Phone;
     private readonly InputAction m_Gameplay_Inventory;
     private readonly InputAction m_Gameplay_Throw;
+    private readonly InputAction m_Gameplay_ToggleMouse;
     public struct GameplayActions
     {
         private @PlayerInput m_Wrapper;
@@ -1369,6 +1391,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Phone => m_Wrapper.m_Gameplay_Phone;
         public InputAction @Inventory => m_Wrapper.m_Gameplay_Inventory;
         public InputAction @Throw => m_Wrapper.m_Gameplay_Throw;
+        public InputAction @ToggleMouse => m_Wrapper.m_Gameplay_ToggleMouse;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1405,6 +1428,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Throw.started += instance.OnThrow;
             @Throw.performed += instance.OnThrow;
             @Throw.canceled += instance.OnThrow;
+            @ToggleMouse.started += instance.OnToggleMouse;
+            @ToggleMouse.performed += instance.OnToggleMouse;
+            @ToggleMouse.canceled += instance.OnToggleMouse;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -1436,6 +1462,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Throw.started -= instance.OnThrow;
             @Throw.performed -= instance.OnThrow;
             @Throw.canceled -= instance.OnThrow;
+            @ToggleMouse.started -= instance.OnToggleMouse;
+            @ToggleMouse.performed -= instance.OnToggleMouse;
+            @ToggleMouse.canceled -= instance.OnToggleMouse;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -1660,6 +1689,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnPhone(InputAction.CallbackContext context);
         void OnInventory(InputAction.CallbackContext context);
         void OnThrow(InputAction.CallbackContext context);
+        void OnToggleMouse(InputAction.CallbackContext context);
     }
     public interface IQuickslotMapActions
     {

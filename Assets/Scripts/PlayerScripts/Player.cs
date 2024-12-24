@@ -50,6 +50,7 @@ public class Player : MonoBehaviour
     private InputAction inventoryAction;
     private InputAction throwAction;
 
+    private InputAction toggleMouseAction;
 
 
     //Variables for the action that change when the button is pressed
@@ -139,6 +140,7 @@ public class Player : MonoBehaviour
         interactAction = playerControls.Gameplay.Interact;
         phoneAction = playerControls.Gameplay.Phone;
         inventoryAction = playerControls.Gameplay.Inventory;
+        toggleMouseAction = playerControls.Gameplay.ToggleMouse;
     }
     void RegisterInputActions()
     {
@@ -167,6 +169,8 @@ public class Player : MonoBehaviour
         phoneAction.performed += context => openPhone();
 
         inventoryAction.performed += context => openInventory();
+
+        toggleMouseAction.performed += context => toggleMouse();
     }
 
     //public void UnregisterActions()
@@ -209,7 +213,7 @@ public class Player : MonoBehaviour
         phoneAction.Enable();
         inventoryAction.Enable();
         throwAction.Enable();
-
+        toggleMouseAction.Enable();
     }
 
     private void onDisable()
@@ -223,6 +227,7 @@ public class Player : MonoBehaviour
         phoneAction.Disable();
         inventoryAction.Disable();
         throwAction.Disable();
+        toggleMouseAction.Disable();
 
     }
 
@@ -666,7 +671,8 @@ public class Player : MonoBehaviour
         {
             phoneActive = false;
             //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
-            
+            playerControls.Gameplay.Enable();
+
             UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         }
     }
@@ -681,6 +687,7 @@ public class Player : MonoBehaviour
                 inventoryManagerInstance.openInventoryObj.SetActive(true);
                 inventoryActive = true;
                 //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+                playerControls.Gameplay.Disable();
                 UnityEngine.Cursor.lockState = CursorLockMode.None;
 
             }
@@ -689,6 +696,7 @@ public class Player : MonoBehaviour
                 inventoryManagerInstance.openInventoryObj.SetActive(false);
                 inventoryActive = false;
                 //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+                playerControls.Gameplay.Enable();
                 UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             }
 
@@ -710,5 +718,17 @@ public class Player : MonoBehaviour
         DialogueBox.SetActive(true);
         dialogueInput = characterDialogue;
         return dialogueInput;
+    }
+
+    public void toggleMouse()
+    {
+        if(UnityEngine.Cursor.lockState == CursorLockMode.Locked)
+        {
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
+        }
+        else
+        {
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        }
     }
 }
