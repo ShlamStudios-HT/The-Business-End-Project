@@ -7,7 +7,7 @@ public class MainMenu : MonoBehaviour
 {
     public void PlayGame()
     {
-        SceneManager.LoadScene("OpeningCutscene");
+        SceneManager.LoadScene("Level 0");
     }
     public void LoadGame()
     {

@@ -1,10 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
 public class GameOverManager : MonoBehaviour
 {
     [SerializeField] private Transform respawnPoint; // Assign in the inspector
-    [SerializeField] private GameObject gameOverUI; // Game Over GUI
+    [SerializeField] public GameObject gameOverUI; // Game Over GUI
 
     private bool isGameOver = false;
 
@@ -15,17 +14,16 @@ public class GameOverManager : MonoBehaviour
 
         Debug.Log("Game Over triggered!");
 
-        // Show Game Over UI
         if (gameOverUI != null)
         {
-            gameOverUI.SetActive(true);
+            gameOverUI.SetActive(true); // Enable Game Over UI
             Debug.Log("Game Over UI shown.");
-            Cursor.lockState = CursorLockMode.None;
+            Cursor.lockState = CursorLockMode.None; // Unlock the cursor
             Cursor.visible = true;
         }
         else
         {
-            Debug.LogError("Game Over UI not assigned!");
+            Debug.LogError("Game Over UI not assigned! Please assign it in the inspector.");
         }
     }
 
@@ -41,6 +39,14 @@ public class GameOverManager : MonoBehaviour
         else
         {
             Debug.LogError("Player.mainPlayer is null!");
+        }
+
+        // Get the updated respawn point
+        Transform respawn = FindObjectOfType<RespawnManager>().GetRespawnPoint();
+        if (respawn != null)
+        {
+            Player.mainPlayer.transform.position = respawn.position;
+            Debug.Log("Player position reset to new respawn point.");
         }
 
         // Hide Game Over UI
