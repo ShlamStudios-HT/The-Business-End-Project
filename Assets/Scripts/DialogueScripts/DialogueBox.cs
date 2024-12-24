@@ -126,7 +126,7 @@ public class DialogueBox : MonoBehaviour
 
     IEnumerator PlayDialogue(string Dialogue)
     {
-        InputManager.inputManager.playerManager.actions.FindActionMap("Gameplay").Disable();
+        //InputManager.inputManager.playerManager.actions.FindActionMap("Gameplay").Disable();
 
         CanContinue = false;
         isTyping = true;
@@ -157,7 +157,7 @@ public class DialogueBox : MonoBehaviour
         dialogueStarted = false;
 
         OnDialogueEnded?.Invoke();
-        InputManager.inputManager.playerManager.actions.FindActionMap("Gameplay").Enable();
+        //InputManager.inputManager.playerManager.actions.FindActionMap("Gameplay").Enable();
        
         if (cutscene && sceneChange == true)
         {

@@ -57,7 +57,7 @@ public class PlayerPhone : MonoBehaviour, IUseEvent
         {
             levelInstance.closeMap();
         }
-        inputManager.GetComponent<PlayerInput>().actions.FindActionMap("Gameplay").Enable();
+        inputManager.GetComponent<PlayerInput>().Gameplay.Enable();
         Destroy(this.gameObject);
     }
 

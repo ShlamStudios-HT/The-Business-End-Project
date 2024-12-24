@@ -19,7 +19,7 @@ public class InputManager : MonoBehaviour
             inputManager = this;
             DontDestroyOnLoad(this.gameObject);
         }
-        playerManager = this.GetComponent<PlayerInput>();
+        //playerManager = this.GetComponent<PlayerInput>();
         
     }
 
@@ -33,16 +33,17 @@ public class InputManager : MonoBehaviour
     {
         if (levelInstance.inCutscene)
         {
-            playerManager.actions.FindActionMap("Gameplay").Disable();
+            playerManager.Gameplay.Disable();
         }
 
         if(playerManager == null)
         {
-            playerManager = this.GetComponent<PlayerInput>();
-            playerManager.ActivateInput();
-            playerManager.actions.FindActionMap("Gameplay").Enable();
-            playerManager.actions.FindActionMap("QuickslotMap").Enable();
-            playerManager.actions = FindAnyObjectByType<Player>().playerControls;
+            //playerManager = this.GetComponent<PlayerInput>();
+            //playerManager.ActivateInput();
+            playerManager = FindAnyObjectByType<Player>().playerControls;
+            playerManager.Gameplay.Enable();
+            playerManager.QuickslotMap.Enable();
+           // playerManager = FindAnyObjectByType<Player>().playerControls;
             FindAnyObjectByType<Player>().resetPlayerInputs();
         }
     }

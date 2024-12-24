@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 179160968754933238}
   - component: {fileID: 3342221507442274483}
   - component: {fileID: 3013193615717901424}
-  - component: {fileID: 2427747301345507875}
   - component: {fileID: 7850165758464928096}
   - component: {fileID: 8979843331697393660}
   - component: {fileID: 2196220883161441506}
@@ -95,36 +94,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4320387f71cdcd44fad69037d7b24b7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2427747301345507875
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3834207856578596452}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 8b38b875135ad294da729f5ea4828b07, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 3342221507442274483}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!114 &7850165758464928096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,8 +119,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   floorMaps: []
+  floorsWithCutscene: 
   currentLevel: 0
   universalSpeed: 1
+  inCutscene: 0
 --- !u!114 &2196220883161441506
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -20,7 +20,7 @@ public class Player : MonoBehaviour
 {
     public static Player mainPlayer;
     //[Header("Input Action Asset")]
-    [SerializeField] public InputActionAsset playerControls;
+    [SerializeField] public PlayerInput playerControls;
 
 
     [Header("Action Map Name References")]
@@ -108,15 +108,7 @@ public class Player : MonoBehaviour
             mainPlayer = this;
             cameras[0] = FindObjectOfType<Camera>().gameObject;
             UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-            moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
-            hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
-            lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
-            aimAction = playerControls.FindActionMap(actionMapName).FindAction(pAim);
-            interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
-            runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
-            phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
-            inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
-            throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
+            playerControls = new PlayerInput();
 
             RegisterInputActions();
         }
@@ -136,8 +128,21 @@ public class Player : MonoBehaviour
         //RegisterInputActions();
     }
 
+    void registerInputs()
+    {
+        moveAction = playerControls.Gameplay.Move;
+        runAction = playerControls.Gameplay.Run;
+        hideAction = playerControls.Gameplay.Hide;
+        lookAction = playerControls.Gameplay.Look;
+        aimAction = playerControls.Gameplay.Aim;
+        throwAction = playerControls.Gameplay.Throw;    
+        interactAction = playerControls.Gameplay.Interact;
+        phoneAction = playerControls.Gameplay.Phone;
+        inventoryAction = playerControls.Gameplay.Inventory;
+    }
     void RegisterInputActions()
     {
+        registerInputs();
         moveAction.performed += context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
         moveAction.canceled += context => moveInput = Vector2.zero; //when no player input, defaults to 0
 
@@ -164,33 +169,33 @@ public class Player : MonoBehaviour
         inventoryAction.performed += context => openInventory();
     }
 
-    public void UnregisterActions()
-    {
-        moveAction.performed -= context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
-        moveAction.canceled -= context => moveInput = Vector2.zero; //when no player input, defaults to 0
+    //public void UnregisterActions()
+    //{
+    //    moveAction.performed -= context => moveInput = context.ReadValue<Vector2>(); //reads the value at the time of the input
+    //    moveAction.canceled -= context => moveInput = Vector2.zero; //when no player input, defaults to 0
 
-        runAction.performed -= context => toggleRun();
-        //runAction.canceled -= context => isRunning = false;
+    //    runAction.performed -= context => toggleRun();
+    //    //runAction.canceled -= context => isRunning = false;
 
-        hideAction.performed -= context => toggleHide();
-        //hideAction.canceled -= context => playerNotHidden();
+    //    hideAction.performed -= context => toggleHide();
+    //    //hideAction.canceled -= context => playerNotHidden();
 
-        lookAction.performed -= context => lookInput = context.ReadValue<Vector2>();
-        lookAction.performed -= context => playerLook(lookInput);
-        lookAction.canceled -= context => lookInput = Vector2.zero;
+    //    lookAction.performed -= context => lookInput = context.ReadValue<Vector2>();
+    //    lookAction.performed -= context => playerLook(lookInput);
+    //    lookAction.canceled -= context => lookInput = Vector2.zero;
 
-        aimAction.performed -= context => playerAim();
-        aimAction.canceled -= context => stopAiming();
+    //    aimAction.performed -= context => playerAim();
+    //    aimAction.canceled -= context => stopAiming();
 
-        throwAction.performed -= context => OnThrow();
+    //    throwAction.performed -= context => OnThrow();
 
-        interactAction.performed -= context => playerInteract();
-        interactAction.canceled -= context => isInteracting = false;
+    //    interactAction.performed -= context => playerInteract();
+    //    interactAction.canceled -= context => isInteracting = false;
 
-        phoneAction.performed -= context => openPhone();
+    //    phoneAction.performed -= context => openPhone();
 
-        inventoryAction.performed -= context => openInventory();
-    }
+    //    inventoryAction.performed -= context => openInventory();
+    //}
 
 
     private void onEnable()
@@ -223,21 +228,12 @@ public class Player : MonoBehaviour
 
     public void resetPlayerInputs()
     {
-        moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
-        hideAction = playerControls.FindActionMap(actionMapName).FindAction(pHide);
-        lookAction = playerControls.FindActionMap(actionMapName).FindAction(pLook);
-        aimAction = playerControls.FindActionMap(actionMapName).FindAction(pAim);
-        interactAction = playerControls.FindActionMap(actionMapName).FindAction(pInteract);
-        runAction = playerControls.FindActionMap(actionMapName).FindAction(pRun);
-        phoneAction = playerControls.FindActionMap("UI").FindAction(pPhone);
-        inventoryAction = playerControls.FindActionMap("UI").FindAction(pInventory);
-        throwAction = playerControls.FindActionMap(actionMapName).FindAction(pThrow);
-
         RegisterInputActions();
     }
 
     void Start()
     {
+        playerControls = new PlayerInput();
         players1 = GameObject.FindWithTag("Player");
         rb = GetComponent<Rigidbody>();
         anim = this.GetComponentInChildren<Animator>();
@@ -245,7 +241,7 @@ public class Player : MonoBehaviour
         pcCollider = this.GetComponentInChildren<CapsuleCollider>();
         soundEmitter = this.GetComponentInChildren<SoundEmitter>();
 
-        inputManager.GetComponent<PlayerInput>().actions.FindActionMap("UI").Enable();
+        //inputManager.GetComponent<PlayerInput>().actions.FindActionMap("UI").Enable();
 
         if (walkingAudioSource == null)
         {
@@ -374,7 +370,6 @@ public class Player : MonoBehaviour
 
     private void OnDestroy()
     {
-        UnregisterActions();
     }
 
     //movement script
@@ -670,7 +665,8 @@ public class Player : MonoBehaviour
         if (players1 != null && players1.activeInHierarchy)
         {
             phoneActive = false;
-            inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+            //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+            
             UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         }
     }
@@ -684,7 +680,7 @@ public class Player : MonoBehaviour
             {
                 inventoryManagerInstance.openInventoryObj.SetActive(true);
                 inventoryActive = true;
-                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
+                //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Disable();
                 UnityEngine.Cursor.lockState = CursorLockMode.None;
 
             }
@@ -692,11 +688,11 @@ public class Player : MonoBehaviour
             {
                 inventoryManagerInstance.openInventoryObj.SetActive(false);
                 inventoryActive = false;
-                inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
+                //inputManager.GetComponent<PlayerInput>().actions.FindActionMap(actionMapName).Enable();
                 UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             }
 
-            inputManager.playerManager.SwitchCurrentActionMap(actionMapName);
+            //inputManager.playerManager.SwitchCurrentActionMap(actionMapName);
         }
     }
 
