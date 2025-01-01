@@ -82,7 +82,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
         UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(currentSceneName);
         yield return unloadOperation;
-        player = FindSceneSpecificPlayer("Level 1");
+        player = FindSceneSpecificPlayer(sceneName);
     }
     //public IEnumerator scene2change(GameObject player)
     //{
