@@ -104,16 +104,23 @@ public class Player : MonoBehaviour
     void Awake()
     {
         //reassigning the static mainplayer 
-        if(this != mainPlayer)
-        {
-            mainPlayer = this;
-            cameras[0] = FindObjectOfType<Camera>().gameObject;
-            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-            playerControls = new PlayerInput();
+        //if(this != mainPlayer)
+        //{
+        //    mainPlayer = this;
+        //    cameras[0] = FindObjectOfType<Camera>().gameObject;
+        //    UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        //    playerControls = new PlayerInput();
 
-            RegisterInputActions();
-        }
-       
+        //    RegisterInputActions();
+        //}
+
+        mainPlayer = this;
+        cameras[0] = FindObjectOfType<Camera>().gameObject;
+        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        playerControls = new PlayerInput();
+
+        RegisterInputActions();
+
         //cameras[0] = FindObjectOfType<Camera>().gameObject;
         //UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         //moveAction = playerControls.FindActionMap(actionMapName).FindAction(pMove);
@@ -238,7 +245,11 @@ public class Player : MonoBehaviour
 
     void Start()
     {
-        playerControls = new PlayerInput();
+
+        //playerControls = new PlayerInput();
+        playerControls.Disable();
+        playerControls.Enable();
+
         players1 = GameObject.FindWithTag("Player");
         rb = GetComponent<Rigidbody>();
         anim = this.GetComponentInChildren<Animator>();

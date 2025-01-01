@@ -355,7 +355,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a30017ad6a53254298b51b84405f7a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerControls: {fileID: -944628639613478452, guid: 8b38b875135ad294da729f5ea4828b07, type: 3}
   actionMapName: Gameplay
   pMove: Move
   pHide: Hide
@@ -1010,6 +1009,14 @@ PrefabInstance:
       propertyPath: DialogueSegments.Array.data[0].Dialogue
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1903636687551558564, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1903636687551558564, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 2715783056766815113, guid: 2fbf7a24b8bb85a4dbc90a30aca0e8a6, type: 3}
       propertyPath: m_IsActive
       value: 0

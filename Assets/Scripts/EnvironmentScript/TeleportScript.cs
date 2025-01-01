@@ -18,8 +18,8 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
     //public int scenenum;
     public Boolean isSceneTransition;
-    public String sceneName;
-    public string nextSceneName;
+    public string sceneName;
+    public string currentSceneName;
 
     //if the door requires a keypad then itll have the keypad tool, else it will use the key id
     public GameObject keypadAsset;
@@ -80,7 +80,7 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         SceneManager.SetActiveScene(newActiveScene);
      
 
-        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 0");
+        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(currentSceneName);
         yield return unloadOperation;
         player = FindSceneSpecificPlayer("Level 1");
     }
@@ -117,8 +117,8 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         if (player != null && isLock == false && isSceneTransition == true)
         {
 
-            //StartCoroutine(sceneChange(player, nextSceneName));
-            SceneManager.LoadScene(nextSceneName);
+            StartCoroutine(sceneChange(player, sceneName));
+            
 
         }
         //if (player != null && isLock == false && isSceneTransition == true && scenenum == 2)
