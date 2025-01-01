@@ -15,9 +15,11 @@ public class TeleportScript : MonoBehaviour, InteractInterface
 
     //whether the door is unlocked or not
     public Boolean isLock;
-    public int scenenum;
+
+    //public int scenenum;
     public Boolean isSceneTransition;
     public String sceneName;
+    public string nextSceneName;
 
     //if the door requires a keypad then itll have the keypad tool, else it will use the key id
     public GameObject keypadAsset;
@@ -67,11 +69,13 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         }
         return null;
     }
-    public IEnumerator scene1change(GameObject player)
+
+    
+    public IEnumerator sceneChange(GameObject player, string sceneName)
     {
-        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Level 1", LoadSceneMode.Additive);
+        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
         yield return loadOperation;
-        Scene newActiveScene = SceneManager.GetSceneByName("Level 1");
+        Scene newActiveScene = SceneManager.GetSceneByName(sceneName);
        
         SceneManager.SetActiveScene(newActiveScene);
      
@@ -80,54 +84,55 @@ public class TeleportScript : MonoBehaviour, InteractInterface
         yield return unloadOperation;
         player = FindSceneSpecificPlayer("Level 1");
     }
-    public IEnumerator scene2change(GameObject player)
-    {
-        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Level2", LoadSceneMode.Additive);
-        yield return loadOperation;
-        Scene newActiveScene = SceneManager.GetSceneByName("Level2");
+    //public IEnumerator scene2change(GameObject player)
+    //{
+    //    UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Level2", LoadSceneMode.Additive);
+    //    yield return loadOperation;
+    //    Scene newActiveScene = SceneManager.GetSceneByName("Level2");
 
-        SceneManager.SetActiveScene(newActiveScene);
+    //    SceneManager.SetActiveScene(newActiveScene);
         
 
-        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 1");
-        yield return unloadOperation;
-        player = FindSceneSpecificPlayer("Level2");
-    }
-    public IEnumerator scene3change(GameObject player)
-    {
-        UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Tobecontinued", LoadSceneMode.Additive);
-        yield return loadOperation;
-        Scene newActiveScene = SceneManager.GetSceneByName("Tobecontinued");
+    //    UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level 1");
+    //    yield return unloadOperation;
+    //    player = FindSceneSpecificPlayer("Level2");
+    //}
+    //public IEnumerator scene3change(GameObject player)
+    //{
+    //    UnityEngine.AsyncOperation loadOperation = SceneManager.LoadSceneAsync("Tobecontinued", LoadSceneMode.Additive);
+    //    yield return loadOperation;
+    //    Scene newActiveScene = SceneManager.GetSceneByName("Tobecontinued");
 
-        SceneManager.SetActiveScene(newActiveScene);
+    //    SceneManager.SetActiveScene(newActiveScene);
         
 
-        UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level2");
-        yield return unloadOperation;
-        player = FindSceneSpecificPlayer("Tobecontinued");
-    }
+    //    UnityEngine.AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync("Level2");
+    //    yield return unloadOperation;
+    //    player = FindSceneSpecificPlayer("Tobecontinued");
+    //}
 
 
     public void Interact(GameObject player)
     {
-        if (player != null && isLock == false && isSceneTransition == true && scenenum == 1)
-        {
-        
-            StartCoroutine(scene1change(player));
-
-        }
-        if (player != null && isLock == false && isSceneTransition == true && scenenum == 2)
+        if (player != null && isLock == false && isSceneTransition == true)
         {
 
-            StartCoroutine(scene2change(player));
+            //StartCoroutine(sceneChange(player, nextSceneName));
+            SceneManager.LoadScene(nextSceneName);
 
         }
-        if (player != null && isLock == false && isSceneTransition == true && scenenum == 3)
-        {
+        //if (player != null && isLock == false && isSceneTransition == true && scenenum == 2)
+        //{
 
-            StartCoroutine(scene3change(player));
+        //    StartCoroutine(scene2change(player));
 
-        }
+        //}
+        //if (player != null && isLock == false && isSceneTransition == true && scenenum == 3)
+        //{
+
+        //    StartCoroutine(scene3change(player));
+
+        //}
         if (player != null && isLock == false && !isSceneTransition)
         {
             player.transform.position = doorDestination.transform.position;
