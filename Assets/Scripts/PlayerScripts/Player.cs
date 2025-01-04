@@ -146,7 +146,7 @@ public class Player : MonoBehaviour
         throwAction = playerControls.Gameplay.Throw;    
         interactAction = playerControls.Gameplay.Interact;
         phoneAction = playerControls.Gameplay.Phone;
-        inventoryAction = playerControls.Gameplay.Inventory;
+        inventoryAction = playerControls.UI.Inventory;
         toggleMouseAction = playerControls.Gameplay.ToggleMouse;
     }
     void RegisterInputActions()
